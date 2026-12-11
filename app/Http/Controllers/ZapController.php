@@ -10,8 +10,8 @@ class ZapController extends Controller
 {
     public function checkVersion()
     {
-        $zapUrl = env('ZAP_URL');
-        $apiKey = env('ZAP_API_KEY');
+        $zapUrl = config('services.zap.url');
+        $apiKey = config('services.zap.key');
 
         try {
             $response = Http::get("{$zapUrl}/JSON/core/view/version/", [
@@ -54,8 +54,8 @@ class ZapController extends Controller
             ], 403);
         }
 
-        $zapUrl = env('ZAP_URL');
-        $apiKey = env('ZAP_API_KEY');
+        $zapUrl = config('services.zap.url');
+        $apiKey = config('services.zap.key');
 
         try {
             $response = Http::get("{$zapUrl}/JSON/spider/action/scan/", [
@@ -87,8 +87,8 @@ class ZapController extends Controller
 
     public function scanOWASP(Request $request)
     {
-        $zapUrl = env('ZAP_URL');
-        $apiKey = env('ZAP_API_KEY');
+        $zapUrl = config('services.zap.url');
+        $apiKey = config('services.zap.key');
 
         try {
             $response = Http::get("{$zapUrl}/JSON/core/view/alerts/", [
@@ -119,8 +119,8 @@ class ZapController extends Controller
 
     public function scanOWASPShort(Request $request)
     {
-        $zapUrl = env('ZAP_URL');
-        $apiKey = env('ZAP_API_KEY');
+        $zapUrl = config('services.zap.url');
+        $apiKey = config('services.zap.key');
 
         try {
             $response = Http::get("{$zapUrl}/JSON/alert/view/alertsSummary/", [
@@ -150,8 +150,8 @@ class ZapController extends Controller
     }
 
     public function progressCheck(Request $request) {
-        $zapUrl = env('ZAP_URL');
-        $apiKey = env('ZAP_API_KEY');
+        $zapUrl = config('services.zap.url');
+        $apiKey = config('services.zap.key');
 
         try {
             $response = Http::get("{$zapUrl}/JSON/spider/view/status/", [
@@ -181,8 +181,8 @@ class ZapController extends Controller
     }
 
     public function scanOWASPByRisk(Request $request) {
-        $zapUrl = env('ZAP_URL');
-        $apiKey = env('ZAP_API_KEY');
+        $zapUrl = config('services.zap.url');
+        $apiKey = config('services.zap.key');
 
         try {
             $response = Http::get("{$zapUrl}/JSON/core/view/alerts/", [
@@ -213,8 +213,8 @@ class ZapController extends Controller
     }
 
     public function scanOWASPRateLimit(Request $request) {
-        $zapUrl = env('ZAP_URL');
-        $apiKey = env('ZAP_API_KEY');
+        $zapUrl = config('services.zap.url');
+        $apiKey = config('services.zap.key');
 
         try {
             $response = Http::get("{$zapUrl}/JSON/core/view/alerts/", [
@@ -246,8 +246,8 @@ class ZapController extends Controller
     }
 
     public function scanOWASPNetworkThrottle(Request $request) {
-        $zapUrl = env('ZAP_URL');
-        $apiKey = env('ZAP_API_KEY');
+        $zapUrl = config('services.zap.url');
+        $apiKey = config('services.zap.key');
 
         try {
             $response = Http::get("{$zapUrl}/JSON/ascan/action/setOptionDelayInMs/", [

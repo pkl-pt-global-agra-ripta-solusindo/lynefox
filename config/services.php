@@ -35,4 +35,10 @@ return [
         ],
     ],
 
+    'zap' => [
+        'url' => env('ZAP_URL'),
+        'key' => env('ZAP_API_KEY'),
+        'timeout' => (int) env('ZAP_TIMEOUT', 120),
+    ]
+
 ];
