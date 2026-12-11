@@ -1,8 +1,8 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "laravel/blank-react-starter-kit",
+    "name": "lynefox/security-platform",
     "type": "project",
-    "description": "The skeleton application for the Laravel framework.",
+    "description": "LyneFox — internal penetration-testing and evidence-based remediation platform.",
     "keywords": [
         "laravel",
         "framework"

@@ -6,6 +6,7 @@ use App\Models\ScanJob;
 use App\Models\ScanProfile;
 use App\Models\Target;
 use App\Models\User;
+use App\Services\NotificationService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
@@ -79,12 +80,13 @@ class TargetController extends Controller
             'permissions' => [
                 'canCreateTarget' => $request->user()?->isChecker() ?? false,
                 'canApproveTarget' => $request->user()?->isApprover() ?? false,
+                'canStartScan' => $request->user()?->isChecker() ?? false,
             ],
             'latestJobMeta' => $latestJob !== null ? [
                 'id' => $latestJob->id,
                 'status' => $latestJob->status,
                 'targetName' => $latestJob->target->name,
-                'updatedAt' => $latestJob->updated_at?->format('H:i:s \U\T\C'),
+                'updatedAt' => $latestJob->updated_at?->format('H:i:s T'),
             ] : null,
         ]);
     }
@@ -120,23 +122,57 @@ class TargetController extends Controller
         $target->creator()->associate($creator);
         $target->save();
 
-        return back();
+        NotificationService::toRoles(
+            [User::ROLE_APPROVER, User::ROLE_MASTER],
+            'target.submitted',
+            'Target awaiting validation',
+            $creator->name.' registered '.$target->name.' ('.$target->target_url.') for scope validation.',
+            '/management',
+            ['target_id' => $target->id],
+            $creator->id,
+        );
+
+        return back()->with('success', 'Target '.$target->name.' registered and awaiting approval.');
     }
 
     public function verify(Request $request, Target $target): RedirectResponse
     {
-        abort_unless($request->user()?->isApprover() ?? false, 403);
+        $approver = $request->user();
+        abort_unless($approver?->isApprover() ?? false, 403);
 
         $target->is_verified = true;
         $target->save();
 
-        return back();
+        NotificationService::toRoles(
+            [User::ROLE_CHECKER, User::ROLE_MASTER],
+            'target.verified',
+            'Target validated',
+            $target->name.' ('.$target->target_url.') was validated by '.$approver->name.'.',
+            '/scan',
+            ['target_id' => $target->id],
+            $approver->id,
+        );
+
+        if ($target->creator !== null && $target->creator->id !== $approver->id) {
+            NotificationService::toUser(
+                $target->creator,
+                'target.verified',
+                'Target validated',
+                'Your target '.$target->name.' was validated. You can start a scan now.',
+                '/scan',
+                ['target_id' => $target->id],
+            );
+        }
+
+        return back()->with('success', 'Target '.$target->name.' verified.');
     }
 
-    public function destroy(Target $target): RedirectResponse
+    public function destroy(Request $request, Target $target): RedirectResponse
     {
+        abort_unless($request->user()?->isApprover() ?? false, 403);
+
         $target->delete();
 
-        return back();
+        return back()->with('success', 'Target '.$target->name.' removed from scope.');
     }
 }

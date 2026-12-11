@@ -117,7 +117,7 @@ export default function ManagementPage({
         );
     };
 
-    // Hapus target
+    // Remove target
     const handleRemove = (id: number) => {
         setBusyId(id);
 
@@ -181,6 +181,7 @@ export default function ManagementPage({
                 coveragePct={coveragePct}
                 busyId={busyId}
                 canApproveTarget={permissions.canApproveTarget}
+                canStartScan={permissions.canStartScan}
                 handleTriggerScan={handleTriggerScan}
                 handleTriggerVerify={handleTriggerVerify}
                 handleRemove={handleRemove}

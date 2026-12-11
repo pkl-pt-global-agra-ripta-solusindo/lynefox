@@ -151,6 +151,21 @@ export default function ScanPage({
         <div className="flex w-full flex-col pb-16">
             <Head title="Scan Center" />
 
+            <div className="space-y-1.5 pt-4 pb-6">
+                <div className="flex items-center gap-2">
+                    <span className="material-symbols-outlined text-[22px] text-[#38bdf8]">
+                        radar
+                    </span>
+                    <h1 className="text-2xl font-bold tracking-tight text-[#fafafa] lg:text-3xl">
+                        Scan Center
+                    </h1>
+                </div>
+                <p className="max-w-3xl text-sm text-[#a1a1aa]">
+                    Launch authorized OWASP ZAP assessments, track live
+                    progress, and review recent scan outcomes.
+                </p>
+            </div>
+
             <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
                 <div className="flex flex-col gap-6 lg:col-span-7">
                     <ScanConfigurationSection

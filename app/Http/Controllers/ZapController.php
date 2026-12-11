@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Target;
+use App\Services\NotificationService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
 
@@ -27,7 +28,7 @@ class ZapController extends Controller
 
             return response()->json([
                 'success' => false,
-                'message' => 'Gagal terhubung ke ZAP',
+                'message' => 'Failed to connect to ZAP',
             ], 500);
         } catch (\Exception $e) {
             return response()->json([
@@ -50,7 +51,7 @@ class ZapController extends Controller
         if (! $isVerified) {
             return response()->json([
                 'success' => false,
-                'message' => 'Target belum di-approve oleh admin approver.',
+                'message' => 'Target has not been approved by an admin approver.',
             ], 403);
         }
 
@@ -71,13 +72,29 @@ class ZapController extends Controller
                 ]);
             }
 
+            NotificationService::toAll(
+                'scan.failed',
+                'Scan failed to start',
+                'OWASP ZAP rejected the scan request for '.$targetUrl.' (HTTP '.$response->status().').',
+                '/scan',
+                ['target_url' => $targetUrl],
+            );
+
             return response()->json([
                 'success' => false,
-                'message' => 'Gagal terhubung ke ZAP',
+                'message' => 'Failed to connect to ZAP',
                 'zap_error' => $response->json(),
             ], $response->status());
 
         } catch (\Exception $e) {
+            NotificationService::toAll(
+                'scan.failed',
+                'Scan failed to start',
+                'OWASP ZAP could not be reached for '.$targetUrl.': '.$e->getMessage(),
+                '/scan',
+                ['target_url' => $targetUrl],
+            );
+
             return response()->json([
                 'success' => false,
                 'message' => $e->getMessage(),
@@ -105,7 +122,7 @@ class ZapController extends Controller
 
             return response()->json([
                 'success' => false,
-                'message' => 'Gagal terhubung ke ZAP',
+                'message' => 'Failed to connect to ZAP',
                 'zap_error' => $response->json(),
             ], $response->status());
 
@@ -137,7 +154,7 @@ class ZapController extends Controller
 
             return response()->json([
                 'success' => false,
-                'message' => 'Gagal terhubung ke ZAP',
+                'message' => 'Failed to connect to ZAP',
                 'zap_error' => $response->json(),
             ], $response->status());
 
@@ -149,7 +166,8 @@ class ZapController extends Controller
         }
     }
 
-    public function progressCheck(Request $request) {
+    public function progressCheck(Request $request)
+    {
         $zapUrl = config('services.zap.url');
         $apiKey = config('services.zap.key');
 
@@ -168,7 +186,7 @@ class ZapController extends Controller
 
             return response()->json([
                 'success' => false,
-                'message' => 'Gagal terhubung ke ZAP',
+                'message' => 'Failed to connect to ZAP',
                 'zap_error' => $response->json(),
             ], $response->status());
 
@@ -180,7 +198,8 @@ class ZapController extends Controller
         }
     }
 
-    public function scanOWASPByRisk(Request $request) {
+    public function scanOWASPByRisk(Request $request)
+    {
         $zapUrl = config('services.zap.url');
         $apiKey = config('services.zap.key');
 
@@ -200,7 +219,7 @@ class ZapController extends Controller
 
             return response()->json([
                 'success' => false,
-                'message' => 'Gagal terhubung ke ZAP',
+                'message' => 'Failed to connect to ZAP',
                 'zap_error' => $response->json(),
             ], $response->status());
 
@@ -212,7 +231,8 @@ class ZapController extends Controller
         }
     }
 
-    public function scanOWASPRateLimit(Request $request) {
+    public function scanOWASPRateLimit(Request $request)
+    {
         $zapUrl = config('services.zap.url');
         $apiKey = config('services.zap.key');
 
@@ -221,7 +241,7 @@ class ZapController extends Controller
                 'apikey' => $apiKey,
                 'url' => $request->url,
                 'start' => $request->start,
-                'count' => $request->count
+                'count' => $request->count,
             ]);
 
             if ($response->successful()) {
@@ -233,7 +253,7 @@ class ZapController extends Controller
 
             return response()->json([
                 'success' => false,
-                'message' => 'Gagal terhubung ke ZAP',
+                'message' => 'Failed to connect to ZAP',
                 'zap_error' => $response->json(),
             ], $response->status());
 
@@ -245,7 +265,8 @@ class ZapController extends Controller
         }
     }
 
-    public function scanOWASPNetworkThrottle(Request $request) {
+    public function scanOWASPNetworkThrottle(Request $request)
+    {
         $zapUrl = config('services.zap.url');
         $apiKey = config('services.zap.key');
 
@@ -264,7 +285,7 @@ class ZapController extends Controller
 
             return response()->json([
                 'success' => false,
-                'message' => 'Gagal terhubung ke ZAP',
+                'message' => 'Failed to connect to ZAP',
                 'zap_error' => $response->json(),
             ], $response->status());
 

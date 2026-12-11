@@ -23,12 +23,12 @@ export default function AddTargetSection({
     handleAddTarget,
 }: AddTargetSectionProps) {
     return (
-        <div className="relative overflow-hidden rounded-xl bg-[#121215] p-6 shadow-sm lg:p-7">
-            <div className="pointer-events-none absolute -top-16 -right-16 h-56 w-56 rounded-full bg-[#a78bfa]/5 blur-3xl" />
+        <div className="relative overflow-hidden rounded-xl border border-white/5 bg-[#121216] p-6 shadow-sm lg:p-7">
+            <div className="pointer-events-none absolute -top-16 -right-16 h-56 w-56 rounded-full bg-[#38bdf8]/5 blur-3xl" />
 
             <div className="flex flex-wrap items-baseline justify-between gap-2 pb-5">
                 <div className="flex items-center gap-2.5">
-                    <span className="material-symbols-outlined text-[22px] text-[#a78bfa]">
+                    <span className="material-symbols-outlined text-[22px] text-[#38bdf8]">
                         add_moderator
                     </span>
                     <h2 className="text-lg font-semibold text-[#fafafa]">
@@ -108,7 +108,7 @@ export default function AddTargetSection({
                         <button
                             type="submit"
                             disabled={submitting}
-                            className="flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-[#a78bfa] text-sm font-medium text-[#0a0012] shadow-sm transition-all hover:brightness-110 active:brightness-95 disabled:opacity-60"
+                            className="flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-[#38bdf8] text-sm font-medium text-[#00113f] shadow-sm transition-all hover:brightness-110 active:brightness-95 disabled:opacity-60"
                         >
                             <span className="material-symbols-outlined text-[18px]">
                                 add_circle

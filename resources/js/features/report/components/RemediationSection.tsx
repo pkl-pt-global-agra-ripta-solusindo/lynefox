@@ -94,7 +94,7 @@ export default function RemediationSection({
                 </div>
 
                 <div className="grid grid-cols-1 gap-3.5 md:grid-cols-3 print:grid-cols-3">
-                    <div className="relative flex flex-col justify-between overflow-hidden rounded-xl bg-[#121215] p-5 shadow-md">
+                    <div className="relative flex flex-col justify-between overflow-hidden rounded-xl border border-white/5 bg-[#121216] p-5 shadow-md">
                         <span className="block text-[11px] font-bold tracking-widest text-[#a1a1aa] uppercase">
                             Overall Remediation
                         </span>
@@ -153,7 +153,7 @@ export default function RemediationSection({
                         </div>
                     </div>
 
-                    <div className="flex flex-col justify-between rounded-xl bg-[#121215] p-5 shadow-md">
+                    <div className="flex flex-col justify-between rounded-xl border border-white/5 bg-[#121216] p-5 shadow-md">
                         <div>
                             <div className="flex items-center justify-between">
                                 <span className="text-[11px] font-bold tracking-widest text-[#a1a1aa] uppercase">
@@ -188,7 +188,7 @@ export default function RemediationSection({
                         </div>
                     </div>
 
-                    <div className="flex flex-col justify-between rounded-xl bg-[#121215] p-5 shadow-md">
+                    <div className="flex flex-col justify-between rounded-xl border border-white/5 bg-[#121216] p-5 shadow-md">
                         <div>
                             <div className="flex items-center justify-between">
                                 <span className="text-[11px] font-bold tracking-widest text-[#a1a1aa] uppercase">
@@ -256,7 +256,7 @@ export default function RemediationSection({
 
                     <div className="flex items-center gap-3 text-xs">
                         <span className="flex items-center gap-1.5">
-                            <span className="h-2.5 w-2.5 rounded-full bg-[#a78bfa]" />
+                            <span className="h-2.5 w-2.5 rounded-full bg-[#38bdf8]" />
                             <span className="text-[11px] text-[#a1a1aa]">
                                 Mitigated
                             </span>
@@ -271,7 +271,7 @@ export default function RemediationSection({
                     </div>
                 </div>
 
-                <div className="flex flex-1 break-inside-avoid flex-col justify-between rounded-xl bg-[#121215] p-5 shadow-md">
+                <div className="flex flex-1 break-inside-avoid flex-col justify-between rounded-xl border border-white/5 bg-[#121216] p-5 shadow-md">
                     {progressSeries.length === 0 ? (
                         <div className="flex h-44 items-center justify-center font-mono text-xs text-[#71717a]">
                             No scan progress history found in database.
@@ -296,7 +296,7 @@ export default function RemediationSection({
                                     {chart.mitigated.areaPath && (
                                         <path
                                             d={chart.mitigated.areaPath}
-                                            fill="#a78bfa"
+                                            fill="#38bdf8"
                                             fillOpacity="0.14"
                                         />
                                     )}
@@ -305,7 +305,7 @@ export default function RemediationSection({
                                         <path
                                             d={chart.mitigated.linePath}
                                             fill="none"
-                                            stroke="#a78bfa"
+                                            stroke="#38bdf8"
                                             strokeWidth="2.5"
                                             strokeLinecap="round"
                                         />
@@ -328,7 +328,7 @@ export default function RemediationSection({
                                             cx={pt.x}
                                             cy={pt.y}
                                             r="3.5"
-                                            fill="#a78bfa"
+                                            fill="#38bdf8"
                                         />
                                     ))}
 

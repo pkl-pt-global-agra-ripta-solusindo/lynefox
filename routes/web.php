@@ -3,6 +3,8 @@
 
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\GlobalController;
+use App\Http\Controllers\NotificationController;
+use App\Http\Controllers\RegisterController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\ScanJobController;
 use App\Http\Controllers\ScanProfileController;
@@ -28,6 +30,14 @@ Route::middleware('auth')->group(function () {
     Route::get('/vulnerability', [VulnerabilityController::class, 'index'])->name('vulnerability');
     Route::get('/report', [ReportController::class, 'index'])->name('report');
 
+    Route::get('/register', [RegisterController::class, 'index'])->name('register');
+    Route::post('/register', [RegisterController::class, 'store'])->name('register.store');
+    Route::delete('/register/{user}', [RegisterController::class, 'destroy'])->name('register.destroy');
+
+    Route::post('/notifications/{notification}/read', [NotificationController::class, 'markRead'])->name('notifications.read');
+    Route::post('/notifications/read-all', [NotificationController::class, 'markAllRead'])->name('notifications.read-all');
+    Route::delete('/notifications', [NotificationController::class, 'destroyAll'])->name('notifications.clear');
+
     Route::get('/targets', [TargetController::class, 'index'])->name('targets.index');
     Route::post('/targets', [TargetController::class, 'store'])->name('targets.store');
     Route::patch('/targets/{target}/verify', [TargetController::class, 'verify'])->name('targets.verify');
@@ -43,6 +53,7 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/vulnerability-reviews', [VulnerabilityReviewController::class, 'index'])->name('vulnerability-reviews.index');
     Route::post('/vulnerability-reviews', [VulnerabilityReviewController::class, 'store'])->name('vulnerability-reviews.store');
+    Route::get('/evidence/{review}', [VulnerabilityReviewController::class, 'downloadEvidence'])->name('evidence.download');
 
     Route::get('/reports', [ReportController::class, 'index'])->name('reports.index');
 });

@@ -59,7 +59,7 @@ function ActiveScanSection({
               {
                   label: 'Medium',
                   value: activeScan.summaryMedium,
-                  colorClass: 'text-[#a78bfa]',
+                  colorClass: 'text-[#38bdf8]',
               },
               {
                   label: 'Low',
@@ -77,7 +77,7 @@ function ActiveScanSection({
                 {
                     label: 'Medium',
                     value: shownCompleted.summaryMedium,
-                    colorClass: 'text-[#a78bfa]',
+                    colorClass: 'text-[#38bdf8]',
                 },
                 {
                     label: 'Low',
@@ -88,7 +88,7 @@ function ActiveScanSection({
           : [];
 
     return (
-        <section className="relative flex flex-col gap-6 overflow-hidden rounded-xl bg-[#121215] p-6 shadow-sm">
+        <section className="relative flex flex-col gap-6 overflow-hidden rounded-xl border border-white/5 bg-[#121216] p-6 shadow-sm">
             <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
                     <span className="relative flex h-2.5 w-2.5">
@@ -136,14 +136,14 @@ function ActiveScanSection({
                             </span>
                             <span className="text-2xl font-bold text-[#fafafa]">
                                 {activeScan.progress}
-                                <span className="text-xs font-normal text-[#a78bfa]">
+                                <span className="text-xs font-normal text-[#38bdf8]">
                                     %
                                 </span>
                             </span>
                         </div>
                         <div className="h-2.5 w-full overflow-hidden rounded-full bg-[#09090b] p-0.5">
                             <div
-                                className="h-full rounded-full bg-[#a78bfa] shadow-sm transition-all duration-500"
+                                className="h-full rounded-full bg-[#38bdf8] shadow-sm transition-all duration-500"
                                 style={{
                                     width: `${Math.min(100, Math.max(0, activeScan.progress))}%`,
                                 }}
@@ -320,7 +320,7 @@ function ActiveScanSection({
                     <div className="flex items-center gap-3 pt-1">
                         <Link
                             href={`/vulnerabilities?scan_job_id=${shownCompleted.id}`}
-                            className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-[#a78bfa] px-4 py-2.5 text-xs font-semibold text-[#0a0012] shadow-sm transition-all hover:bg-[#a78bfa]/90"
+                            className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-[#38bdf8] px-4 py-2.5 text-xs font-semibold text-[#00113f] shadow-sm transition-all hover:bg-[#38bdf8]/90"
                         >
                             <span className="material-symbols-outlined text-[16px]">
                                 bug_report
@@ -345,7 +345,7 @@ function ActiveScanSection({
                         <span className="text-[#a1a1aa]">0%</span>
                     </div>
                     <div className="h-2 w-full overflow-hidden rounded-full bg-[#09090b]">
-                        <div className="h-full w-0 rounded-full bg-[#a78bfa]" />
+                        <div className="h-full w-0 rounded-full bg-[#38bdf8]" />
                     </div>
                     <p className="pt-1">
                         No queued or running scan jobs in database. Select a

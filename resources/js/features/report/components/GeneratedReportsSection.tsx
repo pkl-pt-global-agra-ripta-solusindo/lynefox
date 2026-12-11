@@ -9,7 +9,7 @@ export default function GeneratedReportsSection({
     reports,
 }: GeneratedReportsSectionProps) {
     return (
-        <section className="mb-8 flex flex-col gap-4 rounded-xl bg-[#121215] p-4 shadow-md md:p-6">
+        <section className="mb-8 flex flex-col gap-4 rounded-xl border border-white/5 bg-[#121216] p-4 shadow-md md:p-6">
             <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
                 <div>
                     <h2 className="text-base font-bold tracking-tight text-[#fafafa]">
@@ -38,7 +38,7 @@ export default function GeneratedReportsSection({
                             <div className="flex items-start justify-between gap-3">
                                 <div>
                                     <div className="flex items-center gap-2">
-                                        <span className="rounded bg-[#7c3aed]/25 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[#a78bfa]">
+                                        <span className="rounded bg-[#0066ff]/25 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[#38bdf8]">
                                             {rep.format}
                                         </span>
                                         <span className="font-mono text-[11px] text-[#71717a]">
@@ -68,7 +68,7 @@ export default function GeneratedReportsSection({
                                     </strong>{' '}
                                     • By {rep.generatedByName}
                                 </span>
-                                <span className="text-[#a78bfa]">
+                                <span className="text-[#38bdf8]">
                                     {rep.filePath}
                                 </span>
                             </div>

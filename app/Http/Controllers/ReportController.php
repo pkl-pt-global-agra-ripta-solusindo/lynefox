@@ -76,7 +76,7 @@ class ReportController extends Controller
             $open = $job->vulnerabilities->whereNotIn('status', $resolvedStatuses)->count();
 
             return [
-                'label' => $timestamp?->format('M d') ?? 'Scan #'.$job->id,
+                'label' => $timestamp?->format('d M H:i') ?? 'Scan #'.$job->id,
                 'mitigated' => $mitigated,
                 'open' => $open,
             ];
@@ -110,7 +110,7 @@ class ReportController extends Controller
                 $latestScan = $target->scanJobs->sortByDesc('id')->first();
                 $latestReport = $target->reports->sortByDesc('id')->first();
 
-                $due = ($latestReport?->created_at ?? $latestScan?->finished_at ?? $target->updated_at)?->format('M d, Y') ?? 'N/A';
+                $due = ($latestReport?->created_at ?? $latestScan?->finished_at ?? $target->updated_at)?->format('d M Y') ?? 'N/A';
 
                 if ($progress === 100 && $total > 0) {
                     $status = 'Completed';
@@ -120,7 +120,7 @@ class ReportController extends Controller
                     $statusTone = 'red';
                 } elseif ($latestScan !== null && in_array($latestScan->status, ['running', 'queued'], true)) {
                     $status = 'In Progress';
-                    $statusTone = 'purple';
+                    $statusTone = 'blue';
                 } elseif ($total === 0) {
                     $status = 'Pending Scan';
                     $statusTone = 'amber';
@@ -163,7 +163,7 @@ class ReportController extends Controller
                 'targetId' => $report->target_id,
                 'targetName' => $report->target?->name ?? 'All Targets',
                 'generatedByName' => $report->generatedBy->name ?? 'System',
-                'createdAtFormatted' => $report->created_at?->format('M d, Y H:i') ?? 'N/A',
+                'createdAtFormatted' => $report->created_at?->format('d M Y, H:i T') ?? 'N/A',
             ])
             ->values()
             ->all();

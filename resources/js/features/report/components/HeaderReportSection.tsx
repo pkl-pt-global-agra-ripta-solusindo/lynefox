@@ -69,7 +69,7 @@ export default function HeaderReportSection({
                         onClick={() => window.print()}
                         className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-[#18181b] px-3.5 py-2 text-xs font-medium text-[#fafafa] shadow-sm transition-colors hover:bg-[#1e1e22]"
                     >
-                        <MaterialIcon className="text-[16px] text-[#a78bfa]">
+                        <MaterialIcon className="text-[16px] text-[#38bdf8]">
                             picture_as_pdf
                         </MaterialIcon>
                         Export PDF
@@ -85,7 +85,7 @@ export default function HeaderReportSection({
                             const url = URL.createObjectURL(blob);
                             const link = document.createElement('a');
                             link.href = url;
-                            link.download = '4test-report.html';
+                            link.download = 'lynefox-report.html';
                             link.click();
                             URL.revokeObjectURL(url);
                         }}
@@ -123,7 +123,7 @@ export default function HeaderReportSection({
                                         }
                                         className={`w-full cursor-pointer px-3 py-1.5 text-left transition-colors hover:bg-[#1e1e22] ${
                                             selectedRange === range.value
-                                                ? 'font-medium text-[#a78bfa]'
+                                                ? 'font-medium text-[#38bdf8]'
                                                 : 'text-[#fafafa]'
                                         }`}
                                     >

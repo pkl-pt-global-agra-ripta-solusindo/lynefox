@@ -24,12 +24,12 @@ function ScanConfigurationSection({
         !selectedTargetVerified;
 
     return (
-        <section className="relative flex flex-col gap-7 overflow-hidden rounded-xl bg-[#121215] p-6 shadow-sm">
-            <div className="pointer-events-none absolute -top-20 -right-20 h-64 w-64 rounded-full bg-[#a78bfa]/5 blur-3xl" />
+        <section className="relative flex flex-col gap-7 overflow-hidden rounded-xl border border-white/5 bg-[#121216] p-6 shadow-sm">
+            <div className="pointer-events-none absolute -top-20 -right-20 h-64 w-64 rounded-full bg-[#38bdf8]/5 blur-3xl" />
 
             <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2.5">
-                    <div className="flex h-7 w-7 items-center justify-center rounded-md bg-[#18181b] text-[#a78bfa]">
+                    <div className="flex h-7 w-7 items-center justify-center rounded-md bg-[#18181b] text-[#38bdf8]">
                         <span className="material-symbols-outlined text-[18px]">
                             tune
                         </span>
@@ -47,7 +47,7 @@ function ScanConfigurationSection({
             <div className="flex flex-col gap-2.5">
                 <div className="flex items-center justify-between">
                     <label className="flex items-center gap-2 text-xs font-medium tracking-wider text-[#a1a1aa] uppercase">
-                        <span className="flex h-4 w-4 items-center justify-center rounded-full bg-[#1e1e22] text-[10px] font-bold text-[#a78bfa]">
+                        <span className="flex h-4 w-4 items-center justify-center rounded-full bg-[#1e1e22] text-[10px] font-bold text-[#38bdf8]">
                             1
                         </span>
                         Target Internal Asset
@@ -62,7 +62,7 @@ function ScanConfigurationSection({
                     <select
                         value={selectedTargetId}
                         onChange={(e) => onTargetChange(e.target.value)}
-                        className="w-full cursor-pointer appearance-none rounded-lg bg-[#0f0f12] px-3.5 py-3 pr-10 font-mono text-xs text-[#fafafa] shadow-inner transition-colors focus:ring-2 focus:ring-[#a78bfa] focus:outline-none"
+                        className="w-full cursor-pointer appearance-none rounded-lg bg-[#0f0f12] px-3.5 py-3 pr-10 font-mono text-xs text-[#fafafa] shadow-inner transition-colors focus:ring-2 focus:ring-[#38bdf8] focus:outline-none"
                     >
                         {targets.length === 0 ? (
                             <option value="">
@@ -99,7 +99,7 @@ function ScanConfigurationSection({
             {/* Step 2: profile */}
             <div className="flex flex-col gap-3">
                 <label className="flex items-center gap-2 text-xs font-medium tracking-wider text-[#a1a1aa] uppercase">
-                    <span className="flex h-4 w-4 items-center justify-center rounded-full bg-[#1e1e22] text-[10px] font-bold text-[#a78bfa]">
+                    <span className="flex h-4 w-4 items-center justify-center rounded-full bg-[#1e1e22] text-[10px] font-bold text-[#38bdf8]">
                         2
                     </span>
                     Choose Scan Profile
@@ -127,7 +127,7 @@ function ScanConfigurationSection({
                                     }
                                     className={`group relative flex cursor-pointer flex-col justify-between gap-4 overflow-hidden rounded-lg p-4 text-left shadow-sm transition-all ${
                                         active
-                                            ? 'bg-[#18181b] ring-1 ring-[#a78bfa]/40'
+                                            ? 'bg-[#18181b] ring-1 ring-[#38bdf8]/40'
                                             : 'bg-[#0f0f12] hover:bg-[#18181b]'
                                     }`}
                                 >
@@ -146,7 +146,7 @@ function ScanConfigurationSection({
                                         <div
                                             className={`flex h-5 w-5 items-center justify-center rounded-full ${
                                                 active
-                                                    ? 'bg-[#a78bfa] text-[#0a0012]'
+                                                    ? 'bg-[#38bdf8] text-[#00113f]'
                                                     : 'bg-[#1e1e22] text-transparent group-hover:text-[#a1a1aa]/40'
                                             }`}
                                         >
@@ -180,7 +180,7 @@ function ScanConfigurationSection({
             {/* <div className="flex flex-col gap-3 rounded-lg bg-[#0f0f12] p-4">
                 <div className="flex items-center justify-between">
                     <label className="flex items-center gap-2 text-xs font-medium tracking-wider text-[#a1a1aa] uppercase">
-                        <span className="flex h-4 w-4 items-center justify-center rounded-full bg-[#1e1e22] text-[10px] font-bold text-[#a78bfa]">
+                        <span className="flex h-4 w-4 items-center justify-center rounded-full bg-[#1e1e22] text-[10px] font-bold text-[#38bdf8]">
                             3
                         </span>
                         Network Throttle Protection
@@ -198,7 +198,7 @@ function ScanConfigurationSection({
                         onChange={(e) =>
                             onThrottleChange(Number(e.target.value))
                         }
-                        className="h-2 w-full cursor-pointer rounded-lg bg-[#1e1e22] accent-[#a78bfa]"
+                        className="h-2 w-full cursor-pointer rounded-lg bg-[#1e1e22] accent-[#38bdf8]"
                     />
                     <div className="min-w-[90px] text-right">
                         <span className="font-mono text-sm font-bold text-[#fafafa]">
@@ -234,7 +234,7 @@ function ScanConfigurationSection({
                     type="button"
                     disabled={startDisabled}
                     onClick={onStartScan}
-                    className="flex w-full cursor-pointer items-center justify-center gap-2.5 rounded-lg bg-[#a78bfa] px-6 py-3 text-xs font-semibold tracking-wide text-[#0a0012] shadow-md transition-all hover:bg-[#a78bfa]/90 disabled:opacity-60 sm:w-auto"
+                    className="flex w-full cursor-pointer items-center justify-center gap-2.5 rounded-lg bg-[#38bdf8] px-6 py-3 text-xs font-semibold tracking-wide text-[#00113f] shadow-md transition-all hover:bg-[#38bdf8]/90 disabled:opacity-60 sm:w-auto"
                 >
                     <span className="material-symbols-outlined text-[18px]">
                         {scanStartedNotice ? 'check_circle' : 'rocket_launch'}

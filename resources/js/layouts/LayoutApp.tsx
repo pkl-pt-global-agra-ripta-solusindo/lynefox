@@ -1,74 +1,140 @@
-import { Head, Link, usePage, router } from '@inertiajs/react';
-import { type ReactNode, useState } from 'react';
+import { type ReactNode, useEffect, useMemo, useState } from 'react';
+import { Head, Link, router, usePage } from '@inertiajs/react';
+import Logo from '@/components/Logo';
+
+type UserRole = 'admin_checker' | 'admin_approver' | 'admin_master';
+
+interface AuthUser {
+    id: number;
+    name: string;
+    email: string;
+    role?: UserRole;
+}
+
+interface InboxNotification {
+    id: number;
+    type: string;
+    title: string;
+    message: string;
+    link: string | null;
+    isRead: boolean;
+    createdAt: string | null;
+    createdAtHuman: string;
+}
+
+interface SystemInfo {
+    appName: string;
+    version: string;
+    timezone: string;
+    zapConfigured: boolean;
+    zapEndpoint: string | null;
+    scope: {
+        total: number;
+        verified: number;
+        coverage: number;
+    };
+}
+
+interface SharedProps {
+    auth?: { user?: AuthUser | null };
+    notifications?: InboxNotification[];
+    unreadNotifications?: number;
+    system?: SystemInfo;
+    flash?: { success?: string | null; error?: string | null };
+}
 
 interface LayoutAppProps {
     children: ReactNode;
     title?: string;
 }
 
-interface AuthUser {
-    id: number;
-    name: string;
-    email: string;
-}
-
 interface NavItem {
     label: string;
     href: string;
-    component: string;
     icon: string;
+    roles?: UserRole[];
 }
 
 const NAV_ITEMS: NavItem[] = [
+    { label: 'Dashboard', href: '/', icon: 'dashboard' },
+    { label: 'Targets', href: '/management', icon: 'hub' },
+    { label: 'Scan Center', href: '/scan', icon: 'radar' },
+    { label: 'Vulnerabilities', href: '/vulnerability', icon: 'bug_report' },
+    { label: 'Reports', href: '/report', icon: 'description' },
     {
-        label: 'Dashboard',
-        href: '/',
-        component: 'Admin/GlobalPage',
-        icon: 'dashboard',
-    },
-    {
-        label: 'Targets',
-        href: '/management',
-        component: 'Admin/ManagementPage',
-        icon: 'hub',
-    },
-    {
-        label: 'Scan Center',
-        href: '/scan',
-        component: 'Admin/ScanPage',
-        icon: 'radar',
-    },
-    {
-        label: 'Vulnerabilities',
-        href: '/vulnerability',
-        component: 'Admin/VulnerabilityPage',
-        icon: 'bug_report',
-    },
-    {
-        label: 'Reports',
-        href: '/report',
-        component: 'Admin/ReportPage',
-        icon: 'description',
+        label: 'Accounts',
+        href: '/register',
+        icon: 'manage_accounts',
+        roles: ['admin_master'],
     },
 ];
 
-export default function LayoutApp({ children, title }: LayoutAppProps) {
-    const { url, component, props } = usePage();
+const PAGE_META: Record<string, { title: string; subtitle: string }> = {
+    '/': {
+        title: 'Security Overview',
+        subtitle: 'Live posture of every authorized target and finding.',
+    },
+    '/management': {
+        title: 'Target Management',
+        subtitle: 'Register, validate, and scope internal assets.',
+    },
+    '/scan': {
+        title: 'Scan Center',
+        subtitle: 'Run OWASP ZAP assessments and monitor progress.',
+    },
+    '/vulnerability': {
+        title: 'Vulnerability & Remediation',
+        subtitle: 'Review findings and verify evidence-based fixes.',
+    },
+    '/report': {
+        title: 'Executive Reporting',
+        subtitle: 'Remediation performance and audit-ready summaries.',
+    },
+    '/register': {
+        title: 'Account Provisioning',
+        subtitle: 'Administrator-driven account and role management.',
+    },
+};
 
-    // Mengambil data pengguna yang sedang login
-    const authUser =
-        (
-            props as typeof props & {
-                auth?: {
-                    user: AuthUser | null;
-                };
-            }
-        ).auth?.user ?? null;
+const ROLE_LABEL: Record<UserRole, string> = {
+    admin_master: 'Master Admin',
+    admin_approver: 'Approver',
+    admin_checker: 'Checker',
+};
+
+function roleTone(role?: UserRole): string {
+    switch (role) {
+        case 'admin_master':
+            return 'bg-[#0066ff]/15 text-[#7dd3fc] border-[#0066ff]/30';
+        case 'admin_approver':
+            return 'bg-amber-400/10 text-amber-300 border-amber-400/25';
+        default:
+            return 'bg-[#34d399]/10 text-[#34d399] border-[#34d399]/25';
+    }
+}
+
+export default function LayoutApp({ children, title }: LayoutAppProps) {
+    const page = usePage();
+    const props = page.props as SharedProps;
+
+    const pathname = page.url.split('?')[0] ?? '/';
+
+    const authUser = props.auth?.user ?? null;
+    const notifications = props.notifications ?? [];
+    const unreadCount = props.unreadNotifications ?? 0;
+    const system: SystemInfo = props.system ?? {
+        appName: 'LyneFox',
+        version: '1.0.0',
+        timezone: 'Asia/Jakarta',
+        zapConfigured: false,
+        zapEndpoint: null,
+        scope: { total: 0, verified: 0, coverage: 0 },
+    };
 
     const userName = authUser?.name ?? 'User';
     const userEmail = authUser?.email ?? '';
+    const userRole = authUser?.role;
 
-    // Membuat inisial dari nama pengguna
     const userInitial =
         userName
             .trim()
@@ -79,106 +145,87 @@ export default function LayoutApp({ children, title }: LayoutAppProps) {
             .toUpperCase() || 'U';
 
     const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
-    const [headerSearch, setHeaderSearch] = useState('');
     const [notificationsOpen, setNotificationsOpen] = useState(false);
-    const [hasUnread, setHasUnread] = useState(true);
     const [settingsOpen, setSettingsOpen] = useState(false);
+    const [dismissedFlash, setDismissedFlash] = useState(false);
 
-    // Mengecek menu yang sedang aktif
+    useEffect(() => {
+        setDismissedFlash(false);
+    }, [props.flash?.success, props.flash?.error]);
+
+    const meta = useMemo(() => {
+        return (
+            PAGE_META[pathname] ?? {
+                title: 'LyneFox',
+                subtitle: 'Internal penetration testing workspace.',
+            }
+        );
+    }, [pathname]);
+
+    const showFlash =
+        !dismissedFlash && (props.flash?.success || props.flash?.error);
+
     const isNavActive = (item: NavItem): boolean => {
-        if (component === item.component) {
-            return true;
-        }
-
-        const cleanUrl = url.split('?')[0];
-
         if (item.href === '/') {
-            return cleanUrl === '/';
+            return pathname === '/';
         }
 
-        return cleanUrl.startsWith(item.href);
+        return pathname.startsWith(item.href);
+    };
+
+    const handleNotificationClick = (notification: InboxNotification) => {
+        const finish = () => {
+            setNotificationsOpen(false);
+
+            if (notification.link) {
+                router.visit(notification.link);
+            }
+        };
+
+        if (notification.isRead) {
+            finish();
+
+            return;
+        }
+
+        router.post(
+            `/notifications/${notification.id}/read`,
+            {},
+            { preserveScroll: true, onSuccess: finish },
+        );
+    };
+
+    const markAllRead = () => {
+        router.post('/notifications/read-all', {}, { preserveScroll: true });
+    };
+
+    const clearInbox = () => {
+        router.delete('/notifications', { preserveScroll: true });
     };
 
     return (
-        <div className="dark min-h-screen bg-[#09090b] font-['Geist',sans-serif] text-[#fafafa] antialiased">
-            <Head title={title}>
-                <link
-                    head-key="font-material-symbols"
-                    rel="stylesheet"
-                    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
-                />
+        <div className="dark min-h-screen bg-[#09090b] text-[#fafafa] antialiased">
+            <Head title={title} />
 
-                <link
-                    head-key="font-geist"
-                    rel="stylesheet"
-                    href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap"
-                />
-
-                <style head-key="pentesthub-base">{`
-                    html, body {
-                        margin: 0;
-                        padding: 0;
-                        background-color: #09090b;
-                        color: #fafafa;
-                        overscroll-behavior: none;
-                    }
-
-                    ::-webkit-scrollbar {
-                        display: none;
-                    }
-
-                    .material-symbols-outlined {
-                        font-family: 'Material Symbols Outlined';
-                        font-weight: normal;
-                        font-style: normal;
-                        line-height: 1;
-                        letter-spacing: normal;
-                        text-transform: none;
-                        display: inline-block;
-                        white-space: nowrap;
-                        word-wrap: normal;
-                        direction: ltr;
-                        -webkit-font-feature-settings: 'liga';
-                        -webkit-font-smoothing: antialiased;
-                    }
-                `}</style>
-            </Head>
-
-            {/* Mobile Sidebar Overlay */}
             {mobileSidebarOpen && (
                 <div
-                    className="fixed inset-0 z-40 bg-black/60 backdrop-blur-xs lg:hidden"
+                    className="fixed inset-0 z-40 bg-black/70 backdrop-blur-sm lg:hidden"
                     onClick={() => setMobileSidebarOpen(false)}
                 />
             )}
 
             {/* Sidebar */}
             <aside
-                className={`fixed top-0 left-0 z-50 flex h-full w-64 flex-col justify-between bg-[#0f0f12] shadow-[0_1px_8px_rgba(0,0,0,0.04)] transition-transform duration-200 print:hidden ${
+                className={`fixed top-0 left-0 z-50 flex h-full w-64 flex-col justify-between border-r border-white/5 bg-[#0c0c10] transition-transform duration-200 print:hidden ${
                     mobileSidebarOpen
                         ? 'translate-x-0'
                         : '-translate-x-full lg:translate-x-0'
                 }`}
             >
                 <div className="flex flex-col">
-                    {/* Logo */}
-                    <div className="flex h-16 items-center justify-between px-6">
-                        <Link href="/" className="flex items-center gap-3">
-                            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#7c3aed] text-[#ede9fe]">
-                                <span className="material-symbols-outlined text-[20px]">
-                                    security
-                                </span>
-                            </div>
-
-                            <div className="flex flex-col">
-                                <span className="text-base leading-none font-bold tracking-tight text-[#fafafa]">
-                                    4test
-                                </span>
-
-                                <span className="mt-1 text-[11px] tracking-wider text-[#34d399] uppercase">
-                                    4test v1.0
-                                </span>
-                            </div>
+                    <div className="flex h-16 items-center justify-between border-b border-white/5 px-5">
+                        <Link href="/" onClick={() => setMobileSidebarOpen(false)}>
+                            <Logo />
                         </Link>
 
                         <button
@@ -193,9 +240,17 @@ export default function LayoutApp({ children, title }: LayoutAppProps) {
                         </button>
                     </div>
 
-                    {/* Navigation */}
-                    <nav className="mt-4 flex flex-col gap-1 px-3">
-                        {NAV_ITEMS.map((item) => {
+                    <nav className="mt-5 flex flex-col gap-1 px-3">
+                        <p className="mb-2 px-3 text-[10px] font-semibold tracking-[0.18em] text-[#52525b] uppercase">
+                            Workspace
+                        </p>
+
+                        {NAV_ITEMS.filter(
+                            (item) =>
+                                !item.roles ||
+                                (userRole !== undefined &&
+                                    item.roles.includes(userRole)),
+                        ).map((item) => {
                             const active = isNavActive(item);
 
                             return (
@@ -204,13 +259,23 @@ export default function LayoutApp({ children, title }: LayoutAppProps) {
                                     href={item.href}
                                     onClick={() => setMobileSidebarOpen(false)}
                                     aria-current={active ? 'page' : undefined}
-                                    className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition-colors ${
+                                    className={`group relative flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition-colors ${
                                         active
-                                            ? 'bg-[#18181b] font-semibold text-[#a78bfa]'
-                                            : 'text-[#a1a1aa] hover:bg-[#121215] hover:text-[#fafafa]'
+                                            ? 'bg-[#38bdf8]/10 font-semibold text-[#7dd3fc]'
+                                            : 'text-[#a1a1aa] hover:bg-[#141419] hover:text-[#fafafa]'
                                     }`}
                                 >
-                                    <span className="material-symbols-outlined text-[20px]">
+                                    {active && (
+                                        <span className="absolute top-1/2 left-0 h-5 w-0.5 -translate-y-1/2 rounded-full bg-[#38bdf8]" />
+                                    )}
+
+                                    <span
+                                        className={`material-symbols-outlined text-[20px] ${
+                                            active
+                                                ? 'text-[#38bdf8]'
+                                                : 'text-[#71717a] group-hover:text-[#a1a1aa]'
+                                        }`}
+                                    >
                                         {item.icon}
                                     </span>
 
@@ -219,52 +284,67 @@ export default function LayoutApp({ children, title }: LayoutAppProps) {
                             );
                         })}
 
-                        {/* Settings Button */}
                         <button
                             type="button"
                             onClick={() => {
-                                setSettingsOpen((v) => !v);
+                                setSettingsOpen(true);
                                 setMobileSidebarOpen(false);
                             }}
-                            className="flex cursor-pointer items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm text-[#a1a1aa] transition-colors hover:bg-[#121215] hover:text-[#fafafa]"
+                            className="group flex cursor-pointer items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm text-[#a1a1aa] transition-colors hover:bg-[#141419] hover:text-[#fafafa]"
                         >
-                            <span className="material-symbols-outlined text-[20px]">
+                            <span className="material-symbols-outlined text-[20px] text-[#71717a] group-hover:text-[#a1a1aa]">
                                 settings
                             </span>
-
                             <span>Settings</span>
                         </button>
                     </nav>
                 </div>
 
-                {/* Target Scope */}
-                <div className="m-3 rounded-lg bg-[#121215] p-4">
+                {/* Live scope summary */}
+                <div className="m-3 rounded-xl border border-white/5 bg-[#121216] p-4">
                     <div className="mb-2 flex items-center justify-between">
-                        <span className="text-[11px] font-medium tracking-wider text-[#a1a1aa] uppercase">
+                        <span className="text-[10px] font-semibold tracking-[0.16em] text-[#a1a1aa] uppercase">
                             Target Scope
                         </span>
-
-                        <span className="text-[11px] font-medium text-[#34d399]">
-                            Active
+                        <span
+                            className={`text-[11px] font-semibold ${
+                                system.scope.coverage >= 80
+                                    ? 'text-[#34d399]'
+                                    : 'text-amber-300'
+                            }`}
+                        >
+                            {system.scope.coverage}%
                         </span>
                     </div>
 
-                    <div className="mb-2 h-1.5 w-full overflow-hidden rounded-full bg-[#1e1e22]">
-                        <div className="h-full w-3/4 rounded-full bg-[#34d399]" />
+                    <div className="mb-2 h-1.5 w-full overflow-hidden rounded-full bg-[#1e1e24]">
+                        <div
+                            className="h-full rounded-full bg-gradient-to-r from-[#0066ff] to-[#38bdf8] transition-all"
+                            style={{ width: `${system.scope.coverage}%` }}
+                        />
                     </div>
 
-                    <p className="text-[11px] text-[#a1a1aa]">
-                        18 of 24 assets validated
+                    <p className="text-[11px] text-[#71717a]">
+                        {system.scope.verified} of {system.scope.total} assets
+                        validated
                     </p>
+
+                    <div className="mt-3 flex items-center gap-1.5 border-t border-white/5 pt-3 text-[10px] text-[#52525b]">
+                        <span className="material-symbols-outlined text-[14px]">
+                            schedule
+                        </span>
+                        <span>{system.timezone}</span>
+                        <span className="ml-auto font-mono">
+                            v{system.version}
+                        </span>
+                    </div>
                 </div>
             </aside>
 
-            {/* Main Area */}
+            {/* Main area */}
             <div className="lg:pl-64 print:pl-0">
-                {/* Header */}
-                <header className="fixed top-0 right-0 left-0 z-40 flex h-16 items-center justify-between bg-[#0c0c0f]/80 px-4 shadow-[0_1px_8px_rgba(0,0,0,0.04)] backdrop-blur-xl lg:left-64 lg:px-8 print:hidden">
-                    {/* Search */}
-                    <div className="flex max-w-md flex-1 items-center gap-3">
+                <header className="fixed top-0 right-0 left-0 z-40 flex h-16 items-center justify-between border-b border-white/5 bg-[#09090b]/85 px-4 backdrop-blur-xl lg:left-64 lg:px-8 print:hidden">
+                    <div className="flex min-w-0 items-center gap-3">
                         <button
                             type="button"
                             onClick={() => setMobileSidebarOpen(true)}
@@ -276,35 +356,31 @@ export default function LayoutApp({ children, title }: LayoutAppProps) {
                             </span>
                         </button>
 
-                        <div className="relative w-full">
-                            <span className="material-symbols-outlined absolute top-1/2 left-3 -translate-y-1/2 text-[18px] text-[#a1a1aa]">
-                                search
-                            </span>
-
-                            <input
-                                type="text"
-                                value={headerSearch}
-                                onChange={(e) =>
-                                    setHeaderSearch(e.target.value)
-                                }
-                                placeholder="Search target, vulnerability, or project..."
-                                className="h-9 w-full rounded-lg bg-[#121215] pr-4 pl-9 text-xs text-[#fafafa] placeholder:text-[#71717a] focus:ring-1 focus:ring-[#a78bfa] focus:outline-none"
-                            />
+                        <div className="min-w-0">
+                            <h2 className="truncate text-sm font-semibold text-[#fafafa]">
+                                {meta.title}
+                            </h2>
+                            <p className="hidden truncate text-[11px] text-[#71717a] sm:block">
+                                {meta.subtitle}
+                            </p>
                         </div>
                     </div>
 
-                    {/* Header Right */}
-                    <div className="flex items-center gap-6">
-                        {/* Network Status */}
-                        <div className="hidden items-center gap-2 rounded bg-[#0f0f12] px-3 py-1 font-mono text-xs xl:flex">
-                            <span className="h-2 w-2 animate-pulse rounded-full bg-[#34d399]" />
-
-                            <span className="text-[#fafafa]">10.150.0.1</span>
-
-                            <span className="text-[#71717a]">•</span>
-
-                            <span className="text-[#a1a1aa]">
-                                RFC-1918 Enforced
+                    <div className="flex items-center gap-2 sm:gap-4">
+                        {/* Live environment state */}
+                        <div className="hidden items-center gap-2 rounded-lg border border-white/5 bg-[#121216] px-3 py-1.5 md:flex">
+                            <span
+                                className={`h-1.5 w-1.5 rounded-full ${
+                                    system.zapConfigured
+                                        ? 'bg-[#34d399]'
+                                        : 'bg-amber-400'
+                                }`}
+                            />
+                            <span className="text-[10px] font-medium tracking-wide text-[#a1a1aa] uppercase">
+                                ZAP{' '}
+                                {system.zapConfigured
+                                    ? 'connected'
+                                    : 'not configured'}
                             </span>
                         </div>
 
@@ -312,79 +388,157 @@ export default function LayoutApp({ children, title }: LayoutAppProps) {
                         <div className="relative">
                             <button
                                 type="button"
-                                onClick={() => {
-                                    setNotificationsOpen((v) => !v);
-                                    setHasUnread(false);
-                                }}
-                                className="relative cursor-pointer rounded-lg p-1.5 text-[#a1a1aa] transition-colors hover:bg-[#121215] hover:text-[#fafafa]"
+                                onClick={() =>
+                                    setNotificationsOpen((value) => !value)
+                                }
+                                className="relative cursor-pointer rounded-lg p-2 text-[#a1a1aa] transition-colors hover:bg-[#121215] hover:text-[#fafafa]"
                                 aria-label="Notifications"
                             >
                                 <span className="material-symbols-outlined text-[20px]">
                                     notifications
                                 </span>
 
-                                {hasUnread && (
-                                    <span className="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-[#ef4444]" />
+                                {unreadCount > 0 && (
+                                    <span className="absolute top-0.5 right-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#ef4444] px-1 text-[9px] font-bold text-white">
+                                        {unreadCount > 9 ? '9+' : unreadCount}
+                                    </span>
                                 )}
                             </button>
 
                             {notificationsOpen && (
-                                <div className="absolute top-full right-0 z-50 mt-2 w-72 rounded-xl border border-[#27272a] bg-[#121215] p-3 shadow-xl">
-                                    <div className="mb-2 text-xs font-semibold text-[#fafafa]">
-                                        Security Alerts
-                                    </div>
+                                <>
+                                    <div
+                                        className="fixed inset-0 z-40"
+                                        onClick={() =>
+                                            setNotificationsOpen(false)
+                                        }
+                                    />
 
-                                    <div className="space-y-2 text-[11px] text-[#a1a1aa]">
-                                        <div className="rounded-lg bg-[#0f0f12] p-2">
-                                            <div className="font-medium text-[#fafafa]">
-                                                SEC-2024-8902 Ready for Review
+                                    <div className="absolute top-full right-0 z-50 mt-2 w-[22rem] overflow-hidden rounded-xl border border-white/10 bg-[#121216] shadow-2xl">
+                                        <div className="flex items-center justify-between border-b border-white/5 px-4 py-3">
+                                            <div>
+                                                <div className="text-xs font-semibold text-[#fafafa]">
+                                                    Notification Center
+                                                </div>
+                                                <div className="text-[10px] text-[#71717a]">
+                                                    {unreadCount} unread
+                                                </div>
                                             </div>
 
-                                            <div>
-                                                BOLA remediation PR #1084
-                                                awaiting sign-off.
+                                            <div className="flex items-center gap-2">
+                                                <button
+                                                    type="button"
+                                                    onClick={markAllRead}
+                                                    className="cursor-pointer text-[10px] font-medium text-[#38bdf8] hover:text-[#7dd3fc]"
+                                                >
+                                                    Mark all read
+                                                </button>
+                                                {notifications.length >
+                                                    0 && (
+                                                    <button
+                                                        type="button"
+                                                        onClick={clearInbox}
+                                                        className="cursor-pointer text-[10px] text-[#71717a] hover:text-[#ef4444]"
+                                                    >
+                                                        Clear
+                                                    </button>
+                                                )}
                                             </div>
                                         </div>
 
-                                        <div className="rounded-lg bg-[#0f0f12] p-2">
-                                            <div className="font-medium text-[#fafafa]">
-                                                Scan PID #9482 at 68%
-                                            </div>
+                                        <div className="max-h-80 overflow-y-auto">
+                                            {notifications.length === 0 ? (
+                                                <div className="px-4 py-8 text-center text-xs text-[#71717a]">
+                                                    No notifications yet. Real
+                                                    system activity will appear
+                                                    here.
+                                                </div>
+                                            ) : (
+                                                notifications.map((item) => (
+                                                    <button
+                                                        key={item.id}
+                                                        type="button"
+                                                        onClick={() =>
+                                                            handleNotificationClick(
+                                                                item,
+                                                            )
+                                                        }
+                                                        className={`flex w-full cursor-pointer items-start gap-3 border-b border-white/5 px-4 py-3 text-left transition-colors last:border-0 hover:bg-[#18181b] ${
+                                                            item.isRead
+                                                                ? 'opacity-70'
+                                                                : ''
+                                                        }`}
+                                                    >
+                                                        <span
+                                                            className={`mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full ${
+                                                                item.isRead
+                                                                    ? 'bg-[#1e1e24] text-[#71717a]'
+                                                                    : 'bg-[#0066ff]/15 text-[#38bdf8]'
+                                                            }`}
+                                                        >
+                                                            <span className="material-symbols-outlined text-[15px]">
+                                                                {item.type.startsWith(
+                                                                    'scan',
+                                                                )
+                                                                    ? 'radar'
+                                                                    : item.type.startsWith(
+                                                                            'remediation',
+                                                                        )
+                                                                      ? 'verified_user'
+                                                                      : item.type.startsWith(
+                                                                            'account',
+                                                                        )
+                                                                        ? 'person_add'
+                                                                        : 'hub'}
+                                                            </span>
+                                                        </span>
 
-                                            <div>
-                                                internal-api.local/v1 active.
-                                            </div>
+                                                        <span className="min-w-0 flex-1">
+                                                            <span className="flex items-center gap-2">
+                                                                <span className="truncate text-xs font-semibold text-[#fafafa]">
+                                                                    {item.title}
+                                                                </span>
+                                                                {!item.isRead && (
+                                                                    <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#38bdf8]" />
+                                                                )}
+                                                            </span>
+                                                            <span className="mt-0.5 line-clamp-2 block text-[11px] leading-snug text-[#a1a1aa]">
+                                                                {item.message}
+                                                            </span>
+                                                            <span className="mt-1 block text-[10px] text-[#52525b]">
+                                                                {
+                                                                    item.createdAtHuman
+                                                                }
+                                                            </span>
+                                                        </span>
+                                                    </button>
+                                                ))
+                                            )}
                                         </div>
                                     </div>
-                                </div>
+                                </>
                             )}
                         </div>
 
-                        {/* User Profile */}
-                        <div className="flex items-center gap-3 border-l border-[#27272a] pl-4">
-                            {/* User Information */}
+                        {/* User */}
+                        <div className="flex items-center gap-3 border-l border-white/10 pl-3 sm:pl-4">
                             <div className="hidden text-right sm:block">
                                 <div className="text-xs leading-tight font-semibold text-[#fafafa]">
                                     {userName}
                                 </div>
-
-                                <div className="mt-1 text-[11px] leading-tight text-[#a1a1aa]">
+                                <div className="mt-1 text-[10px] leading-tight text-[#71717a]">
                                     {userEmail}
                                 </div>
                             </div>
 
-                            {/* User Avatar */}
-                            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#7c3aed]">
-                                <span className="text-xs font-bold text-white">
-                                    {userInitial}
-                                </span>
+                            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-[#0066ff] to-[#38bdf8] text-xs font-bold text-white">
+                                {userInitial}
                             </div>
 
-                            {/* Logout */}
                             <button
                                 type="button"
                                 onClick={() => router.post('/logout')}
-                                className="rounded-lg p-2 text-[#a1a1aa] transition hover:bg-red-500/10 hover:text-red-400"
+                                className="rounded-lg p-2 text-[#71717a] transition hover:bg-red-500/10 hover:text-red-400"
                                 title="Logout"
                                 aria-label="Logout"
                             >
@@ -396,19 +550,25 @@ export default function LayoutApp({ children, title }: LayoutAppProps) {
                     </div>
                 </header>
 
-                {/* Settings Modal */}
+                {/* Settings drawer */}
                 {settingsOpen && (
-                    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs">
-                        <div className="w-full max-w-md rounded-xl border border-[#27272a] bg-[#121215] p-5 shadow-2xl">
-                            <div className="mb-3 flex items-center justify-between">
-                                <h3 className="text-sm font-semibold text-[#fafafa]">
-                                    AegisSec Engine Settings
-                                </h3>
+                    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm">
+                        <div className="w-full max-w-lg rounded-2xl border border-white/10 bg-[#121216] p-6 shadow-2xl">
+                            <div className="mb-5 flex items-start justify-between">
+                                <div>
+                                    <h3 className="text-base font-semibold text-[#fafafa]">
+                                        Platform Settings
+                                    </h3>
+                                    <p className="mt-0.5 text-xs text-[#71717a]">
+                                        Read-only runtime configuration for this
+                                        deployment.
+                                    </p>
+                                </div>
 
                                 <button
                                     type="button"
                                     onClick={() => setSettingsOpen(false)}
-                                    className="cursor-pointer text-[#a1a1aa] hover:text-[#fafafa]"
+                                    className="cursor-pointer rounded-lg p-1 text-[#a1a1aa] hover:bg-[#1e1e24] hover:text-[#fafafa]"
                                 >
                                     <span className="material-symbols-outlined text-[18px]">
                                         close
@@ -416,37 +576,107 @@ export default function LayoutApp({ children, title }: LayoutAppProps) {
                                 </button>
                             </div>
 
-                            <div className="space-y-2 text-xs text-[#a1a1aa]">
-                                <div className="flex items-center justify-between rounded-lg bg-[#0f0f12] p-3">
-                                    <span>RFC-1918 Boundary Guard</span>
-
-                                    <span className="font-mono font-semibold text-[#34d399]">
-                                        STRICT
+                            <div className="space-y-3 text-xs">
+                                <div className="flex items-center justify-between rounded-lg bg-[#09090b] p-3">
+                                    <span className="text-[#a1a1aa]">
+                                        Signed in as
+                                    </span>
+                                    <span className="text-right font-medium text-[#fafafa]">
+                                        {userName}
+                                        <span
+                                            className={`ml-2 inline-flex rounded-full border px-2 py-0.5 text-[10px] font-semibold ${roleTone(userRole)}`}
+                                        >
+                                            {userRole
+                                                ? ROLE_LABEL[userRole]
+                                                : 'User'}
+                                        </span>
                                     </span>
                                 </div>
 
-                                <div className="flex items-center justify-between rounded-lg bg-[#0f0f12] p-3">
-                                    <span>Gateway Interface</span>
-
+                                <div className="flex items-center justify-between rounded-lg bg-[#09090b] p-3">
+                                    <span className="text-[#a1a1aa]">
+                                        Application timezone
+                                    </span>
                                     <span className="font-mono text-[#fafafa]">
-                                        eth0_sec (10.150.0.1)
+                                        {system.timezone}
                                     </span>
                                 </div>
 
-                                <div className="flex items-center justify-between rounded-lg bg-[#0f0f12] p-3">
-                                    <span>Core Engine</span>
+                                <div className="flex items-center justify-between rounded-lg bg-[#09090b] p-3">
+                                    <span className="text-[#a1a1aa]">
+                                        ZAP endpoint
+                                    </span>
+                                    <span
+                                        className={`max-w-[55%] truncate font-mono ${
+                                            system.zapConfigured
+                                                ? 'text-[#38bdf8]'
+                                                : 'text-amber-300'
+                                        }`}
+                                    >
+                                        {system.zapEndpoint ??
+                                            'not configured'}
+                                    </span>
+                                </div>
 
-                                    <span className="font-mono text-[#a78bfa]">
-                                        OWASP-ZAP / Nuclei v3
+                                <div className="flex items-center justify-between rounded-lg bg-[#09090b] p-3">
+                                    <span className="text-[#a1a1aa]">
+                                        Target coverage
+                                    </span>
+                                    <span className="font-mono text-[#fafafa]">
+                                        {system.scope.verified}/
+                                        {system.scope.total} validated
+                                    </span>
+                                </div>
+
+                                <div className="flex items-center justify-between rounded-lg bg-[#09090b] p-3">
+                                    <span className="text-[#a1a1aa]">
+                                        Version
+                                    </span>
+                                    <span className="font-mono text-[#fafafa]">
+                                        {system.appName} v{system.version}
                                     </span>
                                 </div>
                             </div>
+
+                            <p className="mt-4 rounded-lg border border-white/5 bg-[#0f0f13] p-3 text-[11px] leading-relaxed text-[#71717a]">
+                                ZAP URL, timezone, and database credentials are
+                                managed from the server <code>.env</code> file,
+                                so the same build can be cloned to another IP
+                                without source changes.
+                            </p>
                         </div>
                     </div>
                 )}
 
-                {/* Page Content */}
-                <main className="min-h-screen w-full bg-[#09090b] px-4 pt-16 lg:px-8 print:px-0 print:pt-0">
+                <main className="min-h-screen w-full bg-[#09090b] px-4 pt-20 pb-10 lg:px-8 print:px-0 print:pt-0">
+                    {showFlash && (
+                        <div
+                            className={`mb-4 flex items-start gap-2.5 rounded-xl border px-4 py-3 text-xs font-medium ${
+                                props.flash?.error
+                                    ? 'border-[#ef4444]/30 bg-[#3b1111]/40 text-[#fca5a5]'
+                                    : 'border-[#34d399]/30 bg-[#065f46]/25 text-[#34d399]'
+                            }`}
+                        >
+                            <span className="material-symbols-outlined text-[18px]">
+                                {props.flash?.error
+                                    ? 'error'
+                                    : 'check_circle'}
+                            </span>
+                            <span className="flex-1">
+                                {props.flash?.error ?? props.flash?.success}
+                            </span>
+                            <button
+                                type="button"
+                                onClick={() => setDismissedFlash(true)}
+                                className="cursor-pointer opacity-70 hover:opacity-100"
+                            >
+                                <span className="material-symbols-outlined text-[16px]">
+                                    close
+                                </span>
+                            </button>
+                        </div>
+                    )}
+
                     {children}
                 </main>
             </div>

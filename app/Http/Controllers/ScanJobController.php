@@ -6,6 +6,7 @@ use App\Models\ScanJob;
 use App\Models\ScanProfile;
 use App\Models\Target;
 use App\Models\Vulnerability;
+use App\Services\NotificationService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -129,18 +130,29 @@ class ScanJobController extends Controller
     }
 
     /**
+     * Base URL ZAP dari config (bukan hardcode) supaya aman untuk
+     * multi-instance deployment dengan IP server berbeda.
+     */
+    private function zapBaseUrl(): string
+    {
+        return rtrim((string) config('services.zap.url'), '/');
+    }
+
+    /**
      * Ambil progress spider dari ZAP, lalu simpan ke scan job.
      * Status: running selama < 100, completed saat spider selesai.
      */
     private function syncProgress(ScanJob $scanJob): void
     {
-        if ($scanJob->zap_scan_id === null || $scanJob->status === 'paused') {
+        // Only poll ZAP for scans that are actually running. Queued/paused jobs
+        // have no live spider session, so polling them would waste timeout budget.
+        if ($scanJob->zap_scan_id === null || $scanJob->status !== 'running') {
             return;
         }
 
         try {
-            $response = Http::timeout(5)->get(rtrim((string) env('ZAP_URL'), '/').'/JSON/spider/view/status/', [
-                'apikey' => env('ZAP_API_KEY'),
+            $response = Http::timeout(5)->get($this->zapBaseUrl().'/JSON/spider/view/status/', [
+                'apikey' => config('services.zap.key'),
                 'scanid' => $scanJob->zap_scan_id,
             ]);
 
@@ -153,6 +165,7 @@ class ScanJobController extends Controller
             }
 
             $progress = max(0, min(100, $status));
+            $wasCompleted = $scanJob->status === 'completed';
 
             $scanJob->progress = $progress;
             $scanJob->status = $progress >= 100 ? 'completed' : 'running';
@@ -166,6 +179,24 @@ class ScanJobController extends Controller
             // Spider selesai: tarik alert dari ZAP dan simpan sebagai vulnerability.
             if ($progress >= 100) {
                 $this->syncVulnerabilities($scanJob);
+
+                if (! $wasCompleted) {
+                    $scanJob->load(['target', 'vulnerabilities']);
+                    $counts = $scanJob->severityCounts();
+                    $findings = array_sum($counts);
+
+                    NotificationService::toAll(
+                        'scan.completed',
+                        'Scan completed',
+                        'Scan of '.$scanJob->target->name.' finished with '.$findings.' finding(s): '
+                            .$counts['high'].' high, '.$counts['medium'].' medium, '.$counts['low'].' low.',
+                        '/scan',
+                        [
+                            'scan_job_id' => $scanJob->id,
+                            'target_id' => $scanJob->target_id,
+                        ],
+                    );
+                }
             }
         } catch (\Throwable $e) {
             // ZAP sedang tidak bisa dihubungi: pakai progress terakhir, coba lagi saat refresh.
@@ -182,8 +213,8 @@ class ScanJobController extends Controller
     private function syncVulnerabilities(ScanJob $scanJob): void
     {
         try {
-            $response = Http::timeout(10)->get(rtrim((string) env('ZAP_URL'), '/').'/JSON/core/view/alerts/', [
-                'apikey' => env('ZAP_API_KEY'),
+            $response = Http::timeout(10)->get($this->zapBaseUrl().'/JSON/core/view/alerts/', [
+                'apikey' => config('services.zap.key'),
                 'baseurl' => $scanJob->target->scanUrl(),
                 // 'start' => 0,
                 // 'count' => 500,
@@ -284,6 +315,8 @@ class ScanJobController extends Controller
 
     public function store(Request $request): RedirectResponse
     {
+        abort_unless($request->user()?->isChecker() ?? false, 403);
+
         $validated = $request->validate([
             'target_id' => ['required', 'exists:targets,id'],
             'scan_profile_id' => ['required', 'exists:scan_profiles,id'],
@@ -307,15 +340,26 @@ class ScanJobController extends Controller
         $scanJob->scanProfile()->associate($profile);
         $scanJob->save();
 
+        NotificationService::toAll(
+            'scan.started',
+            'Scan started',
+            'A '.$profile->name.' scan was started for '.$target->name.'.',
+            '/scan',
+            ['scan_job_id' => $scanJob->id, 'target_id' => $target->id],
+            $request->user()?->id,
+        );
+
         if ($hasZapScanId) {
             $this->syncProgress($scanJob);
         }
 
-        return back();
+        return back()->with('success', 'Scan job created for '.$target->name.'.');
     }
 
     public function updateStatus(Request $request, ScanJob $scanJob): RedirectResponse
     {
+        abort_unless($request->user()?->isChecker() ?? false, 403);
+
         $validated = $request->validate([
             'status' => ['required', 'in:queued,running,paused,stopped,completed'],
         ]);
@@ -335,10 +379,10 @@ class ScanJobController extends Controller
                 default => null,
             };
 
-            if ($zapAction !== null && env('ZAP_URL')) {
+            if ($zapAction !== null && config('services.zap.url')) {
                 try {
-                    Http::timeout(3)->get(rtrim((string) env('ZAP_URL'), '/')."/JSON/spider/action/{$zapAction}/", [
-                        'apikey' => env('ZAP_API_KEY'),
+                    Http::timeout(3)->get($this->zapBaseUrl()."/JSON/spider/action/{$zapAction}/", [
+                        'apikey' => config('services.zap.key'),
                         'scanId' => $scanJob->zap_scan_id,
                     ]);
                 } catch (\Throwable $e) {

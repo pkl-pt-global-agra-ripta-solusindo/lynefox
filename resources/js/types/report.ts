@@ -8,7 +8,7 @@ export interface ReportProjectRow {
     vulnerabilities: string[];
     due: string;
     status: string;
-    statusTone: 'green' | 'amber' | 'red' | 'purple';
+    statusTone: 'green' | 'amber' | 'red' | 'blue';
 }
 
 export interface ReportArchiveItem {

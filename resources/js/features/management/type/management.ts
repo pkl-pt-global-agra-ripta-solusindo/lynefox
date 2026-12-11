@@ -32,6 +32,7 @@ export interface ScanProfileOption {
 export interface ManagementPermissions {
     canCreateTarget: boolean;
     canApproveTarget: boolean;
+    canStartScan: boolean;
 }
 
 export interface ManagementPageProps {

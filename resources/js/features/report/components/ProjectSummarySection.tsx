@@ -46,7 +46,7 @@ export default function ProjectSummarySection({
             case 'amber':
                 return 'bg-[#2e1f08]/80 text-amber-300';
             default:
-                return 'bg-[#7c3aed]/25 text-[#a78bfa]';
+                return 'bg-[#0066ff]/25 text-[#38bdf8]';
         }
     };
 
@@ -59,12 +59,12 @@ export default function ProjectSummarySection({
             case 'green':
                 return 'bg-[#34d399]';
             default:
-                return 'bg-[#a78bfa]';
+                return 'bg-[#38bdf8]';
         }
     };
 
     return (
-        <section className="flex break-inside-avoid flex-col gap-4 rounded-xl bg-[#121215] p-4 shadow-md md:p-6">
+        <section className="flex break-inside-avoid flex-col gap-4 rounded-xl border border-white/5 bg-[#121216] p-4 shadow-md md:p-6">
             <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
                 <div>
                     <h2 className="text-base font-bold tracking-tight text-[#fafafa]">
@@ -86,7 +86,7 @@ export default function ProjectSummarySection({
                                 setFilter(event.target.value);
                                 setPage(1);
                             }}
-                            className="h-8 w-full rounded-lg bg-[#18181b] pr-3 pl-9 text-xs text-[#fafafa] placeholder:text-[#71717a] focus:ring-1 focus:ring-[#a78bfa] focus:outline-none"
+                            className="h-8 w-full rounded-lg bg-[#18181b] pr-3 pl-9 text-xs text-[#fafafa] placeholder:text-[#71717a] focus:ring-1 focus:ring-[#38bdf8] focus:outline-none"
                             placeholder="Filter projects..."
                         />
                     </div>
@@ -121,7 +121,7 @@ export default function ProjectSummarySection({
                             >
                                 <td className="px-4 py-3.5">
                                     <div className="flex items-center gap-2.5">
-                                        <MaterialIcon className="rounded-md bg-[#18181b] p-1.5 text-[20px] text-[#a78bfa]">
+                                        <MaterialIcon className="rounded-md bg-[#18181b] p-1.5 text-[20px] text-[#38bdf8]">
                                             {project.icon}
                                         </MaterialIcon>
                                         <div>
@@ -137,7 +137,7 @@ export default function ProjectSummarySection({
 
                                 <td className="px-3 py-3.5">
                                     <span className="inline-flex items-center gap-2 rounded-full bg-[#18181b] px-2.5 py-1">
-                                        <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#7c3aed]/25 text-[10px] font-bold text-[#a78bfa]">
+                                        <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#0066ff]/25 text-[10px] font-bold text-[#38bdf8]">
                                             {project.owner.charAt(0)}
                                         </span>
                                         <span className="text-xs text-[#fafafa]">
@@ -276,7 +276,7 @@ export default function ProjectSummarySection({
                             onClick={() => setPage(number)}
                             className={`cursor-pointer rounded px-2.5 py-1 text-xs ${
                                 safePage === number
-                                    ? 'bg-[#a78bfa] font-semibold text-[#0a0012]'
+                                    ? 'bg-[#38bdf8] font-semibold text-[#00113f]'
                                     : 'bg-[#18181b] text-[#a1a1aa] hover:bg-[#1e1e22] hover:text-[#fafafa]'
                             }`}
                         >

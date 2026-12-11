@@ -19,7 +19,7 @@ function getScanVisual(scan: RecentScanItem) {
         return {
             hasAny,
             icon: 'info',
-            iconClass: 'text-[#a78bfa]',
+            iconClass: 'text-[#38bdf8]',
         };
     }
 
@@ -32,7 +32,7 @@ function getScanVisual(scan: RecentScanItem) {
 
 function RecentScansSection({ recentScans }: RecentScansSectionProps) {
     return (
-        <section className="flex flex-col gap-4 rounded-xl bg-[#121215] p-6 shadow-sm">
+        <section className="flex flex-col gap-4 rounded-xl border border-white/5 bg-[#121216] p-6 shadow-sm">
             <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
                     <span className="material-symbols-outlined text-[18px] text-[#a1a1aa]">
@@ -44,7 +44,7 @@ function RecentScansSection({ recentScans }: RecentScansSectionProps) {
                 </div>
                 <Link
                     href="/vulnerabilities"
-                    className="font-mono text-[11px] text-[#a78bfa] hover:underline"
+                    className="font-mono text-[11px] text-[#38bdf8] hover:underline"
                 >
                     View History
                 </Link>
@@ -100,7 +100,7 @@ function RecentScansSection({ recentScans }: RecentScansSectionProps) {
                                 </div>
                                 <Link
                                     href={`/vulnerabilities?scan_job_id=${scan.id}`}
-                                    className="ml-2 shrink-0 text-xs font-medium text-[#a78bfa] hover:text-[#c4b5fd]"
+                                    className="ml-2 shrink-0 text-xs font-medium text-[#38bdf8] hover:text-[#7dd3fc]"
                                 >
                                     View Findings
                                 </Link>

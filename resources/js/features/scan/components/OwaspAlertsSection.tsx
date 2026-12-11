@@ -36,7 +36,7 @@ function OwaspAlertsSection({ result, error }: OwaspAlertsSectionProps) {
         {
             label: 'Medium',
             value: counts.medium,
-            colorClass: 'text-[#a78bfa]',
+            colorClass: 'text-[#38bdf8]',
         },
         {
             label: 'Low',
@@ -46,10 +46,10 @@ function OwaspAlertsSection({ result, error }: OwaspAlertsSectionProps) {
     ];
 
     return (
-        <section className="flex flex-col gap-4 rounded-xl bg-[#121215] p-6 shadow-sm">
+        <section className="flex flex-col gap-4 rounded-xl border border-white/5 bg-[#121216] p-6 shadow-sm">
             <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                    <span className="material-symbols-outlined text-[18px] text-[#a78bfa]">
+                    <span className="material-symbols-outlined text-[18px] text-[#38bdf8]">
                         radar
                     </span>
                     <h3 className="text-sm font-semibold text-[#fafafa]">

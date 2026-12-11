@@ -16,6 +16,7 @@ interface TargetsListSectionProps {
     coveragePct: number;
     busyId: number | null;
     canApproveTarget: boolean;
+    canStartScan: boolean;
     handleTriggerScan: (row: TargetRow) => void;
     handleTriggerVerify: (id: number) => void;
     handleRemove: (id: number) => void;
@@ -32,16 +33,17 @@ export default function TargetsListSection({
     coveragePct,
     busyId,
     canApproveTarget,
+    canStartScan,
     handleTriggerScan,
     handleTriggerVerify,
     handleRemove,
 }: TargetsListSectionProps) {
     return (
-        <div className="flex flex-col overflow-hidden rounded-xl bg-[#121215] shadow-sm">
+        <div className="flex flex-col overflow-hidden rounded-xl border border-white/5 bg-[#121216] shadow-sm">
             <div className="flex flex-col items-start justify-between gap-4 p-6 pb-4 sm:flex-row sm:items-center">
                 <div>
                     <div className="flex items-center gap-2">
-                        <span className="material-symbols-outlined text-[20px] text-[#a78bfa]">
+                        <span className="material-symbols-outlined text-[20px] text-[#38bdf8]">
                             shield_with_house
                         </span>
                         <h2 className="text-lg font-semibold text-[#fafafa]">
@@ -148,7 +150,7 @@ export default function TargetsListSection({
 
                                         <td className="px-6 py-4 text-xs text-[#a1a1aa]">
                                             <div className="flex items-center gap-1.5">
-                                                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#a78bfa]" />
+                                                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#38bdf8]" />
                                                 <span className="truncate">
                                                     {row.profile}
                                                 </span>
@@ -167,7 +169,7 @@ export default function TargetsListSection({
 
                                             {row.status === 'pending' && (
                                                 <span className="inline-flex items-center gap-1.5 rounded-full bg-[#1e1e22] px-2.5 py-1 text-xs font-medium text-[#a1a1aa]">
-                                                    <span className="material-symbols-outlined text-[14px] text-[#a78bfa]">
+                                                    <span className="material-symbols-outlined text-[14px] text-[#38bdf8]">
                                                         hourglass_bottom
                                                     </span>
                                                     <span>Pending</span>
@@ -198,49 +200,55 @@ export default function TargetsListSection({
                                         <td className="px-6 py-4 text-right">
                                             <div className="inline-flex items-center justify-end gap-2">
                                                 {row.status === 'verified' ? (
-                                                    <button
-                                                        type="button"
-                                                        disabled={
-                                                            isBusy ||
-                                                            isScanning ||
-                                                            scanProfiles.length ===
-                                                                0
-                                                        }
-                                                        onClick={() =>
-                                                            handleTriggerScan(
-                                                                row,
-                                                            )
-                                                        }
-                                                        className={`flex cursor-pointer items-center gap-1 rounded-md px-3 py-1.5 text-xs font-semibold shadow-sm transition-all disabled:opacity-70 ${
-                                                            isScanning
-                                                                ? 'bg-[#34d399] text-[#001a12]'
-                                                                : 'bg-[#a78bfa] text-[#0a0012] hover:brightness-110 active:brightness-95'
-                                                        }`}
-                                                    >
-                                                        <span
-                                                            className={`material-symbols-outlined text-[14px] ${
-                                                                isBusy
-                                                                    ? 'animate-spin'
-                                                                    : ''
+                                                    canStartScan ? (
+                                                        <button
+                                                            type="button"
+                                                            disabled={
+                                                                isBusy ||
+                                                                isScanning ||
+                                                                scanProfiles.length ===
+                                                                    0
+                                                            }
+                                                            onClick={() =>
+                                                                handleTriggerScan(
+                                                                    row,
+                                                                )
+                                                            }
+                                                            className={`flex cursor-pointer items-center gap-1 rounded-md px-3 py-1.5 text-xs font-semibold shadow-sm transition-all disabled:opacity-70 ${
+                                                                isScanning
+                                                                    ? 'bg-[#34d399] text-[#001a12]'
+                                                                    : 'bg-[#38bdf8] text-[#00113f] hover:brightness-110 active:brightness-95'
                                                             }`}
                                                         >
-                                                            {isBusy
-                                                                ? 'sync'
-                                                                : isScanning
-                                                                  ? 'check'
-                                                                  : 'radar'}
+                                                            <span
+                                                                className={`material-symbols-outlined text-[14px] ${
+                                                                    isBusy
+                                                                        ? 'animate-spin'
+                                                                        : ''
+                                                                }`}
+                                                            >
+                                                                {isBusy
+                                                                    ? 'sync'
+                                                                    : isScanning
+                                                                      ? 'check'
+                                                                      : 'radar'}
+                                                            </span>
+                                                            <span>
+                                                                {isBusy
+                                                                    ? 'Starting...'
+                                                                    : isScanning
+                                                                      ? row.latestScanStatus ===
+                                                                        'queued'
+                                                                          ? 'Queued'
+                                                                          : 'Running'
+                                                                      : 'Scan'}
+                                                            </span>
+                                                        </button>
+                                                    ) : (
+                                                        <span className="font-mono text-[11px] text-[#71717a]">
+                                                            Read-only
                                                         </span>
-                                                        <span>
-                                                            {isBusy
-                                                                ? 'Starting...'
-                                                                : isScanning
-                                                                  ? row.latestScanStatus ===
-                                                                    'queued'
-                                                                      ? 'Queued'
-                                                                      : 'Running'
-                                                                  : 'Scan'}
-                                                        </span>
-                                                    </button>
+                                                    )
                                                 ) : canApproveTarget ? (
                                                     <button
                                                         type="button"
@@ -250,7 +258,7 @@ export default function TargetsListSection({
                                                                 row.id,
                                                             )
                                                         }
-                                                        className="flex cursor-pointer items-center gap-1 rounded-md bg-[#7c3aed] px-3 py-1.5 text-xs font-semibold text-[#ede9fe] shadow-sm transition-all hover:brightness-110 active:brightness-95 disabled:opacity-60"
+                                                        className="flex cursor-pointer items-center gap-1 rounded-md bg-[#0066ff] px-3 py-1.5 text-xs font-semibold text-[#e0f2fe] shadow-sm transition-all hover:brightness-110 active:brightness-95 disabled:opacity-60"
                                                     >
                                                         <span
                                                             className={`material-symbols-outlined text-[14px] ${
@@ -311,7 +319,7 @@ export default function TargetsListSection({
                 <div className="flex items-center gap-3 font-mono text-xs text-[#71717a]">
                     <Link
                         href="/scan-jobs"
-                        className="text-[11px] tracking-wider text-[#a78bfa] uppercase hover:underline"
+                        className="text-[11px] tracking-wider text-[#38bdf8] uppercase hover:underline"
                     >
                         Open Scan Center →
                     </Link>

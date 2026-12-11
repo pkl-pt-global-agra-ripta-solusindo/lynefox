@@ -88,4 +88,9 @@ class User extends Authenticatable
     {
         return $this->hasMany(Report::class, 'generated_by');
     }
+
+    public function systemNotifications(): HasMany
+    {
+        return $this->hasMany(SystemNotification::class);
+    }
 }

@@ -28,7 +28,7 @@ function ProjectSecurityStatusGlobalSection({
     const velocitySign = summary.remediationVelocityPercent > 0 ? '+' : '';
 
     return (
-        <div className="flex flex-col rounded-xl bg-[#121215] p-5 shadow-md">
+        <div className="flex flex-col rounded-xl border border-white/5 bg-[#121216] p-5 shadow-md">
             <div className="mb-4 flex flex-col justify-between gap-3 pb-3 sm:flex-row sm:items-center">
                 <div className="flex items-center gap-3">
                     <h2 className="text-base font-bold text-[#fafafa]">
@@ -50,7 +50,7 @@ function ProjectSecurityStatusGlobalSection({
                             value={filterText}
                             onChange={(e) => setFilterText(e.target.value)}
                             placeholder="Filter audit name..."
-                            className="h-8 w-44 rounded-lg bg-[#18181b] pr-3 pl-8 text-xs text-[#fafafa] placeholder:text-[#71717a] focus:ring-1 focus:ring-[#a78bfa] focus:outline-none sm:w-56"
+                            className="h-8 w-44 rounded-lg bg-[#18181b] pr-3 pl-8 text-xs text-[#fafafa] placeholder:text-[#71717a] focus:ring-1 focus:ring-[#38bdf8] focus:outline-none sm:w-56"
                         />
                     </div>
                     <Link
@@ -109,7 +109,7 @@ function ProjectSecurityStatusGlobalSection({
                                     >
                                         <td className="px-3 py-3">
                                             <div className="flex items-center gap-3">
-                                                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#18181b] text-[#a78bfa] transition-transform group-hover:scale-105">
+                                                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#18181b] text-[#38bdf8] transition-transform group-hover:scale-105">
                                                     <span className="material-symbols-outlined text-[18px]">
                                                         {row.icon || 'security'}
                                                     </span>
@@ -180,7 +180,7 @@ function ProjectSecurityStatusGlobalSection({
                                                 </span>
                                                 <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#1e1e22]">
                                                     <div
-                                                        className="h-full rounded-full bg-[#a78bfa]"
+                                                        className="h-full rounded-full bg-[#38bdf8]"
                                                         style={{
                                                             width: `${Math.min(100, Math.max(0, row.remediation))}%`,
                                                         }}

@@ -102,8 +102,10 @@ test('admin master can register and approve a target', function () {
 
 test('ZAP spider start is refused for an unverified target', function () {
     Http::fake();
+    $checker = User::factory()->create(['role' => User::ROLE_CHECKER]);
 
-    $this->getJson('/api/addtask?url=http://not-approved.test')
+    $this->actingAs($checker)
+        ->getJson('/api/addtask?url=http://not-approved.test')
         ->assertForbidden();
 
     Http::assertNothingSent();
@@ -127,7 +129,8 @@ test('ZAP spider start is allowed for a verified target', function () {
         '*spider/action/scan*' => Http::response(['scan' => '99']),
     ]);
 
-    $this->getJson('/api/addtask?url=http://approved.test')
+    $this->actingAs($checker)
+        ->getJson('/api/addtask?url=http://approved.test')
         ->assertOk()
         ->assertJsonPath('success', true);
 });

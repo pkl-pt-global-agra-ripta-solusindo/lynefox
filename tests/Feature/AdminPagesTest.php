@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\User;
 use Database\Seeders\PentestDataSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Inertia\Testing\AssertableInertia as Assert;
@@ -8,6 +9,8 @@ uses(RefreshDatabase::class);
 
 test('admin pages load real seeded data from controllers', function () {
     $this->seed(PentestDataSeeder::class);
+
+    $this->actingAs(User::query()->where('role', User::ROLE_MASTER)->firstOrFail());
 
     $this->get(route('home'))
         ->assertOk()

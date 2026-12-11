@@ -36,9 +36,12 @@ return [
     ],
 
     'zap' => [
-        'url' => env('ZAP_URL'),
+        // Server-side only. The frontend never receives the API key and the
+        // endpoint is never hardcoded, so the same build can be deployed to
+        // any server by changing ZAP_URL in .env.
+        'url' => env('ZAP_URL', 'http://127.0.0.1:8080'),
         'key' => env('ZAP_API_KEY'),
         'timeout' => (int) env('ZAP_TIMEOUT', 120),
-    ]
+    ],
 
 ];

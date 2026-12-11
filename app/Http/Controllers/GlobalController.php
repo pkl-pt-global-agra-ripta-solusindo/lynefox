@@ -65,7 +65,7 @@ class GlobalController extends Controller
             $counts = $job->severityCounts();
 
             return [
-                'label' => $timestamp?->format('M d H:i') ?? 'Scan #'.$job->id,
+                'label' => $timestamp?->format('d M H:i') ?? 'Scan #'.$job->id,
                 'critical' => 0,
                 'high' => $counts['high'],
                 'medium' => $counts['medium'],
