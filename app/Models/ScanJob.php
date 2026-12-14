@@ -55,11 +55,11 @@ class ScanJob extends Model
     /**
      * Findings of this scan grouped by severity, for the summary cards.
      *
-     * @return array{high: int, medium: int, low: int}
+     * @return array{critical: int, high: int, medium: int, low: int}
      */
     public function severityCounts(): array
     {
-        $counts = ['high' => 0, 'medium' => 0, 'low' => 0];
+        $counts = ['critical' => 0, 'high' => 0, 'medium' => 0, 'low' => 0];
 
         foreach ($this->vulnerabilities as $vulnerability) {
             $severity = (string) $vulnerability->severity;

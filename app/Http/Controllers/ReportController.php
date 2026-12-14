@@ -93,7 +93,7 @@ class ReportController extends Controller
                 $progress = $total > 0 ? (int) round(($resolved / $total) * 100) : 100;
 
                 $unresolved = $vulns->whereNotIn('status', $resolvedStatuses);
-                $high = $unresolved->where('severity', 'high')->count();
+                $high = $unresolved->whereIn('severity', ['critical', 'high'])->count();
                 $medium = $unresolved->where('severity', 'medium')->count();
                 $low = $unresolved->where('severity', 'low')->count();
 

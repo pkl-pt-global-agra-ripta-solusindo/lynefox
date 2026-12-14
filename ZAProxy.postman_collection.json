@@ -14,25 +14,35 @@
           "request": {
             "method": "GET",
             "header": [],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n    \"url\": \"https://dashboard.momnjo.my.id/\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
             "url": {
-              "raw": "{{laravelurl}}add-task",
+              "raw": "{{laravelurl}}add-task?url=https://dashboard.momnjo.my.id/",
               "host": [
                 "{{laravelurl}}add-task"
               ],
               "query": [
                 {
-                  "key": "",
-                  "value": "",
-                  "disabled": true
+                  "key": "url",
+                  "value": "https://dashboard.momnjo.my.id/"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Progress Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{laravelurl}}add-task?url=https://dashboard.momnjo.my.id/",
+              "host": [
+                "{{laravelurl}}add-task"
+              ],
+              "query": [
+                {
+                  "key": "url",
+                  "value": "https://dashboard.momnjo.my.id/"
                 }
               ]
             }
@@ -54,15 +64,43 @@
               }
             },
             "url": {
-              "raw": "{{laravelurl}}add-task",
+              "raw": "{{laravelurl}}scanowasp?url=https://dashboard.momnjo.my.id/",
               "host": [
-                "{{laravelurl}}add-task"
+                "{{laravelurl}}scanowasp"
               ],
               "query": [
                 {
-                  "key": "",
-                  "value": "",
-                  "disabled": true
+                  "key": "url",
+                  "value": "https://dashboard.momnjo.my.id/"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Scan OWASP Network Throttle",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"url\": \"https://dashboard.momnjo.my.id/\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{laravelurl}}scanowasp?url=https://dashboard.momnjo.my.id/",
+              "host": [
+                "{{laravelurl}}scanowasp"
+              ],
+              "query": [
+                {
+                  "key": "url",
+                  "value": "https://dashboard.momnjo.my.id/"
                 }
               ]
             }
@@ -84,7 +122,7 @@
               }
             },
             "url": {
-              "raw": "{{laravelurl}}scanowasp/short",
+              "raw": "{{laravelurl}}scanowasp/short?url=https://dashboard.momnjo.my.id/",
               "host": [
                 "{{laravelurl}}scanowasp"
               ],
@@ -93,9 +131,72 @@
               ],
               "query": [
                 {
-                  "key": "",
-                  "value": "",
-                  "disabled": true
+                  "key": "url",
+                  "value": "https://dashboard.momnjo.my.id/"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Scan OWASP By Risk",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"url\": \"https://dashboard.momnjo.my.id/\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{laravelurl}}scanowasp/short?url=https://dashboard.momnjo.my.id/",
+              "host": [
+                "{{laravelurl}}scanowasp"
+              ],
+              "path": [
+                "short"
+              ],
+              "query": [
+                {
+                  "key": "url",
+                  "value": "https://dashboard.momnjo.my.id/"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Scan OWASP Rate Limit",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"url\": \"https://dashboard.momnjo.my.id/\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{laravelurl}}scanowasp/short?url=https://dashboard.momnjo.my.id/",
+              "host": [
+                "{{laravelurl}}scanowasp"
+              ],
+              "path": [
+                "short"
+              ],
+              "query": [
+                {
+                  "key": "url",
+                  "value": "https://dashboard.momnjo.my.id/"
                 }
               ]
             }
@@ -130,6 +231,11 @@
             {
               "key": "apikey",
               "value": "{{apikey}}"
+            },
+            {
+              "key": "integer",
+              "value": "2",
+              "disabled": true
             }
           ]
         }
@@ -142,7 +248,7 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "{{zapurl}}JSON/spider/action/scan/?apikey={{apikey}}&url=http://localhost:8000/&recurse=true",
+          "raw": "{{zapurl}}JSON/spider/action/scan/?apikey={{apikey}}&url=https://dashboard.momnjo.my.id/&recurse=true",
           "host": [
             "{{zapurl}}JSON"
           ],
@@ -159,7 +265,7 @@
             },
             {
               "key": "url",
-              "value": "http://localhost:8000/"
+              "value": "https://dashboard.momnjo.my.id/"
             },
             {
               "key": "recurse",
@@ -176,7 +282,7 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "{{zapurl}}JSON/spider/view/status/?apikey={{apikey}}&scanid=0",
+          "raw": "{{zapurl}}JSON/spider/view/status/?apikey={{apikey}}&scanid=3",
           "host": [
             "{{zapurl}}JSON"
           ],
@@ -193,7 +299,7 @@
             },
             {
               "key": "scanid",
-              "value": "0"
+              "value": "3"
             },
             {
               "key": "recurse",
@@ -211,7 +317,7 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "{{zapurl}}JSON/core/view/alerts/?apikey={{apikey}}&url=http://localhost:8000/&start=0&count=500",
+          "raw": "{{zapurl}}JSON/core/view/alerts/?apikey={{apikey}}&url=https://nusaverateknologi.com/",
           "host": [
             "{{zapurl}}JSON"
           ],
@@ -228,15 +334,217 @@
             },
             {
               "key": "url",
-              "value": "http://localhost:8000/"
+              "value": "https://nusaverateknologi.com/"
             },
             {
               "key": "start",
-              "value": "0"
+              "value": "0",
+              "disabled": true
             },
             {
               "key": "count",
-              "value": "500"
+              "value": "500",
+              "disabled": true
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Scan OWASP Top 10 Spider",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{zapurl}}JSON/core/view/alerts/?apikey={{apikey}}&url=https://nusaverateknologi.com/",
+          "host": [
+            "{{zapurl}}JSON"
+          ],
+          "path": [
+            "core",
+            "view",
+            "alerts",
+            ""
+          ],
+          "query": [
+            {
+              "key": "apikey",
+              "value": "{{apikey}}"
+            },
+            {
+              "key": "url",
+              "value": "https://nusaverateknologi.com/"
+            },
+            {
+              "key": "start",
+              "value": "0",
+              "disabled": true
+            },
+            {
+              "key": "count",
+              "value": "500",
+              "disabled": true
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Scan OWASP Top 10 Spider Copy",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{zapurl}}JSON/core/view/alerts/?apikey={{apikey}}&url=https://nusaverateknologi.com/",
+          "host": [
+            "{{zapurl}}JSON"
+          ],
+          "path": [
+            "core",
+            "view",
+            "alerts",
+            ""
+          ],
+          "query": [
+            {
+              "key": "apikey",
+              "value": "{{apikey}}"
+            },
+            {
+              "key": "url",
+              "value": "https://nusaverateknologi.com/"
+            },
+            {
+              "key": "start",
+              "value": "0",
+              "disabled": true
+            },
+            {
+              "key": "count",
+              "value": "500",
+              "disabled": true
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Scan OWASP Top 10 Policy",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{zapurl}}JSON/core/view/alerts/?apikey={{apikey}}&url=https://nusaverateknologi.com/",
+          "host": [
+            "{{zapurl}}JSON"
+          ],
+          "path": [
+            "core",
+            "view",
+            "alerts",
+            ""
+          ],
+          "query": [
+            {
+              "key": "apikey",
+              "value": "{{apikey}}"
+            },
+            {
+              "key": "url",
+              "value": "https://nusaverateknologi.com/"
+            },
+            {
+              "key": "start",
+              "value": "0",
+              "disabled": true
+            },
+            {
+              "key": "count",
+              "value": "500",
+              "disabled": true
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Scan OWASP Top 10 Active/Passive",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{zapurl}}JSON/core/view/alerts/?apikey={{apikey}}&url=https://nusaverateknologi.com/",
+          "host": [
+            "{{zapurl}}JSON"
+          ],
+          "path": [
+            "core",
+            "view",
+            "alerts",
+            ""
+          ],
+          "query": [
+            {
+              "key": "apikey",
+              "value": "{{apikey}}"
+            },
+            {
+              "key": "url",
+              "value": "https://nusaverateknologi.com/"
+            },
+            {
+              "key": "start",
+              "value": "0",
+              "disabled": true
+            },
+            {
+              "key": "count",
+              "value": "500",
+              "disabled": true
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Scan OWASP Top 10 Active Scan",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{zapurl}}JSON/core/view/alerts/?apikey={{apikey}}&url=https://nusaverateknologi.com/",
+          "host": [
+            "{{zapurl}}JSON"
+          ],
+          "path": [
+            "core",
+            "view",
+            "alerts",
+            ""
+          ],
+          "query": [
+            {
+              "key": "apikey",
+              "value": "{{apikey}}"
+            },
+            {
+              "key": "url",
+              "value": "https://nusaverateknologi.com/"
+            },
+            {
+              "key": "start",
+              "value": "0",
+              "disabled": true
+            },
+            {
+              "key": "count",
+              "value": "500",
+              "disabled": true
             }
           ]
         }
@@ -249,14 +557,14 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "{{zapurl}}JSON/core/view/alerts/?apikey={{apikey}}&url=http://localhost:8000/&start=0&count=500",
+          "raw": "{{zapurl}}JSON/ascan/action/setOptionDelayInMs/?apikey={{apikey}}&Integer=10",
           "host": [
             "{{zapurl}}JSON"
           ],
           "path": [
-            "core",
-            "view",
-            "alerts",
+            "ascan",
+            "action",
+            "setOptionDelayInMs",
             ""
           ],
           "query": [
@@ -266,15 +574,22 @@
             },
             {
               "key": "url",
-              "value": "http://localhost:8000/"
+              "value": "http://localhost:8000/",
+              "disabled": true
             },
             {
               "key": "start",
-              "value": "0"
+              "value": "0",
+              "disabled": true
             },
             {
               "key": "count",
-              "value": "500"
+              "value": "500",
+              "disabled": true
+            },
+            {
+              "key": "Integer",
+              "value": "10"
             }
           ]
         }
@@ -287,7 +602,7 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "{{zapurl}}JSON/core/view/alerts/?apikey={{apikey}}&url=http://localhost:8000/&start=0&count=500",
+          "raw": "{{zapurl}}JSON/core/view/alerts/?apikey={{apikey}}&url={{url}}&start=0&count=500",
           "host": [
             "{{zapurl}}JSON"
           ],
@@ -304,7 +619,7 @@
             },
             {
               "key": "url",
-              "value": "http://localhost:8000/"
+              "value": "{{url}}"
             },
             {
               "key": "start",
@@ -325,7 +640,7 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "{{zapurl}}JSON/core/view/alerts/?apikey={{apikey}}&url=http://localhost:8000/&riskId=1&start=0",
+          "raw": "{{zapurl}}JSON/core/view/alerts/?apikey={{apikey}}&url=http://localhost:8000/&riskId=0&start=0",
           "host": [
             "{{zapurl}}JSON"
           ],
@@ -346,7 +661,7 @@
             },
             {
               "key": "riskId",
-              "value": "1"
+              "value": "0"
             },
             {
               "key": "start",
@@ -368,7 +683,7 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "{{zapurl}}JSON/alert/view/alertsSummary/?apikey={{apikey}}&baseurl=http://localhost:8000/",
+          "raw": "{{zapurl}}JSON/alert/view/alertsSummary/?apikey={{apikey}}&baseurl=https://nusaverateknologi.com",
           "host": [
             "{{zapurl}}JSON"
           ],
@@ -385,7 +700,7 @@
             },
             {
               "key": "baseurl",
-              "value": "http://localhost:8000/"
+              "value": "https://nusaverateknologi.com"
             }
           ]
         }
@@ -404,6 +719,10 @@
     },
     {
       "key": "laravelurl",
+      "value": ""
+    },
+    {
+      "key": "url",
       "value": ""
     }
   ]

@@ -176,6 +176,51 @@ test('ZAP alerts are stored as vulnerabilities when the scan completes', functio
         ->and($vulnerability->fingerprint)->toHaveLength(64);
 });
 
+test('alertRef severity override wins over ZAP risk and unknown refs fall back', function () {
+    config(['zap.alert_ref_severity' => ['10038-1' => 'critical']]);
+
+    $user = User::factory()->create();
+    $profile = scanProfile();
+    $target = scanTarget($user, $profile);
+
+    $job = new ScanJob([
+        'zap_scan_id' => '10',
+        'status' => 'running',
+        'progress' => 80,
+        'started_at' => now()->subMinutes(2),
+    ]);
+    $job->target()->associate($target);
+    $job->scanProfile()->associate($profile);
+    $job->save();
+
+    Http::fake([
+        '*spider/view/status*' => Http::response(['status' => '100']),
+        '*core/view/alerts*' => Http::response(['alerts' => [
+            [
+                'pluginId' => '10038',
+                'alertRef' => '10038-1',
+                'alert' => 'Mapped Alert',
+                'risk' => 'Low',
+                'url' => 'http://internal.test/a',
+            ],
+            [
+                'pluginId' => '10020',
+                'alertRef' => '99999-1',
+                'alert' => 'Unmapped Alert',
+                'risk' => 'High',
+                'url' => 'http://internal.test/b',
+            ],
+        ]]),
+    ]);
+
+    $this->actingAs($user)->get(route('scan'))->assertOk();
+
+    expect(Vulnerability::query()->where('title', 'Mapped Alert')->firstOrFail()->severity)
+        ->toBe('critical')
+        ->and(Vulnerability::query()->where('title', 'Unmapped Alert')->firstOrFail()->severity)
+        ->toBe('high');
+});
+
 test('starting a scan job from scan center saves progress in db and syncs to completion', function () {
     $user = User::factory()->create();
     $profile = scanProfile();

@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Route;
 //     return $request->user();
 // })->middleware('auth:sanctum');
 
-Route::middleware('auth')->group(function () {
+// Route::middleware('auth')->group(function () {
     Route::get('/addtask', [ZapController::class, 'addTask']);
     Route::get('/scanowasp', [ZapController::class, 'scanOWASP']);
     Route::get('/scanowasp/short', [ZapController::class, 'scanOWASPShort']);
@@ -16,4 +16,4 @@ Route::middleware('auth')->group(function () {
     Route::get('/scanowasp/ratelimit', [ZapController::class, 'scanOWASPRateLimit']);
     Route::get('/scanowasp/networkthrottle', [ZapController::class, 'scanOWASPNetworkThrottle']);
     Route::get('/progress', [ZapController::class, 'progressCheck']);
-});
+// });

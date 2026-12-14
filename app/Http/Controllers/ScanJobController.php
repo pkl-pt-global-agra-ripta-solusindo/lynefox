@@ -90,7 +90,8 @@ class ScanJobController extends Controller
                 'targetName' => $activeJob->target->name,
                 'targetUrl' => $activeJob->target->target_url,
                 'profileName' => $activeJob->scanProfile->name,
-                'summaryHigh' => $counts['high'],
+                // Kartu ringkasan menggabungkan critical ke High Risk.
+                'summaryHigh' => $counts['high'] + $counts['critical'],
                 'summaryMedium' => $counts['medium'],
                 'summaryLow' => $counts['low'],
                 'findings' => $findings,
@@ -114,7 +115,7 @@ class ScanJobController extends Controller
                 'targetUrl' => $job->target->target_url,
                 'profileName' => $job->scanProfile->name,
                 'finishedAtHuman' => ($job->finished_at ?? $job->updated_at)?->diffForHumans() ?? 'Recently',
-                'summaryHigh' => $job->severityCounts()['high'],
+                'summaryHigh' => $job->severityCounts()['high'] + $job->severityCounts()['critical'],
                 'summaryMedium' => $job->severityCounts()['medium'],
                 'summaryLow' => $job->severityCounts()['low'],
             ])
@@ -274,17 +275,24 @@ class ScanJobController extends Controller
             $parameter,
         ]));
 
+        // alertRef di config/zap.php menang atas risk bawaan ZAP.
+        $overrides = (array) config('zap.alert_ref_severity', []);
+        $alertRef = trim((string) ($alert['alertRef'] ?? ''));
+        $override = $alertRef !== '' ? ($overrides[$alertRef] ?? null) : null;
+
+        $severity = match (strtolower((string) ($alert['risk'] ?? ''))) {
+            'critical', 'high' => 'high',
+            'medium' => 'medium',
+            default => 'low',
+        };
+
         $vulnerability = Vulnerability::query()->firstOrNew(['fingerprint' => $fingerprint]);
         $vulnerability->fill([
             'title' => (string) ($alert['alert'] ?? $alert['name'] ?? 'ZAP finding'),
             'owasp_category' => $this->owaspCategory($alert),
             // ZAP memakai -1 untuk alert tanpa CWE; kolom cwe_id unsigned.
             'cwe_id' => $cweId > 0 ? $cweId : null,
-            'severity' => match (strtolower((string) ($alert['risk'] ?? ''))) {
-                'high' => 'high',
-                'medium' => 'medium',
-                default => 'low',
-            },
+            'severity' => in_array($override, ['medium', 'high', 'critical'], true) ? $override : $severity,
             'url' => $url,
             'parameter' => $parameter,
             'attack_payload' => trim((string) ($alert['attack'] ?? '')) ?: null,

@@ -41,15 +41,18 @@ class GlobalController extends Controller
             ->get();
 
         $buildMetric = function (string $severity) use ($currentVulns, $previousVulns, $scanJobs): array {
-            $currCount = $currentVulns->where('severity', $severity)->count();
-            $prevCount = $previousVulns->where('severity', $severity)->count();
+            // Kartu "High Risks" menggabungkan critical ke high (sama seperti badge UI).
+            $severities = $severity === 'high' ? ['critical', 'high'] : [$severity];
+
+            $currCount = $currentVulns->whereIn('severity', $severities)->count();
+            $prevCount = $previousVulns->whereIn('severity', $severities)->count();
 
             $changePercent = $prevCount > 0
                 ? (int) round((($currCount - $prevCount) / $prevCount) * 100)
                 : ($currCount > 0 ? 100 : 0);
 
             $sparkline = $scanJobs
-                ->map(static fn (ScanJob $job): int => $job->vulnerabilities->where('severity', $severity)->count())
+                ->map(static fn (ScanJob $job): int => $job->vulnerabilities->whereIn('severity', $severities)->count())
                 ->values()
                 ->all();
 
@@ -66,7 +69,7 @@ class GlobalController extends Controller
 
             return [
                 'label' => $timestamp?->format('d M H:i') ?? 'Scan #'.$job->id,
-                'critical' => 0,
+                'critical' => $counts['critical'],
                 'high' => $counts['high'],
                 'medium' => $counts['medium'],
                 'low' => $counts['low'],
@@ -79,12 +82,12 @@ class GlobalController extends Controller
             ->get();
 
         $audits = $targets->map(static function (Target $target): array {
-            $high = $target->vulnerabilities->where('severity', 'high')->count();
+            $high = $target->vulnerabilities->whereIn('severity', ['critical', 'high'])->count();
             $med = $target->vulnerabilities->where('severity', 'medium')->count();
             $low = $target->vulnerabilities->where('severity', 'low')->count();
 
             $unresolved = $target->vulnerabilities->whereNotIn('status', ['resolved', 'false_positive']);
-            $openHigh = $unresolved->where('severity', 'high')->count();
+            $openHigh = $unresolved->whereIn('severity', ['critical', 'high'])->count();
             $openMed = $unresolved->where('severity', 'medium')->count();
             $openLow = $unresolved->where('severity', 'low')->count();
 
