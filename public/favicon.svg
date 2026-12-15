@@ -1,15 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
   <defs>
-    <linearGradient id="lynefox-gradient" x1="10" y1="8" x2="54" y2="58" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#38BDF8"/>
-      <stop offset="0.55" stop-color="#0EA5E9"/>
-      <stop offset="1" stop-color="#0066FF"/>
+    <linearGradient id="fox-left" x1="80" y1="20" x2="256" y2="490" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0236A6"/>
+      <stop offset="0.55" stop-color="#012B8A"/>
+      <stop offset="1" stop-color="#001D68"/>
+    </linearGradient>
+    <linearGradient id="fox-right" x1="432" y1="20" x2="256" y2="490" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0AB8FF"/>
+      <stop offset="0.45" stop-color="#0284FF"/>
+      <stop offset="1" stop-color="#004BE3"/>
     </linearGradient>
   </defs>
-  <rect width="64" height="64" rx="16" fill="#0B1220"/>
-  <path d="M32 55C21.2 48.1 13.6 38.7 12.4 25.5L21 12l8.4 6.2h5.2L43 12l8.6 13.5C50.4 38.7 42.8 48.1 32 55Z" fill="url(#lynefox-gradient)"/>
-  <path d="M32 46.8 23.2 34h17.6L32 46.8Z" fill="#E0F2FE"/>
-  <circle cx="24" cy="27.5" r="2.4" fill="#E0F2FE"/>
-  <circle cx="40" cy="27.5" r="2.4" fill="#E0F2FE"/>
-  <path d="M32 41.4c-1.6 0-2.8 1.1-2.8 2.5s1.2 2.6 2.8 2.6 2.8-1.2 2.8-2.6-1.2-2.5-2.8-2.5Z" fill="#0B1220"/>
+  <!-- Left Half -->
+  <g fill="url(#fox-left)">
+    <path d="M80.6 16.9 L105.2 172.5 L114 164.6 L103.5 59.1 L160.6 140 L212.5 118.9 Z"/>
+    <path d="M256 110.9 Q232.7 110.9 212.5 118.9 L160.6 140 L80.6 223.5 L136.9 223.5 L200.2 275.3 L204.6 275.3 L172 222.6 L171.2 217.3 L189.6 224.4 L208.1 245.5 L216 268.3 L238.9 333.4 L256 357.1 Z"/>
+    <path d="M256 380 L223.9 359.7 L193.1 315.8 L84.1 243.7 L143 292.9 L143 338.6 L256 428.3 Z"/>
+    <path d="M56.9 278.9 L64.8 324.6 L256 496 L256 457.3 Z"/>
+  </g>
+  <g stroke="url(#fox-left)" stroke-width="4.6" stroke-linecap="round">
+    <circle cx="56.9" cy="246.3" r="6.6"/>
+    <line x1="61.3" y1="251.2" x2="116.7" y2="311.8"/>
+    <circle cx="121.1" cy="316.7" r="6.6"/>
+  </g>
+  <!-- Right Half -->
+  <g fill="url(#fox-right)">
+    <path d="M431.4 16.9 L406.8 172.5 L398 164.6 L408.5 59.1 L351.4 140 L299.5 118.9 Z"/>
+    <path d="M256 110.9 Q279.3 110.9 299.5 118.9 L351.4 140 L431.4 223.5 L375.1 223.5 L311.8 275.3 L307.4 275.3 L340 222.6 L340.8 217.3 L322.4 224.4 L303.9 245.5 L296 268.3 L273.1 333.4 L256 357.1 Z"/>
+    <path d="M256 380 L288.1 359.7 L318.9 315.8 L427.9 243.7 L369 292.9 L369 338.6 L256 428.3 Z"/>
+    <path d="M455.1 278.9 L447.2 324.6 L256 496 L256 457.3 Z"/>
+  </g>
+  <g stroke="url(#fox-right)" stroke-width="4.6" stroke-linecap="round">
+    <circle cx="455.1" cy="246.3" r="6.6"/>
+    <line x1="450.7" y1="251.2" x2="395.3" y2="311.8"/>
+    <circle cx="390.9" cy="316.7" r="6.6"/>
+  </g>
 </svg>
