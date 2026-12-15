@@ -28,7 +28,7 @@ function RecentScansSection({ recentScans }: RecentScansSectionProps) {
                     </h3>
                 </div>
                 <Link
-                    href="/vulnerabilities"
+                    href="/vulnerability"
                     className="text-xs font-medium text-[#a1a1aa] transition-colors hover:text-[#fafafa]"
                 >
                     View History
@@ -90,7 +90,7 @@ function RecentScansSection({ recentScans }: RecentScansSectionProps) {
                                     )}
 
                                     <Link
-                                        href={`/vulnerabilities?scan_job_id=${scan.id}`}
+                                        href={`/vulnerability?target_id=${scan.targetId}&scan_job_id=${scan.id}`}
                                         className="text-xs font-medium text-[#a1a1aa] transition-colors hover:text-[#fafafa]"
                                     >
                                         View

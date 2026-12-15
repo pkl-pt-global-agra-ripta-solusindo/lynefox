@@ -302,7 +302,7 @@ function ActiveScanSection({
 
                     <div className="mt-auto flex items-center gap-3 pt-1">
                         <Link
-                            href={`/vulnerabilities?scan_job_id=${shownCompleted.id}`}
+                            href={`/vulnerability?target_id=${shownCompleted.targetId}&scan_job_id=${shownCompleted.id}`}
                             className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-[#38bdf8] px-4 py-2.5 text-xs font-semibold text-[#00113f] shadow-sm transition-all hover:bg-[#38bdf8]/90"
                         >
                             <span className="material-symbols-outlined text-[16px]">

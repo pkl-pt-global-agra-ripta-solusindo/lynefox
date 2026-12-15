@@ -56,7 +56,7 @@ function ProjectSecurityStatusGlobalSection({
                         />
                     </div>
                     <Link
-                        href="/vulnerabilities"
+                        href="/vulnerability"
                         className="flex h-8 items-center rounded-lg bg-[#18181b] px-2.5 text-[#71717a] transition-colors hover:bg-[#1e1e22] hover:text-[#fafafa]"
                         title="View vulnerabilities"
                     >
@@ -207,7 +207,7 @@ function ProjectSecurityStatusGlobalSection({
                                         </td>
                                         <td className="px-3 py-3 text-right">
                                             <Link
-                                                href={`/vulnerabilities?target_id=${row.id}`}
+                                                href={`/vulnerability?target_id=${row.id}`}
                                                 className="inline-flex rounded p-1 text-[#71717a] transition-colors hover:bg-[#1e1e22] hover:text-[#fafafa]"
                                             >
                                                 <span className="material-symbols-outlined text-[18px]">

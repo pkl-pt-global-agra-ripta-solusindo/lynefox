@@ -84,7 +84,19 @@ const PAGE_META: Record<string, { title: string; subtitle: string }> = {
         title: 'Target Management',
         subtitle: 'Register, validate, and scope internal assets.',
     },
+    '/targets': {
+        title: 'Target Management',
+        subtitle: 'Register, validate, and scope internal assets.',
+    },
     '/scan': {
+        title: 'Scan Center',
+        subtitle: 'Run OWASP ZAP assessments and monitor progress.',
+    },
+    '/scan-jobs': {
+        title: 'Scan Center',
+        subtitle: 'Run OWASP ZAP assessments and monitor progress.',
+    },
+    '/scan-profiles': {
         title: 'Scan Center',
         subtitle: 'Run OWASP ZAP assessments and monitor progress.',
     },
@@ -92,7 +104,15 @@ const PAGE_META: Record<string, { title: string; subtitle: string }> = {
         title: 'Vulnerability & Remediation',
         subtitle: 'Review findings and verify evidence-based fixes.',
     },
+    '/vulnerabilities': {
+        title: 'Vulnerability & Remediation',
+        subtitle: 'Review findings and verify evidence-based fixes.',
+    },
     '/report': {
+        title: 'Executive Reporting',
+        subtitle: 'Remediation performance and audit-ready summaries.',
+    },
+    '/reports': {
         title: 'Executive Reporting',
         subtitle: 'Remediation performance and audit-ready summaries.',
     },
