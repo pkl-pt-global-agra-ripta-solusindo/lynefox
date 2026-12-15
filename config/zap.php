@@ -18,7 +18,7 @@ return [
 
     'alert_ref_severity' => [
         '10038-1' => 'high',
-        '90003' => 'high'
+        '90003' => 'critical'
     ],
 
 ];
