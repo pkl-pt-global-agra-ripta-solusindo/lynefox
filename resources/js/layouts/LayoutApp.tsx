@@ -24,6 +24,7 @@ interface InboxNotification {
 
 interface SystemInfo {
     appName: string;
+    appUrl: string;
     version: string;
     timezone: string;
     zapConfigured: boolean;
@@ -124,6 +125,7 @@ export default function LayoutApp({ children, title }: LayoutAppProps) {
     const unreadCount = props.unreadNotifications ?? 0;
     const system: SystemInfo = props.system ?? {
         appName: 'LyneFox',
+        appUrl: '',
         version: '1.0.0',
         timezone: 'Asia/Jakarta',
         zapConfigured: false,
@@ -224,7 +226,10 @@ export default function LayoutApp({ children, title }: LayoutAppProps) {
             >
                 <div className="flex flex-col">
                     <div className="flex h-16 items-center justify-between border-b border-white/5 px-5">
-                        <Link href="/" onClick={() => setMobileSidebarOpen(false)}>
+                        <Link
+                            href="/"
+                            onClick={() => setMobileSidebarOpen(false)}
+                        >
                             <Logo />
                         </Link>
 
@@ -370,12 +375,16 @@ export default function LayoutApp({ children, title }: LayoutAppProps) {
                         {/* Live environment state */}
                         <div className="hidden items-center gap-2 rounded-lg border border-white/5 bg-[#121216] px-3 py-1.5 md:flex">
                             <span
-                                className={`h-1.5 w-1.5 rounded-full ${
+                                className={`material-symbols-outlined text-[15px] ${
                                     system.zapConfigured
-                                        ? 'bg-[#34d399]'
-                                        : 'bg-amber-400'
+                                        ? 'text-[#34d399]'
+                                        : 'text-amber-400'
                                 }`}
-                            />
+                            >
+                                {system.zapConfigured
+                                    ? 'check_circle'
+                                    : 'error'}
+                            </span>
                             <span className="text-[10px] font-medium tracking-wide text-[#a1a1aa] uppercase">
                                 ZAP{' '}
                                 {system.zapConfigured
@@ -433,8 +442,7 @@ export default function LayoutApp({ children, title }: LayoutAppProps) {
                                                 >
                                                     Mark all read
                                                 </button>
-                                                {notifications.length >
-                                                    0 && (
+                                                {notifications.length > 0 && (
                                                     <button
                                                         type="button"
                                                         onClick={clearInbox}
@@ -486,8 +494,8 @@ export default function LayoutApp({ children, title }: LayoutAppProps) {
                                                                         )
                                                                       ? 'verified_user'
                                                                       : item.type.startsWith(
-                                                                            'account',
-                                                                        )
+                                                                              'account',
+                                                                          )
                                                                         ? 'person_add'
                                                                         : 'hub'}
                                                             </span>
@@ -499,7 +507,9 @@ export default function LayoutApp({ children, title }: LayoutAppProps) {
                                                                     {item.title}
                                                                 </span>
                                                                 {!item.isRead && (
-                                                                    <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#38bdf8]" />
+                                                                    <span className="shrink-0 font-mono text-[9px] font-bold tracking-wide text-[#38bdf8] uppercase">
+                                                                        new
+                                                                    </span>
                                                                 )}
                                                             </span>
                                                             <span className="mt-0.5 line-clamp-2 block text-[11px] leading-snug text-[#a1a1aa]">
@@ -595,6 +605,15 @@ export default function LayoutApp({ children, title }: LayoutAppProps) {
 
                                 <div className="flex items-center justify-between rounded-lg bg-[#09090b] p-3">
                                     <span className="text-[#a1a1aa]">
+                                        Application URL
+                                    </span>
+                                    <span className="max-w-[55%] truncate font-mono text-[#38bdf8]">
+                                        {system.appUrl || 'auto-detected'}
+                                    </span>
+                                </div>
+
+                                <div className="flex items-center justify-between rounded-lg bg-[#09090b] p-3">
+                                    <span className="text-[#a1a1aa]">
                                         Application timezone
                                     </span>
                                     <span className="font-mono text-[#fafafa]">
@@ -613,8 +632,7 @@ export default function LayoutApp({ children, title }: LayoutAppProps) {
                                                 : 'text-amber-300'
                                         }`}
                                     >
-                                        {system.zapEndpoint ??
-                                            'not configured'}
+                                        {system.zapEndpoint ?? 'not configured'}
                                     </span>
                                 </div>
 
@@ -639,10 +657,11 @@ export default function LayoutApp({ children, title }: LayoutAppProps) {
                             </div>
 
                             <p className="mt-4 rounded-lg border border-white/5 bg-[#0f0f13] p-3 text-[11px] leading-relaxed text-[#71717a]">
-                                ZAP URL, timezone, and database credentials are
-                                managed from the server <code>.env</code> file,
-                                so the same build can be cloned to another IP
-                                without source changes.
+                                The application URL is detected from the current
+                                request, so the same build works on localhost, a
+                                LAN IP, or a domain without source changes. ZAP,
+                                timezone, and database values remain in the
+                                server <code>.env</code>.
                             </p>
                         </div>
                     </div>
@@ -658,9 +677,7 @@ export default function LayoutApp({ children, title }: LayoutAppProps) {
                             }`}
                         >
                             <span className="material-symbols-outlined text-[18px]">
-                                {props.flash?.error
-                                    ? 'error'
-                                    : 'check_circle'}
+                                {props.flash?.error ? 'error' : 'check_circle'}
                             </span>
                             <span className="flex-1">
                                 {props.flash?.error ?? props.flash?.success}

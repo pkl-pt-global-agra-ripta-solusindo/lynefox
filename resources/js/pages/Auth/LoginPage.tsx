@@ -1,13 +1,10 @@
-import { Head, useForm, usePage } from '@inertiajs/react';
+import { Head, useForm } from '@inertiajs/react';
 import { useState } from 'react';
 import type { FormEvent } from 'react';
-import { FoxMark } from '@/components/Logo';
+import Logo from '@/components/Logo';
 
 export default function LoginPage() {
     const [showPassword, setShowPassword] = useState(false);
-
-    const page = usePage<{ system?: { timezone?: string } }>();
-    const timezone = page.props.system?.timezone ?? 'Asia/Jakarta';
 
     const { data, setData, post, processing, errors, reset } = useForm({
         email: '',
@@ -23,93 +20,18 @@ export default function LoginPage() {
         });
     };
 
-    const features = [
-        {
-            icon: 'radar',
-            title: 'OWASP ZAP orchestration',
-            text: 'Launch and monitor authorized assessments from one console.',
-        },
-        {
-            icon: 'verified_user',
-            title: 'Role-based approvals',
-            text: 'Checker, approver, and master workflows with clear separation.',
-        },
-        {
-            icon: 'fact_check',
-            title: 'Evidence-based remediation',
-            text: 'Every fix carries audit-ready proof and SHA-256 fingerprint.',
-        },
-    ];
-
     return (
         <>
             <Head title="Login" />
 
             <div className="grid min-h-screen bg-[#09090b] text-white lg:grid-cols-2">
                 {/* Brand panel */}
-                <div className="relative hidden overflow-hidden border-r border-white/5 bg-gradient-to-br from-[#0a1020] via-[#09090b] to-[#020617] p-12 lg:flex lg:flex-col lg:justify-between">
+                <div className="relative hidden overflow-hidden border-r border-white/5 bg-gradient-to-br from-[#0a1020] via-[#09090b] to-[#020617] p-12 lg:flex lg:items-center lg:justify-center">
                     <div className="pointer-events-none absolute -top-24 -left-24 h-96 w-96 rounded-full bg-[#0066ff]/20 blur-[120px]" />
                     <div className="pointer-events-none absolute -right-24 -bottom-24 h-96 w-96 rounded-full bg-[#38bdf8]/10 blur-[120px]" />
 
-                    <div className="relative z-10 flex items-center gap-3">
-                        <div className="flex h-11 w-12 items-center justify-center overflow-hidden">
-                            <FoxMark className="h-full w-full" />
-                        </div>
-                        <div>
-                            <div className="text-lg font-bold tracking-tight">
-                                LyneFox
-                            </div>
-                            <div className="text-[10px] font-medium tracking-[0.2em] text-[#38bdf8] uppercase">
-                                Security Operations
-                            </div>
-                        </div>
-                    </div>
-
-                    <div className="relative z-10 max-w-lg">
-                        <span className="inline-flex rounded-full border border-[#0066ff]/25 bg-[#0066ff]/10 px-3 py-1 text-[10px] font-bold tracking-[0.18em] text-[#7dd3fc] uppercase">
-                            Internal penetration testing
-                        </span>
-
-                        <h1 className="mt-5 text-4xl leading-tight font-bold tracking-tight">
-                            Assess, remediate, and prove it — in one
-                            controlled workspace.
-                        </h1>
-
-                        <p className="mt-4 text-sm leading-relaxed text-[#a1a1aa]">
-                            LyneFox connects authorized targets, OWASP ZAP
-                            scans, vulnerability reviews, and audit evidence so
-                            every finding has a defensible trail.
-                        </p>
-
-                        <div className="mt-8 space-y-3">
-                            {features.map((feature) => (
-                                <div
-                                    key={feature.title}
-                                    className="flex items-start gap-3 rounded-xl border border-white/5 bg-white/[0.02] p-3"
-                                >
-                                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#0066ff]/15 text-[#38bdf8]">
-                                        <span className="material-symbols-outlined text-[18px]">
-                                            {feature.icon}
-                                        </span>
-                                    </span>
-                                    <div>
-                                        <div className="text-xs font-semibold text-[#fafafa]">
-                                            {feature.title}
-                                        </div>
-                                        <div className="mt-0.5 text-[11px] leading-relaxed text-[#71717a]">
-                                            {feature.text}
-                                        </div>
-                                    </div>
-                                </div>
-                            ))}
-                        </div>
-                    </div>
-
-                    <div className="relative z-10 flex items-center gap-2 text-[10px] text-[#52525b]">
-                        <span className="h-1.5 w-1.5 rounded-full bg-[#34d399]" />
-                        <span>{timezone}</span>
-                        <span className="mx-2">·</span>
-                        <span>Internal use only</span>
+                    <div className="relative z-10 scale-125">
+                        <Logo tagline={false} />
                     </div>
                 </div>
 
@@ -119,23 +41,11 @@ export default function LoginPage() {
 
                     <div className="relative z-10 w-full max-w-md">
                         <div className="mb-8 flex flex-col items-center lg:hidden">
-                            <div className="mb-4 flex h-16 w-20 items-center justify-center overflow-hidden">
-                                <FoxMark className="h-full w-full" />
-                            </div>
-                            <h1 className="text-2xl font-bold tracking-tight">
-                                LyneFox
-                            </h1>
-                            <p className="mt-1 text-[10px] font-medium tracking-[0.25em] text-[#38bdf8]">
-                                SECURITY OPERATIONS
-                            </p>
+                            <Logo />
                         </div>
 
                         <div className="rounded-2xl border border-white/10 bg-[#121216] p-7 shadow-2xl sm:p-9">
                             <div className="mb-8">
-                                <div className="mb-3 inline-flex rounded-md border border-[#0066ff]/20 bg-[#0066ff]/10 px-3 py-1 text-[10px] font-bold tracking-widest text-[#38bdf8]">
-                                    SECURE AUTHENTICATION
-                                </div>
-
                                 <h2 className="text-2xl font-bold">
                                     Welcome back
                                 </h2>

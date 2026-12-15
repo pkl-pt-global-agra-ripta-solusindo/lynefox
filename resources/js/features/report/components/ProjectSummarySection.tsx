@@ -70,9 +70,7 @@ export default function ProjectSummarySection({
                     <h2 className="text-base font-bold tracking-tight text-[#fafafa]">
                         Project Summary &amp; Remediation Status
                     </h2>
-                    <p className="mt-0.5 text-xs text-[#a1a1aa]">
-                        Continuous tracking across targets and scan findings
-                    </p>
+
                 </div>
 
                 <div className="flex items-center gap-3 print:hidden">
@@ -173,28 +171,31 @@ export default function ProjectSummarySection({
                                         {project.vulnerabilities.map((item) => (
                                             <span
                                                 key={item}
-                                                className={`inline-flex items-center gap-1 rounded px-2 py-0.5 text-[11px] font-medium ${
-                                                    item.includes('Critical') ||
-                                                    item.includes('High')
-                                                        ? 'bg-[#3b1111] text-[#fca5a5]'
-                                                        : item === 'All Cleared'
-                                                          ? 'bg-[#065f46]/50 text-[#34d399]'
-                                                          : 'bg-[#18181b] text-[#a1a1aa]'
+                                                className={`inline-flex items-center gap-1 rounded border px-2 py-0.5 text-[11px] font-medium ${
+                                                    item.includes('Critical')
+                                                        ? 'border-[#f43f5e]/40 bg-[#4c0519]/70 text-[#fecdd3]'
+                                                        : item.includes('High')
+                                                          ? 'border-[#9343d8]/40 bg-[#2e1065]/70 text-[#d8b4fe]'
+                                                          : item ===
+                                                              'All Cleared'
+                                                            ? 'border-[#34d399]/30 bg-[#065f46]/50 text-[#34d399]'
+                                                            : item.includes(
+                                                                    'Medium',
+                                                                )
+                                                              ? 'border-amber-400/30 bg-[#2e1f08]/70 text-amber-300'
+                                                              : 'border-white/10 bg-[#18181b] text-[#a1a1aa]'
                                                 }`}
                                             >
-                                                <span
-                                                    className={`h-1.5 w-1.5 rounded-full ${
-                                                        item.includes(
-                                                            'Critical',
-                                                        ) ||
-                                                        item.includes('High')
-                                                            ? 'bg-[#ef4444]'
-                                                            : item ===
-                                                                'All Cleared'
-                                                              ? 'bg-[#34d399]'
-                                                              : 'bg-amber-400'
-                                                    }`}
-                                                />
+                                                <span className="material-symbols-outlined text-[12px]">
+                                                    {item.includes('Critical')
+                                                        ? 'crisis_alert'
+                                                        : item.includes('High')
+                                                          ? 'local_fire_department'
+                                                          : item ===
+                                                              'All Cleared'
+                                                            ? 'check_circle'
+                                                            : 'shield'}
+                                                </span>
                                                 {item}
                                             </span>
                                         ))}

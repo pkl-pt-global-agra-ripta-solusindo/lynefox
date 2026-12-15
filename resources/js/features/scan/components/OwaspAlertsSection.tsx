@@ -31,7 +31,7 @@ function OwaspAlertsSection({ result, error }: OwaspAlertsSectionProps) {
         {
             label: 'High',
             value: counts.high,
-            colorClass: 'text-[#ef4444]',
+            colorClass: 'text-[#c084fc]',
         },
         {
             label: 'Medium',

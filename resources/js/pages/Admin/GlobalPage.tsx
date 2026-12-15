@@ -128,12 +128,21 @@ export default function GlobalPage({
 
     const metricCards: MetricCard[] = [
         {
+            key: 'critical',
+            title: 'Critical Risks',
+            icon: 'crisis_alert',
+            accentText: 'text-[#fb7185]',
+            iconBg: 'bg-[#fb7185]/15 text-[#fb7185]',
+            gradient: 'from-[#4c0519]/60',
+            data: metrics.critical,
+        },
+        {
             key: 'high',
             title: 'High Risks',
             icon: 'local_fire_department',
-            accentText: 'text-[#ef4444]',
-            iconBg: 'bg-[#ef4444]/15 text-[#ef4444]',
-            gradient: 'from-[#3b1111]/40',
+            accentText: 'text-[#c084fc]',
+            iconBg: 'bg-[#9343d8]/15 text-[#c084fc]',
+            gradient: 'from-[#2e1065]/45',
             data: {
                 ...metrics.high,
                 count: liveTotals?.high ?? metrics.high.count,

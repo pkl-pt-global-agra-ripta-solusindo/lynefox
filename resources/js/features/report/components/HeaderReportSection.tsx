@@ -57,10 +57,7 @@ export default function HeaderReportSection({
                             {reportsCount} Reports Archived
                         </span>
                     </div>
-                    <p className="mt-1 text-sm text-[#a1a1aa]">
-                        Cross-platform vulnerability burndown and remediation
-                        health metrics.
-                    </p>
+
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2.5 print:hidden">

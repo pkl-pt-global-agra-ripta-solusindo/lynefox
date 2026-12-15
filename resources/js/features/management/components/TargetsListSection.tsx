@@ -150,7 +150,9 @@ export default function TargetsListSection({
 
                                         <td className="px-6 py-4 text-xs text-[#a1a1aa]">
                                             <div className="flex items-center gap-1.5">
-                                                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#38bdf8]" />
+                                                <span className="material-symbols-outlined text-[14px] text-[#38bdf8]">
+                                                    policy
+                                                </span>
                                                 <span className="truncate">
                                                     {row.profile}
                                                 </span>

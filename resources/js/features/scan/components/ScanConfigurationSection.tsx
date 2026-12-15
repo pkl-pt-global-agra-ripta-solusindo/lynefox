@@ -52,8 +52,10 @@ function ScanConfigurationSection({
                         </span>
                         Target Internal Asset
                     </label>
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#1e1e22] px-2 py-0.5 text-[11px] font-medium text-[#34d399]">
-                        <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#34d399]" />
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-[#34d399]/25 bg-[#065f46]/30 px-2 py-0.5 text-[11px] font-medium text-[#34d399]">
+                        <span className="material-symbols-outlined text-[13px]">
+                            verified_user
+                        </span>
                         Safe Mode Active
                     </span>
                 </div>
@@ -90,10 +92,6 @@ function ScanConfigurationSection({
                         </span>
                     </div>
                 </div>
-                <p className="font-mono text-[11px] text-[#a1a1aa]/70">
-                    Bound to routing boundary RFC-1918. Egress packet
-                    verification enabled.
-                </p>
             </div>
 
             {/* Step 2: profile */}
@@ -136,12 +134,7 @@ function ScanConfigurationSection({
                                             <span className="text-sm font-semibold text-[#fafafa]">
                                                 {profile.name}
                                             </span>
-                                            <span
-                                                className={`mt-0.5 font-mono text-[11px] ${durationClass}`}
-                                            >
-                                                ~{profile.maxDurationMinutes}{' '}
-                                                mins
-                                            </span>
+
                                         </div>
                                         <div
                                             className={`flex h-5 w-5 items-center justify-center rounded-full ${
@@ -155,20 +148,7 @@ function ScanConfigurationSection({
                                             </span>
                                         </div>
                                     </div>
-                                    <p className="text-xs leading-relaxed text-[#a1a1aa]">
-                                        Policy:{' '}
-                                        <span className="font-mono text-[#fafafa]">
-                                            {profile.zapScanPolicy}
-                                        </span>{' '}
-                                        •{' '}
-                                        {profile.spiderEnabled
-                                            ? 'Spider On'
-                                            : 'Spider Off'}{' '}
-                                        •{' '}
-                                        {profile.activeScanEnabled
-                                            ? 'Active Scan'
-                                            : 'Passive Only'}
-                                    </p>
+
                                 </button>
                             );
                         })}

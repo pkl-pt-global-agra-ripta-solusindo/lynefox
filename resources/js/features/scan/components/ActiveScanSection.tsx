@@ -19,21 +19,31 @@ function getStatusLabel(
     return 'No Active Audit Running';
 }
 
-function getStatusDotClass(
+function getStatusIcon(
     activeScan: ActiveScanSectionProps['activeScan'],
     hasCompletedScan: boolean,
 ): string {
     if (activeScan) {
-        if (activeScan.status === 'stopped') return 'bg-[#ef4444]';
-        if (activeScan.status === 'paused') return 'bg-amber-400';
-        return 'bg-[#34d399]';
+        if (activeScan.status === 'stopped') return 'stop_circle';
+        if (activeScan.status === 'paused') return 'pause_circle';
+        if (activeScan.status === 'queued') return 'schedule';
+        return 'radar';
     }
 
-    if (hasCompletedScan) {
-        return 'bg-[#34d399]';
+    return hasCompletedScan ? 'check_circle' : 'power_settings_new';
+}
+
+function getStatusIconClass(
+    activeScan: ActiveScanSectionProps['activeScan'],
+    hasCompletedScan: boolean,
+): string {
+    if (activeScan) {
+        if (activeScan.status === 'stopped') return 'text-[#ef4444]';
+        if (activeScan.status === 'paused') return 'text-amber-400';
+        return 'text-[#34d399]';
     }
 
-    return 'bg-[#71717a]';
+    return hasCompletedScan ? 'text-[#34d399]' : 'text-[#71717a]';
 }
 
 function ActiveScanSection({
@@ -52,37 +62,47 @@ function ActiveScanSection({
     const summaryCards = activeScan
         ? [
               {
+                  label: 'Critical',
+                  value: activeScan.summaryCritical,
+                  colorClass: 'text-[#fb7185]',
+              },
+              {
                   label: 'High',
                   value: activeScan.summaryHigh,
-                  colorClass: 'text-[#ef4444]',
+                  colorClass: 'text-[#c084fc]',
               },
               {
                   label: 'Medium',
                   value: activeScan.summaryMedium,
-                  colorClass: 'text-[#38bdf8]',
+                  colorClass: 'text-amber-400',
               },
               {
                   label: 'Low',
                   value: activeScan.summaryLow,
-                  colorClass: 'text-[#71717a]',
+                  colorClass: 'text-[#34d399]',
               },
           ]
         : shownCompleted
           ? [
                 {
+                    label: 'Critical',
+                    value: shownCompleted.summaryCritical,
+                    colorClass: 'text-[#fb7185]',
+                },
+                {
                     label: 'High',
                     value: shownCompleted.summaryHigh,
-                    colorClass: 'text-[#ef4444]',
+                    colorClass: 'text-[#c084fc]',
                 },
                 {
                     label: 'Medium',
                     value: shownCompleted.summaryMedium,
-                    colorClass: 'text-[#38bdf8]',
+                    colorClass: 'text-amber-400',
                 },
                 {
                     label: 'Low',
                     value: shownCompleted.summaryLow,
-                    colorClass: 'text-[#71717a]',
+                    colorClass: 'text-[#34d399]',
                 },
             ]
           : [];
@@ -91,13 +111,10 @@ function ActiveScanSection({
         <section className="relative flex flex-col gap-6 overflow-hidden rounded-xl border border-white/5 bg-[#121216] p-6 shadow-sm">
             <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                    <span className="relative flex h-2.5 w-2.5">
-                        {activeScan && !isMuted && (
-                            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#34d399] opacity-75" />
-                        )}
-                        <span
-                            className={`relative inline-flex h-2.5 w-2.5 rounded-full ${getStatusDotClass(activeScan, Boolean(shownCompleted))}`}
-                        />
+                    <span
+                        className={`material-symbols-outlined text-[20px] ${getStatusIconClass(activeScan, Boolean(shownCompleted))} ${activeScan && !isMuted ? 'animate-pulse' : ''}`}
+                    >
+                        {getStatusIcon(activeScan, Boolean(shownCompleted))}
                     </span>
                     <h2 className="text-base font-semibold text-[#fafafa]">
                         {getStatusLabel(activeScan, Boolean(shownCompleted))}
@@ -169,7 +186,7 @@ function ActiveScanSection({
                         <span className="text-xs font-medium tracking-wider text-[#a1a1aa] uppercase">
                             Realtime Discovered Findings
                         </span>
-                        <div className="grid grid-cols-3 gap-2">
+                        <div className="grid grid-cols-2 gap-2 xl:grid-cols-4">
                             {summaryCards.map((card) => (
                                 <div
                                     key={card.label}
@@ -193,7 +210,9 @@ function ActiveScanSection({
                     <div className="flex flex-col gap-1.5 rounded-lg bg-[#09090b] p-3 font-mono text-[11px] text-[#a1a1aa]/80">
                         <div className="flex items-center justify-between pb-1 text-[#71717a]">
                             <span>SCAN JOB TAIL</span>
-                            <span className="h-1.5 w-1.5 rounded-full bg-[#34d399]" />
+                            <span className="material-symbols-outlined text-[14px] text-[#34d399]">
+                                check_circle
+                            </span>
                         </div>
                         {activeScan.findings.length === 0 ? (
                             <div className="truncate text-[#71717a]">
@@ -296,7 +315,7 @@ function ActiveScanSection({
                         <span className="text-xs font-medium tracking-wider text-[#a1a1aa] uppercase">
                             Discovered Findings Summary
                         </span>
-                        <div className="grid grid-cols-3 gap-2">
+                        <div className="grid grid-cols-2 gap-2 xl:grid-cols-4">
                             {summaryCards.map((card) => (
                                 <div
                                     key={card.label}

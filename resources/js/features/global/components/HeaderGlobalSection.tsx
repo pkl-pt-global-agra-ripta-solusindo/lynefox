@@ -14,10 +14,7 @@ function HeaderGlobalSection() {
             <h1 className="text-2xl font-bold tracking-tight text-[#fafafa] lg:text-3xl">
                 Executive Security Dashboard
             </h1>
-            <p className="mt-0.5 text-xs text-[#a1a1aa] lg:text-sm">
-                Cross-system posture, threat exposure, and active project
-                mitigation.
-            </p>
+
         </div>
     );
 }

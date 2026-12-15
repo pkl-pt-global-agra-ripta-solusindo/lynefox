@@ -41,8 +41,9 @@ class GlobalController extends Controller
             ->get();
 
         $buildMetric = function (string $severity) use ($currentVulns, $previousVulns, $scanJobs): array {
-            // Kartu "High Risks" menggabungkan critical ke high (sama seperti badge UI).
-            $severities = $severity === 'high' ? ['critical', 'high'] : [$severity];
+            // Each card is a single severity so critical is never hidden
+            // inside the high-risk bucket.
+            $severities = [$severity];
 
             $currCount = $currentVulns->whereIn('severity', $severities)->count();
             $prevCount = $previousVulns->whereIn('severity', $severities)->count();
@@ -82,12 +83,14 @@ class GlobalController extends Controller
             ->get();
 
         $audits = $targets->map(static function (Target $target): array {
-            $high = $target->vulnerabilities->whereIn('severity', ['critical', 'high'])->count();
+            $critical = $target->vulnerabilities->where('severity', 'critical')->count();
+            $high = $target->vulnerabilities->where('severity', 'high')->count();
             $med = $target->vulnerabilities->where('severity', 'medium')->count();
             $low = $target->vulnerabilities->where('severity', 'low')->count();
 
             $unresolved = $target->vulnerabilities->whereNotIn('status', ['resolved', 'false_positive']);
-            $openHigh = $unresolved->whereIn('severity', ['critical', 'high'])->count();
+            $openCritical = $unresolved->where('severity', 'critical')->count();
+            $openHigh = $unresolved->where('severity', 'high')->count();
             $openMed = $unresolved->where('severity', 'medium')->count();
             $openLow = $unresolved->where('severity', 'low')->count();
 
@@ -103,7 +106,7 @@ class GlobalController extends Controller
             } elseif ($latestJob !== null && in_array($latestJob->status, ['running', 'queued'], true)) {
                 $status = ucfirst($latestJob->status);
                 $statusStyle = 'amber';
-            } elseif ($openHigh > 0) {
+            } elseif ($openCritical > 0 || $openHigh > 0) {
                 $status = 'Action Required';
                 $statusStyle = 'red';
             } else {
@@ -111,7 +114,7 @@ class GlobalController extends Controller
                 $statusStyle = 'green';
             }
 
-            $score = min(100, ($openHigh * 35) + ($openMed * 15) + ($openLow * 5));
+            $score = min(100, ($openCritical * 50) + ($openHigh * 35) + ($openMed * 15) + ($openLow * 5));
 
             $scopeParts = array_filter([
                 $target->environment ? strtoupper($target->environment) : null,
@@ -128,6 +131,7 @@ class GlobalController extends Controller
                     'web' => 'language',
                     default => 'security',
                 },
+                'critical' => $critical,
                 'high' => $high,
                 'med' => $med,
                 'low' => $low,
@@ -154,6 +158,7 @@ class GlobalController extends Controller
             'lastSyncedText' => $lastSyncedText,
             'selectedRange' => $selectedRange,
             'metrics' => [
+                'critical' => $buildMetric('critical'),
                 'high' => $buildMetric('high'),
                 'medium' => $buildMetric('medium'),
                 'low' => $buildMetric('low'),

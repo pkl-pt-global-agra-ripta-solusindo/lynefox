@@ -104,14 +104,7 @@ export default function RegisterPage({ users }: RegisterPageProps) {
                     Account Registration &amp; Role Provisioning
                 </h1>
 
-                <p className="max-w-3xl text-sm text-[#a1a1aa]">
-                    Administrator-driven provisioning: accounts are created by a{' '}
-                    <span className="font-mono text-[#38bdf8]">
-                        Master Admin
-                    </span>{' '}
-                    so access stays controlled. Public self-registration is
-                    disabled.
-                </p>
+
             </div>
 
             {/* Register Form Card */}

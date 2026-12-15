@@ -34,8 +34,10 @@ function ProjectSecurityStatusGlobalSection({
                     <h2 className="text-base font-bold text-[#fafafa]">
                         Project Security Status
                     </h2>
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#18181b] px-2.5 py-0.5 font-mono text-[11px] text-[#34d399]">
-                        <span className="h-1.5 w-1.5 rounded-full bg-[#34d399]" />
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-[#34d399]/25 bg-[#065f46]/25 px-2.5 py-0.5 font-mono text-[11px] text-[#34d399]">
+                        <span className="material-symbols-outlined text-[13px]">
+                            fact_check
+                        </span>
                         {filteredRows.length} Audits Tracked
                     </span>
                 </div>
@@ -98,6 +100,7 @@ function ProjectSecurityStatusGlobalSection({
                         ) : (
                             filteredRows.map((row) => {
                                 const live = liveSummaries[String(row.id)];
+                                const critical = row.critical;
                                 const high = live?.high ?? row.high;
                                 const med = live?.medium ?? row.med;
                                 const low = live?.low ?? row.low;
@@ -125,20 +128,28 @@ function ProjectSecurityStatusGlobalSection({
                                             </div>
                                         </td>
                                         <td className="px-3 py-3">
-                                            <div className="flex items-center gap-1.5 font-mono text-[11px]">
-                                                <span className="inline-flex items-center gap-1 rounded bg-[#3b1111]/60 px-1.5 py-0.5 text-[#ef4444]">
+                                            <div className="flex flex-wrap items-center gap-1.5 font-mono text-[11px]">
+                                                {critical > 0 && (
+                                                    <span className="inline-flex items-center gap-1 rounded border border-[#f43f5e]/40 bg-[#4c0519]/70 px-1.5 py-0.5 text-[#fecdd3]">
+                                                        <span className="material-symbols-outlined text-[12px]">
+                                                            crisis_alert
+                                                        </span>
+                                                        {critical}
+                                                    </span>
+                                                )}
+                                                <span className="inline-flex items-center gap-1 rounded border border-[#9343d8]/40 bg-[#2e1065]/60 px-1.5 py-0.5 text-[#c084fc]">
                                                     <span className="material-symbols-outlined text-[12px]">
                                                         local_fire_department
                                                     </span>
                                                     {high}
                                                 </span>
-                                                <span className="inline-flex items-center gap-1 rounded bg-[#2e1f08]/80 px-1.5 py-0.5 text-amber-400">
+                                                <span className="inline-flex items-center gap-1 rounded border border-amber-400/30 bg-[#2e1f08]/80 px-1.5 py-0.5 text-amber-400">
                                                     <span className="material-symbols-outlined text-[12px]">
                                                         shield
                                                     </span>
                                                     {med}
                                                 </span>
-                                                <span className="inline-flex items-center gap-1 rounded bg-[#065f46]/60 px-1.5 py-0.5 text-[#34d399]">
+                                                <span className="inline-flex items-center gap-1 rounded border border-[#34d399]/30 bg-[#065f46]/60 px-1.5 py-0.5 text-[#34d399]">
                                                     <span className="material-symbols-outlined text-[12px]">
                                                         lock_open
                                                     </span>
@@ -148,20 +159,26 @@ function ProjectSecurityStatusGlobalSection({
                                         </td>
                                         <td className="px-3 py-3">
                                             {row.statusStyle === 'green' && (
-                                                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#065f46]/60 px-2 py-0.5 text-[11px] font-medium text-[#34d399]">
-                                                    <span className="h-1.5 w-1.5 rounded-full bg-[#34d399]" />
+                                                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#34d399]/30 bg-[#065f46]/60 px-2 py-0.5 text-[11px] font-medium text-[#34d399]">
+                                                    <span className="material-symbols-outlined text-[12px]">
+                                                        check_circle
+                                                    </span>
                                                     {row.status}
                                                 </span>
                                             )}
                                             {row.statusStyle === 'amber' && (
-                                                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#2e1f08]/80 px-2 py-0.5 text-[11px] font-medium text-amber-400">
-                                                    <span className="h-1.5 w-1.5 rounded-full bg-amber-400" />
+                                                <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/30 bg-[#2e1f08]/80 px-2 py-0.5 text-[11px] font-medium text-amber-400">
+                                                    <span className="material-symbols-outlined text-[12px]">
+                                                        schedule
+                                                    </span>
                                                     {row.status}
                                                 </span>
                                             )}
                                             {row.statusStyle === 'red' && (
-                                                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#3b1111]/60 px-2 py-0.5 text-[11px] font-medium text-[#ef4444]">
-                                                    <span className="h-1.5 w-1.5 rounded-full bg-[#ef4444]" />
+                                                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#ef4444]/30 bg-[#3b1111]/60 px-2 py-0.5 text-[11px] font-medium text-[#ef4444]">
+                                                    <span className="material-symbols-outlined text-[12px]">
+                                                        error
+                                                    </span>
                                                     {row.status}
                                                 </span>
                                             )}

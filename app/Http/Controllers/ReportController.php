@@ -93,11 +93,13 @@ class ReportController extends Controller
                 $progress = $total > 0 ? (int) round(($resolved / $total) * 100) : 100;
 
                 $unresolved = $vulns->whereNotIn('status', $resolvedStatuses);
-                $high = $unresolved->whereIn('severity', ['critical', 'high'])->count();
+                $critical = $unresolved->where('severity', 'critical')->count();
+                $high = $unresolved->where('severity', 'high')->count();
                 $medium = $unresolved->where('severity', 'medium')->count();
                 $low = $unresolved->where('severity', 'low')->count();
 
                 $badges = array_values(array_filter([
+                    $critical > 0 ? $critical.' Critical' : null,
                     $high > 0 ? $high.' High' : null,
                     $medium > 0 ? $medium.' Medium' : null,
                     $low > 0 ? $low.' Low' : null,
@@ -115,7 +117,7 @@ class ReportController extends Controller
                 if ($progress === 100 && $total > 0) {
                     $status = 'Completed';
                     $statusTone = 'green';
-                } elseif ($high > 0) {
+                } elseif ($critical > 0 || $high > 0) {
                     $status = 'Action Required';
                     $statusTone = 'red';
                 } elseif ($latestScan !== null && in_array($latestScan->status, ['running', 'queued'], true)) {

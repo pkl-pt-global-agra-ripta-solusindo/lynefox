@@ -33,6 +33,8 @@ Write-Host '==> Linking storage (public assets, optional for evidence streaming)
 php artisan storage:link
 
 Write-Host '==> Installing and building front-end assets'
+# A stale Vite dev marker makes Laravel load assets from localhost:5173.
+Remove-Item 'public/hot' -Force -ErrorAction SilentlyContinue
 if (Get-Command npm -ErrorAction SilentlyContinue) {
     npm ci
     npm run build
@@ -46,4 +48,4 @@ php artisan config:cache
 php artisan route:cache
 php artisan view:cache
 
-Write-Host '==> Done. Verify APP_URL/login and the Settings drawer (timezone + ZAP).'
+Write-Host '==> Done. Open the deployment host/login and check the Settings drawer (app URL, timezone, ZAP).'

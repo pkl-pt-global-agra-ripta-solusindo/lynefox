@@ -2,16 +2,28 @@ import { Link } from '@inertiajs/react';
 import { RecentScanItem, RecentScansSectionProps } from '../type/scan';
 
 function getScanVisual(scan: RecentScanItem) {
+    const hasCritical = scan.summaryCritical > 0;
     const hasHigh = scan.summaryHigh > 0;
     const totalFindings =
-        scan.summaryHigh + scan.summaryMedium + scan.summaryLow;
+        scan.summaryCritical +
+        scan.summaryHigh +
+        scan.summaryMedium +
+        scan.summaryLow;
     const hasAny = totalFindings > 0;
+
+    if (hasCritical) {
+        return {
+            hasAny,
+            icon: 'crisis_alert',
+            iconClass: 'text-[#fb7185]',
+        };
+    }
 
     if (hasHigh) {
         return {
             hasAny,
             icon: 'warning',
-            iconClass: 'text-[#ef4444]',
+            iconClass: 'text-[#c084fc]',
         };
     }
 
@@ -86,7 +98,19 @@ function RecentScansSection({ recentScans }: RecentScansSectionProps) {
                                             {scan.finishedAtHuman} •{' '}
                                             {visual.hasAny ? (
                                                 <>
-                                                    <span className="font-medium text-[#ef4444]">
+                                                    {scan.summaryCritical >
+                                                        0 && (
+                                                        <>
+                                                            <span className="font-medium text-[#fb7185]">
+                                                                {
+                                                                    scan.summaryCritical
+                                                                }{' '}
+                                                                Critical
+                                                            </span>
+                                                            ,{' '}
+                                                        </>
+                                                    )}
+                                                    <span className="font-medium text-[#c084fc]">
                                                         {scan.summaryHigh} High
                                                     </span>
                                                     , {scan.summaryMedium} Med,{' '}

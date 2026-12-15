@@ -574,7 +574,7 @@
             },
             {
               "key": "url",
-              "value": "http://localhost:8000/",
+              "value": "{{url}}",
               "disabled": true
             },
             {
@@ -640,7 +640,7 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "{{zapurl}}JSON/core/view/alerts/?apikey={{apikey}}&url=http://localhost:8000/&riskId=0&start=0",
+          "raw": "{{zapurl}}JSON/core/view/alerts/?apikey={{apikey}}&url={{url}}&riskId=0&start=0",
           "host": [
             "{{zapurl}}JSON"
           ],
@@ -657,7 +657,7 @@
             },
             {
               "key": "url",
-              "value": "http://localhost:8000/"
+              "value": "{{url}}"
             },
             {
               "key": "riskId",

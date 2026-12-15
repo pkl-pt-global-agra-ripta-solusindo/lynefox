@@ -12,9 +12,11 @@ export function FoxMark({ className = 'h-5 w-5' }: { className?: string }) {
 
 export default function Logo({
     compact = false,
+    tagline = true,
     className = '',
 }: {
     compact?: boolean;
+    tagline?: boolean;
     className?: string;
 }) {
     return (
@@ -28,9 +30,11 @@ export default function Logo({
                     <span className="text-base leading-none font-bold tracking-tight text-[#fafafa]">
                         LyneFox
                     </span>
-                    <span className="mt-1 text-[10px] font-medium tracking-[0.16em] text-[#38bdf8] uppercase">
-                        Security Operations
-                    </span>
+                    {tagline && (
+                        <span className="mt-1 text-[10px] font-medium tracking-[0.16em] text-[#38bdf8] uppercase">
+                            Security Operations
+                        </span>
+                    )}
                 </div>
             )}
         </div>

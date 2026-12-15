@@ -65,6 +65,7 @@ class HandleInertiaRequests extends Middleware
             'unreadNotifications' => $unreadNotifications,
             'system' => [
                 'appName' => config('app.name', 'LyneFox'),
+                'appUrl' => $request->getSchemeAndHttpHost(),
                 'version' => config('app.version', '1.0.0'),
                 'timezone' => config('app.timezone'),
                 'zapConfigured' => filled(config('services.zap.url')),

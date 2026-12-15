@@ -90,8 +90,8 @@ class ScanJobController extends Controller
                 'targetName' => $activeJob->target->name,
                 'targetUrl' => $activeJob->target->target_url,
                 'profileName' => $activeJob->scanProfile->name,
-                // Kartu ringkasan menggabungkan critical ke High Risk.
-                'summaryHigh' => $counts['high'] + $counts['critical'],
+                'summaryCritical' => $counts['critical'],
+                'summaryHigh' => $counts['high'],
                 'summaryMedium' => $counts['medium'],
                 'summaryLow' => $counts['low'],
                 'findings' => $findings,
@@ -115,7 +115,8 @@ class ScanJobController extends Controller
                 'targetUrl' => $job->target->target_url,
                 'profileName' => $job->scanProfile->name,
                 'finishedAtHuman' => ($job->finished_at ?? $job->updated_at)?->diffForHumans() ?? 'Recently',
-                'summaryHigh' => $job->severityCounts()['high'] + $job->severityCounts()['critical'],
+                'summaryCritical' => $job->severityCounts()['critical'],
+                'summaryHigh' => $job->severityCounts()['high'],
                 'summaryMedium' => $job->severityCounts()['medium'],
                 'summaryLow' => $job->severityCounts()['low'],
             ])
@@ -190,7 +191,7 @@ class ScanJobController extends Controller
                         'scan.completed',
                         'Scan completed',
                         'Scan of '.$scanJob->target->name.' finished with '.$findings.' finding(s): '
-                            .$counts['high'].' high, '.$counts['medium'].' medium, '.$counts['low'].' low.',
+                            .$counts['critical'].' critical, '.$counts['high'].' high, '.$counts['medium'].' medium, '.$counts['low'].' low.',
                         '/scan',
                         [
                             'scan_job_id' => $scanJob->id,
@@ -281,7 +282,8 @@ class ScanJobController extends Controller
         $override = $alertRef !== '' ? ($overrides[$alertRef] ?? null) : null;
 
         $severity = match (strtolower((string) ($alert['risk'] ?? ''))) {
-            'critical', 'high' => 'high',
+            'critical' => 'critical',
+            'high' => 'high',
             'medium' => 'medium',
             default => 'low',
         };

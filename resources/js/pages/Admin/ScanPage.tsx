@@ -160,10 +160,7 @@ export default function ScanPage({
                         Scan Center
                     </h1>
                 </div>
-                <p className="max-w-3xl text-sm text-[#a1a1aa]">
-                    Launch authorized OWASP ZAP assessments, track live
-                    progress, and review recent scan outcomes.
-                </p>
+
             </div>
 
             <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">

@@ -4,6 +4,7 @@ export interface AuditRow {
     scope: string;
     targetUrl?: string;
     icon: string;
+    critical: number;
     high: number;
     med: number;
     low: number;
@@ -37,6 +38,7 @@ export interface GlobalPageProps {
     lastSyncedText?: string | null;
     selectedRange?: string;
     metrics: {
+        critical: RiskMetric;
         high: RiskMetric;
         medium: RiskMetric;
         low: RiskMetric;
@@ -59,7 +61,7 @@ export interface GlobalRange {
 }
 
 export interface MetricCard {
-    key: 'high' | 'medium' | 'low';
+    key: 'critical' | 'high' | 'medium' | 'low';
     title: string;
     icon: string;
     accentText: string;

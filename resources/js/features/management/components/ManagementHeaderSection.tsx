@@ -11,10 +11,7 @@ export default function ManagementHeaderSection({
                 Internal Penetration Testing Target Management
             </h1>
 
-            <p className="max-w-3xl text-sm text-[#a1a1aa]">
-                {targetCount} targets registered. External domain scanning is
-                strictly blocked.
-            </p>
+
         </div>
     );
 }

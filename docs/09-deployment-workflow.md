@@ -20,7 +20,7 @@ flowchart TD
     A["Clone repository"] --> B["composer install --no-dev --optimize-autoloader"]
     B --> C["cp .env.example .env"]
     C --> D["php artisan key:generate"]
-    D --> E["Edit .env:<br/>APP_URL · DB_* · ZAP_URL · ZAP_API_KEY · APP_TIMEZONE"]
+    D --> E["Edit .env:<br/>DB_* · ZAP_URL · ZAP_API_KEY · APP_TIMEZONE<br/>(APP_URL optional/auto-detect)"]
     E --> F["Create database"]
     F --> G["php artisan migrate --force"]
     G --> H["php artisan storage:link"]
@@ -63,7 +63,7 @@ php artisan key:generate
 # 3. Edit .env (see table below)
 #    APP_ENV=production
 #    APP_DEBUG=false
-#    APP_URL=http://<server-ip-or-domain>
+#    APP_URL is optional: leave empty to auto-detect the request host
 #    DB_* and ZAP_* for this host
 
 # 4. Database
@@ -90,7 +90,7 @@ php artisan view:cache
 | `APP_VERSION` | optional | Shown in UI |
 | `APP_ENV` | **yes** | `production` on servers |
 | `APP_DEBUG` | **yes** | `false` in production |
-| `APP_URL` | **yes** | Server IP or domain |
+| `APP_URL` | optional | Leave empty to auto-detect the request host/IP/domain |
 | `APP_TIMEZONE` | optional | Default `Asia/Jakarta` |
 | `DB_*` | **yes** | Database host/name/user |
 | `ZAP_URL` | **yes** | Scanner host for this environment |
@@ -102,17 +102,20 @@ php artisan view:cache
 
 ```mermaid
 flowchart LR
-    S["Same source + build"] --> E1[".env A<br/>APP_URL=10.0.0.10<br/>ZAP_URL=10.0.0.20:8080"]
-    S --> E2[".env B<br/>APP_URL=192.168.1.50<br/>ZAP_URL=192.168.1.60:8080"]
-    S --> E3[".env C<br/>APP_URL=pen.test.local<br/>ZAP_URL=zap.internal:8080"]
+    S["Same source + build"] --> E1[".env A<br/>APP_URL empty<br/>ZAP_URL=10.0.0.20:8080"]
+    S --> E2[".env B<br/>APP_URL empty<br/>ZAP_URL=192.168.1.60:8080"]
+    S --> E3[".env C<br/>APP_URL empty<br/>ZAP_URL=zap.internal:8080"]
     E1 --> R["Runs unchanged"]
     E2 --> R
     E3 --> R
 ```
 
 - The front end uses **relative URLs** (`/login`, `/targets`, `/api/...`), so it never embeds an origin.
+- Laravel derives generated URLs from the incoming request when `APP_URL` is empty or still loopback.
+- `public/storage` URLs are relative (`/storage`) so they follow the current host.
 - ZAP is reached server-side via `config('services.zap.url')`.
 - No `.env` value is committed; `.env.example` documents every key.
+- `scripts/deploy.*` removes a stale `public/hot` file so a copied dev checkout cannot serve assets from `localhost:5173`.
 
 ## Updating an Existing Deployment
 

@@ -182,7 +182,9 @@ export default function RemediationSection({
                         </div>
 
                         <div className="flex items-center gap-1.5 text-[11px] font-medium text-[#34d399]">
-                            <span className="h-1.5 w-1.5 rounded-full bg-[#34d399]" />
+                            <span className="material-symbols-outlined text-[14px]">
+                                pace
+                            </span>
                             Speed to patch: {overview.avgSpeedToPatchDays} days
                             avg
                         </div>
@@ -196,7 +198,9 @@ export default function RemediationSection({
                                 </span>
 
                                 {overview.totalUnresolved > 0 && (
-                                    <span className="h-2 w-2 animate-ping rounded-full bg-[#ef4444]" />
+                                    <span className="material-symbols-outlined text-[18px] text-[#ef4444]">
+                                        warning
+                                    </span>
                                 )}
                             </div>
 
@@ -256,15 +260,15 @@ export default function RemediationSection({
 
                     <div className="flex items-center gap-3 text-xs">
                         <span className="flex items-center gap-1.5">
-                            <span className="h-2.5 w-2.5 rounded-full bg-[#38bdf8]" />
-                            <span className="text-[11px] text-[#a1a1aa]">
+                            <span/>
+                            <span className="text-[11px] text-[#38bdf8]">
                                 Mitigated
                             </span>
                         </span>
 
                         <span className="flex items-center gap-1.5">
-                            <span className="h-2.5 w-2.5 rounded-full bg-[#ef4444]" />
-                            <span className="text-[11px] text-[#a1a1aa]">
+                            <span />
+                            <span className="text-[11px] text-[#ef4444]">
                                 Open Risks
                             </span>
                         </span>

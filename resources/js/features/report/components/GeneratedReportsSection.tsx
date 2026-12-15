@@ -15,9 +15,7 @@ export default function GeneratedReportsSection({
                     <h2 className="text-base font-bold tracking-tight text-[#fafafa]">
                         Generated Security Reports
                     </h2>
-                    <p className="mt-0.5 text-xs text-[#a1a1aa]">
-                        Records stored in the reports table
-                    </p>
+
                 </div>
                 <span className="font-mono text-xs text-[#71717a]">
                     {reports.length} Report(s)

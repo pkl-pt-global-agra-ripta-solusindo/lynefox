@@ -34,6 +34,7 @@ export interface ActiveScanData {
     targetName: string;
     targetUrl: string;
     profileName: string;
+    summaryCritical: number;
     summaryHigh: number;
     summaryMedium: number;
     summaryLow: number;
@@ -50,6 +51,7 @@ export interface RecentScanItem {
     targetUrl: string;
     profileName: string;
     finishedAtHuman: string;
+    summaryCritical: number;
     summaryHigh: number;
     summaryMedium: number;
     summaryLow: number;

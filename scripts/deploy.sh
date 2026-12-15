@@ -38,6 +38,8 @@ echo "==> Linking storage (public assets, optional for evidence streaming)"
 php artisan storage:link || true
 
 echo "==> Installing and building front-end assets"
+# A stale Vite dev marker makes Laravel load assets from localhost:5173.
+rm -f public/hot
 if command -v npm >/dev/null 2>&1; then
     npm ci
     npm run build
@@ -51,4 +53,4 @@ php artisan config:cache
 php artisan route:cache
 php artisan view:cache
 
-echo "==> Done. Verify APP_URL/login and the Settings drawer (timezone + ZAP)."
+echo "==> Done. Open the deployment host/login and check the Settings drawer (app URL, timezone, ZAP)."

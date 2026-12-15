@@ -46,7 +46,7 @@ npm run build
 php artisan serve
 ```
 
-Open `http://localhost:8000`. Sign in with an account created by a Master Admin.
+Open the URL printed by the server (for example `http://localhost:8000`, or your LAN IP such as `http://192.168.1.50:8000`). The same build follows whatever host the browser uses. Sign in with an account created by a Master Admin.
 
 ### Demo data (optional)
 
@@ -63,7 +63,8 @@ All environment-specific values live in `.env`:
 ```dotenv
 APP_NAME=LyneFox
 APP_VERSION=1.0.0
-APP_URL=http://localhost:8000
+# Kosongkan untuk auto-detect dari request (localhost/IP LAN/domain).
+APP_URL=
 APP_TIMEZONE=Asia/Jakarta
 
 DB_CONNECTION=mysql
