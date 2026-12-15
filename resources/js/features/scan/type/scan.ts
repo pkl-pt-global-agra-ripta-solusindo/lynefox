@@ -80,12 +80,10 @@ export interface ScanConfigurationSectionProps {
     scanProfiles: ScanProfileItem[];
     selectedTargetId: string;
     selectedProfileId: string;
-    throttle: number;
     submitting: boolean;
     scanStartedNotice: boolean;
     onTargetChange: (targetId: string) => void;
     onProfileChange: (profileId: string) => void;
-    onThrottleChange: (throttle: number) => void;
     onStartScan: () => void;
 }
 

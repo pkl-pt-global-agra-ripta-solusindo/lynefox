@@ -1,53 +1,26 @@
 import { Link } from '@inertiajs/react';
 import { RecentScanItem, RecentScansSectionProps } from '../type/scan';
 
-function getScanVisual(scan: RecentScanItem) {
-    const hasCritical = scan.summaryCritical > 0;
-    const hasHigh = scan.summaryHigh > 0;
+function getScanIcon(scan: RecentScanItem): string {
     const totalFindings =
         scan.summaryCritical +
         scan.summaryHigh +
         scan.summaryMedium +
         scan.summaryLow;
-    const hasAny = totalFindings > 0;
 
-    if (hasCritical) {
-        return {
-            hasAny,
-            icon: 'crisis_alert',
-            iconClass: 'text-[#fb7185]',
-        };
-    }
+    if (scan.summaryCritical > 0) return 'crisis_alert';
+    if (scan.summaryHigh > 0) return 'warning';
+    if (totalFindings > 0) return 'info';
 
-    if (hasHigh) {
-        return {
-            hasAny,
-            icon: 'warning',
-            iconClass: 'text-[#c084fc]',
-        };
-    }
-
-    if (hasAny) {
-        return {
-            hasAny,
-            icon: 'info',
-            iconClass: 'text-[#38bdf8]',
-        };
-    }
-
-    return {
-        hasAny,
-        icon: 'check_circle',
-        iconClass: 'text-[#34d399]',
-    };
+    return 'check_circle';
 }
 
 function RecentScansSection({ recentScans }: RecentScansSectionProps) {
     return (
-        <section className="flex flex-col gap-4 rounded-xl border border-white/5 bg-[#121216] p-6 shadow-sm">
-            <div className="flex items-center justify-between">
+        <section className="flex flex-col gap-2">
+            <div className="flex items-center justify-between px-1">
                 <div className="flex items-center gap-2">
-                    <span className="material-symbols-outlined text-[18px] text-[#a1a1aa]">
+                    <span className="material-symbols-outlined text-[18px] text-[#71717a]">
                         history
                     </span>
                     <h3 className="text-sm font-semibold text-[#fafafa]">
@@ -56,83 +29,78 @@ function RecentScansSection({ recentScans }: RecentScansSectionProps) {
                 </div>
                 <Link
                     href="/vulnerabilities"
-                    className="font-mono text-[11px] text-[#38bdf8] hover:underline"
+                    className="text-xs font-medium text-[#a1a1aa] transition-colors hover:text-[#fafafa]"
                 >
                     View History
                 </Link>
             </div>
 
-            <div className="flex flex-col gap-2.5">
-                {recentScans.length === 0 ? (
-                    <div className="rounded-lg bg-[#0f0f12] p-4 text-center font-mono text-xs text-[#71717a]">
-                        No completed scan jobs found.
-                    </div>
-                ) : (
-                    recentScans.map((scan) => {
-                        const visual = getScanVisual(scan);
+            {recentScans.length === 0 ? (
+                <p className="px-1 py-3 text-xs text-[#71717a]">
+                    No completed scan jobs found.
+                </p>
+            ) : (
+                <div className="flex flex-col divide-y divide-white/5">
+                    {recentScans.map((scan) => {
+                        const totalFindings =
+                            scan.summaryCritical +
+                            scan.summaryHigh +
+                            scan.summaryMedium +
+                            scan.summaryLow;
 
                         return (
                             <div
                                 key={scan.id}
-                                className="flex items-center justify-between rounded-lg bg-[#0f0f12] p-3 transition-colors hover:bg-[#18181b]"
+                                className="flex flex-wrap items-center justify-between gap-3 px-1 py-3 transition-colors hover:bg-white/[0.02]"
                             >
                                 <div className="flex min-w-0 items-center gap-3">
-                                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#1e1e22]">
-                                        <span
-                                            className={`material-symbols-outlined text-[18px] ${visual.iconClass}`}
-                                        >
-                                            {visual.icon}
-                                        </span>
-                                    </div>
+                                    <span className="material-symbols-outlined text-[18px] text-[#71717a]">
+                                        {getScanIcon(scan)}
+                                    </span>
                                     <div className="flex min-w-0 flex-col">
-                                        <div className="flex items-center gap-2">
-                                            <span className="truncate font-mono text-xs font-semibold text-[#fafafa]">
-                                                {scan.targetName} (
-                                                {scan.profileName})
-                                            </span>
-                                            <span className="shrink-0 rounded bg-[#065f46]/40 px-1.5 py-0.5 font-mono text-[10px] font-medium text-[#34d399]">
-                                                {scan.progress ?? 100}%
-                                            </span>
-                                        </div>
-                                        <span className="text-[11px] text-[#a1a1aa]">
-                                            {scan.finishedAtHuman} •{' '}
-                                            {visual.hasAny ? (
-                                                <>
-                                                    {scan.summaryCritical >
-                                                        0 && (
-                                                        <>
-                                                            <span className="font-medium text-[#fb7185]">
-                                                                {
-                                                                    scan.summaryCritical
-                                                                }{' '}
-                                                                Critical
-                                                            </span>
-                                                            ,{' '}
-                                                        </>
-                                                    )}
-                                                    <span className="font-medium text-[#c084fc]">
-                                                        {scan.summaryHigh} High
-                                                    </span>
-                                                    , {scan.summaryMedium} Med,{' '}
-                                                    {scan.summaryLow} Low
-                                                </>
-                                            ) : (
-                                                '0 Vulnerabilities'
-                                            )}
+                                        <span className="truncate text-xs font-semibold text-[#fafafa]">
+                                            {scan.targetName}
+                                        </span>
+                                        <span className="text-[11px] text-[#71717a]">
+                                            {scan.profileName} •{' '}
+                                            {scan.finishedAtHuman}
                                         </span>
                                     </div>
                                 </div>
-                                <Link
-                                    href={`/vulnerabilities?scan_job_id=${scan.id}`}
-                                    className="ml-2 shrink-0 text-xs font-medium text-[#38bdf8] hover:text-[#7dd3fc]"
-                                >
-                                    View Findings
-                                </Link>
+
+                                <div className="flex items-center gap-3">
+                                    {totalFindings === 0 ? (
+                                        <span className="text-[11px] text-[#a1a1aa]">
+                                            No findings
+                                        </span>
+                                    ) : (
+                                        <span className="flex items-center gap-2 text-[11px] text-[#a1a1aa]">
+                                            {scan.summaryCritical > 0 && (
+                                                <span>
+                                                    {scan.summaryCritical}{' '}
+                                                    Critical
+                                                </span>
+                                            )}
+                                            <span>{scan.summaryHigh} High</span>
+                                            <span>
+                                                {scan.summaryMedium} Med
+                                            </span>
+                                            <span>{scan.summaryLow} Low</span>
+                                        </span>
+                                    )}
+
+                                    <Link
+                                        href={`/vulnerabilities?scan_job_id=${scan.id}`}
+                                        className="text-xs font-medium text-[#a1a1aa] transition-colors hover:text-[#fafafa]"
+                                    >
+                                        View
+                                    </Link>
+                                </div>
                             </div>
                         );
-                    })
-                )}
-            </div>
+                    })}
+                </div>
+            )}
         </section>
     );
 }

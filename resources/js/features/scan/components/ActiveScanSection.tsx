@@ -40,7 +40,7 @@ function getStatusIconClass(
     if (activeScan) {
         if (activeScan.status === 'stopped') return 'text-[#ef4444]';
         if (activeScan.status === 'paused') return 'text-amber-400';
-        return 'text-[#34d399]';
+        return 'text-[#38bdf8]';
     }
 
     return hasCompletedScan ? 'text-[#34d399]' : 'text-[#71717a]';
@@ -61,54 +61,22 @@ function ActiveScanSection({
 
     const summaryCards = activeScan
         ? [
-              {
-                  label: 'Critical',
-                  value: activeScan.summaryCritical,
-                  colorClass: 'text-[#fb7185]',
-              },
-              {
-                  label: 'High',
-                  value: activeScan.summaryHigh,
-                  colorClass: 'text-[#c084fc]',
-              },
-              {
-                  label: 'Medium',
-                  value: activeScan.summaryMedium,
-                  colorClass: 'text-amber-400',
-              },
-              {
-                  label: 'Low',
-                  value: activeScan.summaryLow,
-                  colorClass: 'text-[#34d399]',
-              },
+              { label: 'Critical', value: activeScan.summaryCritical },
+              { label: 'High', value: activeScan.summaryHigh },
+              { label: 'Medium', value: activeScan.summaryMedium },
+              { label: 'Low', value: activeScan.summaryLow },
           ]
         : shownCompleted
           ? [
-                {
-                    label: 'Critical',
-                    value: shownCompleted.summaryCritical,
-                    colorClass: 'text-[#fb7185]',
-                },
-                {
-                    label: 'High',
-                    value: shownCompleted.summaryHigh,
-                    colorClass: 'text-[#c084fc]',
-                },
-                {
-                    label: 'Medium',
-                    value: shownCompleted.summaryMedium,
-                    colorClass: 'text-amber-400',
-                },
-                {
-                    label: 'Low',
-                    value: shownCompleted.summaryLow,
-                    colorClass: 'text-[#34d399]',
-                },
+                { label: 'Critical', value: shownCompleted.summaryCritical },
+                { label: 'High', value: shownCompleted.summaryHigh },
+                { label: 'Medium', value: shownCompleted.summaryMedium },
+                { label: 'Low', value: shownCompleted.summaryLow },
             ]
           : [];
 
     return (
-        <section className="relative flex flex-col gap-6 overflow-hidden rounded-xl border border-white/5 bg-[#121216] p-6 shadow-sm">
+        <section className="flex h-full flex-col gap-6 rounded-xl border border-white/5 bg-[#121216] p-6 shadow-sm">
             <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
                     <span
@@ -136,7 +104,7 @@ function ActiveScanSection({
                             <span className="truncate font-semibold text-[#fafafa]">
                                 {activeScan.targetUrl}
                             </span>
-                            <span className="shrink-0 text-[11px] text-[#34d399] uppercase">
+                            <span className="shrink-0 text-[11px] text-[#a1a1aa] uppercase">
                                 {activeScan.status}
                             </span>
                         </div>
@@ -192,9 +160,7 @@ function ActiveScanSection({
                                     key={card.label}
                                     className="flex flex-col rounded-lg bg-[#0f0f12] p-3"
                                 >
-                                    <span
-                                        className={`font-mono text-[11px] tracking-wider uppercase ${card.colorClass}`}
-                                    >
+                                    <span className="font-mono text-[11px] tracking-wider text-[#71717a] uppercase">
                                         {card.label}
                                     </span>
                                     <div className="mt-1 flex items-baseline gap-1.5">
@@ -210,7 +176,7 @@ function ActiveScanSection({
                     <div className="flex flex-col gap-1.5 rounded-lg bg-[#09090b] p-3 font-mono text-[11px] text-[#a1a1aa]/80">
                         <div className="flex items-center justify-between pb-1 text-[#71717a]">
                             <span>SCAN JOB TAIL</span>
-                            <span className="material-symbols-outlined text-[14px] text-[#34d399]">
+                            <span className="material-symbols-outlined text-[14px] text-[#71717a]">
                                 check_circle
                             </span>
                         </div>
@@ -232,7 +198,7 @@ function ActiveScanSection({
                         )}
                     </div>
 
-                    <div className="grid grid-cols-2 gap-3 pt-2">
+                    <div className="mt-auto grid grid-cols-2 gap-3 pt-2">
                         <button
                             type="button"
                             disabled={updatingStatus}
@@ -321,9 +287,7 @@ function ActiveScanSection({
                                     key={card.label}
                                     className="flex flex-col rounded-lg bg-[#0f0f12] p-3"
                                 >
-                                    <span
-                                        className={`font-mono text-[11px] tracking-wider uppercase ${card.colorClass}`}
-                                    >
+                                    <span className="font-mono text-[11px] tracking-wider text-[#71717a] uppercase">
                                         {card.label}
                                     </span>
                                     <div className="mt-1 flex items-baseline gap-1.5">
@@ -336,7 +300,7 @@ function ActiveScanSection({
                         </div>
                     </div>
 
-                    <div className="flex items-center gap-3 pt-1">
+                    <div className="mt-auto flex items-center gap-3 pt-1">
                         <Link
                             href={`/vulnerabilities?scan_job_id=${shownCompleted.id}`}
                             className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-[#38bdf8] px-4 py-2.5 text-xs font-semibold text-[#00113f] shadow-sm transition-all hover:bg-[#38bdf8]/90"
@@ -358,17 +322,13 @@ function ActiveScanSection({
                     </div>
                 </>
             ) : (
-                <div className="flex flex-col gap-3 rounded-lg bg-[#0f0f12] p-5 text-center font-mono text-xs text-[#71717a]">
-                    <div className="flex items-center justify-between text-[11px]">
-                        <span className="uppercase">Progress</span>
-                        <span className="text-[#a1a1aa]">0%</span>
-                    </div>
-                    <div className="h-2 w-full overflow-hidden rounded-full bg-[#09090b]">
-                        <div className="h-full w-0 rounded-full bg-[#38bdf8]" />
-                    </div>
-                    <p className="pt-1">
-                        No queued or running scan jobs in database. Select a
-                        target and profile on the left to start a scan.
+                <div className="flex flex-1 flex-col items-center justify-center gap-2 rounded-lg bg-[#0f0f12] p-5 text-center text-xs text-[#71717a]">
+                    <span className="material-symbols-outlined text-[28px] text-[#3f3f46]">
+                        radar
+                    </span>
+                    <p>
+                        No scan running yet. Choose a target and scan profile,
+                        then start a scan.
                     </p>
                 </div>
             )}

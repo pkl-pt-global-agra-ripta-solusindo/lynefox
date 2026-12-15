@@ -23,7 +23,6 @@ export default function ScanPage({
     const [selectedProfileId, setSelectedProfileId] = useState<string>(
         scanProfiles[0] ? String(scanProfiles[0].id) : '',
     );
-    const [throttle, setThrottle] = useState(50);
     const [submitting, setSubmitting] = useState(false);
     const [scanStartedNotice, setScanStartedNotice] = useState(false);
     const [updatingStatus, setUpdatingStatus] = useState(false);
@@ -160,27 +159,24 @@ export default function ScanPage({
                         Scan Center
                     </h1>
                 </div>
-
             </div>
 
-            <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
-                <div className="flex flex-col gap-6 lg:col-span-7">
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+                <div className="lg:col-span-7">
                     <ScanConfigurationSection
                         targets={targets}
                         scanProfiles={scanProfiles}
                         selectedTargetId={selectedTargetId}
                         selectedProfileId={selectedProfileId}
-                        throttle={throttle}
                         submitting={submitting}
                         scanStartedNotice={scanStartedNotice}
                         onTargetChange={setSelectedTargetId}
                         onProfileChange={setSelectedProfileId}
-                        onThrottleChange={setThrottle}
                         onStartScan={handleStartScan}
                     />
                 </div>
 
-                <div className="flex flex-col gap-6 lg:col-span-5">
+                <div className="lg:col-span-5">
                     <ActiveScanSection
                         activeScan={activeScan}
                         completedScan={completedScan}
@@ -188,11 +184,13 @@ export default function ScanPage({
                         onUpdateStatus={handleUpdateStatus}
                         onDismissCompleted={() => setCompletedScanId(null)}
                     />
-
-                    <OwaspAlertsSection result={null} error={scanError} />
-
-                    <RecentScansSection recentScans={recentScans} />
                 </div>
+            </div>
+
+            <div className="mt-6 flex flex-col gap-6">
+                <OwaspAlertsSection result={null} error={scanError} />
+
+                <RecentScansSection recentScans={recentScans} />
             </div>
         </div>
     );

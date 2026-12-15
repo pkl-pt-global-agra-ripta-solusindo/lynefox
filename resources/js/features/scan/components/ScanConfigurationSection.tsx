@@ -5,12 +5,10 @@ function ScanConfigurationSection({
     scanProfiles,
     selectedTargetId,
     selectedProfileId,
-    throttle,
     submitting,
     scanStartedNotice,
     onTargetChange,
     onProfileChange,
-    onThrottleChange,
     onStartScan,
 }: ScanConfigurationSectionProps) {
     const selectedTarget = targets.find(
@@ -24,9 +22,7 @@ function ScanConfigurationSection({
         !selectedTargetVerified;
 
     return (
-        <section className="relative flex flex-col gap-7 overflow-hidden rounded-xl border border-white/5 bg-[#121216] p-6 shadow-sm">
-            <div className="pointer-events-none absolute -top-20 -right-20 h-64 w-64 rounded-full bg-[#38bdf8]/5 blur-3xl" />
-
+        <section className="flex h-full flex-col gap-7 rounded-xl border border-white/5 bg-[#121216] p-6 shadow-sm">
             <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2.5">
                     <div className="flex h-7 w-7 items-center justify-center rounded-md bg-[#18181b] text-[#38bdf8]">
@@ -52,7 +48,7 @@ function ScanConfigurationSection({
                         </span>
                         Target Internal Asset
                     </label>
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-[#34d399]/25 bg-[#065f46]/30 px-2 py-0.5 text-[11px] font-medium text-[#34d399]">
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-[#18181b] px-2 py-0.5 text-[11px] font-medium text-[#a1a1aa]">
                         <span className="material-symbols-outlined text-[13px]">
                             verified_user
                         </span>
@@ -111,10 +107,6 @@ function ScanConfigurationSection({
                         {scanProfiles.map((profile) => {
                             const active =
                                 String(profile.id) === selectedProfileId;
-                            const durationClass =
-                                profile.maxDurationMinutes <= 30
-                                    ? 'text-[#34d399]'
-                                    : 'text-[#a1a1aa]';
 
                             return (
                                 <button
@@ -134,7 +126,6 @@ function ScanConfigurationSection({
                                             <span className="text-sm font-semibold text-[#fafafa]">
                                                 {profile.name}
                                             </span>
-
                                         </div>
                                         <div
                                             className={`flex h-5 w-5 items-center justify-center rounded-full ${
@@ -148,7 +139,6 @@ function ScanConfigurationSection({
                                             </span>
                                         </div>
                                     </div>
-
                                 </button>
                             );
                         })}
@@ -156,50 +146,10 @@ function ScanConfigurationSection({
                 )}
             </div>
 
-            {/* Step 3: throttle */}
-            {/* <div className="flex flex-col gap-3 rounded-lg bg-[#0f0f12] p-4">
-                <div className="flex items-center justify-between">
-                    <label className="flex items-center gap-2 text-xs font-medium tracking-wider text-[#a1a1aa] uppercase">
-                        <span className="flex h-4 w-4 items-center justify-center rounded-full bg-[#1e1e22] text-[10px] font-bold text-[#38bdf8]">
-                            3
-                        </span>
-                        Network Throttle Protection
-                    </label>
-                    <span className="rounded bg-[#18181b] px-2 py-0.5 font-mono text-[10px] tracking-wider text-[#34d399]">
-                        INTERNAL PROTECTED
-                    </span>
-                </div>
-                <div className="flex items-center gap-4 pt-1">
-                    <input
-                        type="range"
-                        min={10}
-                        max={250}
-                        value={throttle}
-                        onChange={(e) =>
-                            onThrottleChange(Number(e.target.value))
-                        }
-                        className="h-2 w-full cursor-pointer rounded-lg bg-[#1e1e22] accent-[#38bdf8]"
-                    />
-                    <div className="min-w-[90px] text-right">
-                        <span className="font-mono text-sm font-bold text-[#fafafa]">
-                            {throttle}
-                        </span>{' '}
-                        <span className="font-mono text-xs text-[#a1a1aa]">
-                            req/sec
-                        </span>
-                    </div>
-                </div>
-                <div className="flex justify-between font-mono text-[11px] text-[#a1a1aa]/70">
-                    <span>Low impact (10/s)</span>
-                    <span>Production Safe (50/s)</span>
-                    <span>Aggressive (250/s)</span>
-                </div>
-            </div> */}
-
             {/* CTA */}
-            <div className="flex flex-col items-center justify-between gap-4 pt-2 sm:flex-row">
+            <div className="mt-auto flex flex-col items-center justify-between gap-4 pt-2 sm:flex-row">
                 <div className="flex items-center gap-2 text-xs text-[#a1a1aa]">
-                    <span className="material-symbols-outlined text-[16px] text-[#34d399]">
+                    <span className="material-symbols-outlined text-[16px] text-[#71717a]">
                         verified_user
                     </span>
                     <span>
