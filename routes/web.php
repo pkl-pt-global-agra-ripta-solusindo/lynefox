@@ -44,6 +44,9 @@ Route::middleware('auth')->group(function () {
     Route::delete('/targets/{target}', [TargetController::class, 'destroy'])->name('targets.destroy');
 
     Route::get('/scan-profiles', [ScanProfileController::class, 'index'])->name('scan-profiles.index');
+    Route::post('/scan-profiles', [ScanProfileController::class, 'store'])->name('scan-profiles.store');
+    Route::patch('/scan-profiles/{scanProfile}', [ScanProfileController::class, 'update'])->name('scan-profiles.update');
+    Route::delete('/scan-profiles/{scanProfile}', [ScanProfileController::class, 'destroy'])->name('scan-profiles.destroy');
 
     Route::get('/scan-jobs', [ScanJobController::class, 'index'])->name('scan-jobs.index');
     Route::post('/scan-jobs', [ScanJobController::class, 'store'])->name('scan-jobs.store');
