@@ -1,7 +1,6 @@
 import { Head, router } from '@inertiajs/react';
 import { type ReactNode, useState } from 'react';
 import LayoutApp from '@/layouts/LayoutApp';
-import useZap from '@/hooks/useZap';
 
 import ManagementHeaderSection from '@/features/management/components/ManagementHeaderSection';
 import AddTargetSection from '@/features/management/components/AddTargetSection';
@@ -10,7 +9,6 @@ import TargetsListSection from '@/features/management/components/TargetsListSect
 import type {
     FilterTab,
     ManagementPageProps,
-    TargetRow,
 } from '@/features/management/type/management';
 
 export default function ManagementPage({
@@ -28,8 +26,6 @@ export default function ManagementPage({
     const [activeTab, setActiveTab] = useState<FilterTab>('all');
     const [busyId, setBusyId] = useState<number | null>(null);
     const [submitting, setSubmitting] = useState(false);
-
-    const { addTask } = useZap();
 
     // Tambah target
     const handleAddTarget = () => {
@@ -63,42 +59,6 @@ export default function ManagementPage({
                 preserveScroll: true,
                 onSuccess: () => setTargetInput(''),
                 onFinish: () => setSubmitting(false),
-            },
-        );
-    };
-
-    // Mulai scan target
-    const handleTriggerScan = async (row: TargetRow) => {
-        if (row.status !== 'verified') {
-            return;
-        }
-
-        const profileId = row.profileId ?? scanProfiles[0]?.id;
-
-        if (!profileId) {
-            return;
-        }
-
-        setBusyId(row.id);
-
-        const response = await addTask(row.address);
-        const zapScanId = response?.data?.scan;
-
-        if (!response?.success || !zapScanId) {
-            setBusyId(null);
-            return;
-        }
-
-        router.post(
-            '/scan-jobs',
-            {
-                target_id: row.id,
-                scan_profile_id: profileId,
-                zap_scan_id: String(zapScanId),
-            },
-            {
-                preserveScroll: true,
-                onFinish: () => setBusyId(null),
             },
         );
     };
@@ -172,7 +132,6 @@ export default function ManagementPage({
 
             <TargetsListSection
                 targets={targets}
-                scanProfiles={scanProfiles}
                 activeTab={activeTab}
                 setActiveTab={setActiveTab}
                 verifiedCount={verifiedCount}
@@ -182,7 +141,6 @@ export default function ManagementPage({
                 busyId={busyId}
                 canApproveTarget={permissions.canApproveTarget}
                 canStartScan={permissions.canStartScan}
-                handleTriggerScan={handleTriggerScan}
                 handleTriggerVerify={handleTriggerVerify}
                 handleRemove={handleRemove}
             />

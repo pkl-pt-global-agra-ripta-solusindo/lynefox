@@ -1,13 +1,11 @@
 import { Link } from '@inertiajs/react';
 import type {
     FilterTab,
-    ScanProfileOption,
     TargetRow,
 } from '@/features/management/type/management';
 
 interface TargetsListSectionProps {
     targets: TargetRow[];
-    scanProfiles: ScanProfileOption[];
     activeTab: FilterTab;
     setActiveTab: (tab: FilterTab) => void;
     verifiedCount: number;
@@ -17,14 +15,12 @@ interface TargetsListSectionProps {
     busyId: number | null;
     canApproveTarget: boolean;
     canStartScan: boolean;
-    handleTriggerScan: (row: TargetRow) => void;
     handleTriggerVerify: (id: number) => void;
     handleRemove: (id: number) => void;
 }
 
 export default function TargetsListSection({
     targets,
-    scanProfiles,
     activeTab,
     setActiveTab,
     verifiedCount,
@@ -34,7 +30,6 @@ export default function TargetsListSection({
     busyId,
     canApproveTarget,
     canStartScan,
-    handleTriggerScan,
     handleTriggerVerify,
     handleRemove,
 }: TargetsListSectionProps) {
@@ -118,9 +113,6 @@ export default function TargetsListSection({
                             </tr>
                         ) : (
                             filteredTargets.map((row) => {
-                                const isScanning =
-                                    row.latestScanStatus === 'running' ||
-                                    row.latestScanStatus === 'queued';
                                 const isBusy = busyId === row.id;
 
                                 return (
@@ -202,54 +194,16 @@ export default function TargetsListSection({
                                         <td className="px-6 py-4 text-right">
                                             <div className="inline-flex items-center justify-end gap-2">
                                                 {row.status === 'verified' ? (
-                                                    canStartScan ? (
-                                                        <button
-                                                            type="button"
-                                                            disabled={
-                                                                isBusy ||
-                                                                isScanning ||
-                                                                scanProfiles.length ===
-                                                                    0
-                                                            }
-                                                            onClick={() =>
-                                                                handleTriggerScan(
-                                                                    row,
-                                                                )
-                                                            }
-                                                            className={`flex cursor-pointer items-center gap-1 rounded-md px-3 py-1.5 text-xs font-semibold shadow-sm transition-all disabled:opacity-70 ${
-                                                                isScanning
-                                                                    ? 'bg-[#34d399] text-[#001a12]'
-                                                                    : 'bg-[#38bdf8] text-[#00113f] hover:brightness-110 active:brightness-95'
-                                                            }`}
+                                                    canStartScan && (
+                                                        <Link
+                                                            href={`/scan?target_id=${row.id}${row.profileId ? `&scan_profile_id=${row.profileId}` : ''}`}
+                                                            className="flex cursor-pointer items-center gap-1 rounded-md bg-[#38bdf8] px-3 py-1.5 text-xs font-semibold text-[#00113f] shadow-sm transition-all hover:brightness-110 active:brightness-95"
                                                         >
-                                                            <span
-                                                                className={`material-symbols-outlined text-[14px] ${
-                                                                    isBusy
-                                                                        ? 'animate-spin'
-                                                                        : ''
-                                                                }`}
-                                                            >
-                                                                {isBusy
-                                                                    ? 'sync'
-                                                                    : isScanning
-                                                                      ? 'check'
-                                                                      : 'radar'}
+                                                            <span className="material-symbols-outlined text-[14px]">
+                                                                radar
                                                             </span>
-                                                            <span>
-                                                                {isBusy
-                                                                    ? 'Starting...'
-                                                                    : isScanning
-                                                                      ? row.latestScanStatus ===
-                                                                        'queued'
-                                                                          ? 'Queued'
-                                                                          : 'Running'
-                                                                      : 'Scan'}
-                                                            </span>
-                                                        </button>
-                                                    ) : (
-                                                        <span className="font-mono text-[11px] text-[#71717a]">
-                                                            Read-only
-                                                        </span>
+                                                            <span>Scan</span>
+                                                        </Link>
                                                     )
                                                 ) : canApproveTarget ? (
                                                     <button
@@ -319,12 +273,14 @@ export default function TargetsListSection({
                 </div>
 
                 <div className="flex items-center gap-3 font-mono text-xs text-[#71717a]">
-                    <Link
-                        href="/scan-jobs"
-                        className="text-[11px] tracking-wider text-[#38bdf8] uppercase hover:underline"
-                    >
-                        Open Scan Center →
-                    </Link>
+                    {canStartScan && (
+                        <Link
+                            href="/scan"
+                            className="text-[11px] tracking-wider text-[#38bdf8] uppercase hover:underline"
+                        >
+                            Open Scan Center →
+                        </Link>
+                    )}
                 </div>
             </div>
         </div>

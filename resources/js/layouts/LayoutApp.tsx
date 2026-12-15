@@ -59,7 +59,12 @@ interface NavItem {
 const NAV_ITEMS: NavItem[] = [
     { label: 'Dashboard', href: '/', icon: 'dashboard' },
     { label: 'Targets', href: '/management', icon: 'hub' },
-    { label: 'Scan Center', href: '/scan', icon: 'radar' },
+    {
+        label: 'Scan Center',
+        href: '/scan',
+        icon: 'radar',
+        roles: ['admin_master', 'admin_checker'],
+    },
     { label: 'Vulnerabilities', href: '/vulnerability', icon: 'bug_report' },
     { label: 'Reports', href: '/report', icon: 'description' },
     {

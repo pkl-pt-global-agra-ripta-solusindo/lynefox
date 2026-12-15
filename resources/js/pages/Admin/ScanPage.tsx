@@ -1,4 +1,4 @@
-import { Head, router } from '@inertiajs/react';
+import { Head, router, usePage } from '@inertiajs/react';
 import { type ReactNode, useEffect, useMemo, useRef, useState } from 'react';
 import LayoutApp from '@/layouts/LayoutApp';
 import useZap from '@/hooks/useZap';
@@ -14,15 +14,36 @@ export default function ScanPage({
     activeScan,
     recentScans,
 }: ScanPageProps) {
+    const { url } = usePage();
+    const params = new URLSearchParams(url.split('?')[1] ?? '');
+    const requestedTargetId = params.get('target_id');
+    const requestedProfileId = params.get('scan_profile_id');
+
     const [selectedTargetId, setSelectedTargetId] = useState<string>(() => {
+        if (
+            requestedTargetId !== null &&
+            targets.some((target) => String(target.id) === requestedTargetId)
+        ) {
+            return requestedTargetId;
+        }
+
         const firstTarget =
             targets.find((target) => target.isVerified) ?? targets[0];
 
         return firstTarget ? String(firstTarget.id) : '';
     });
-    const [selectedProfileId, setSelectedProfileId] = useState<string>(
-        scanProfiles[0] ? String(scanProfiles[0].id) : '',
-    );
+    const [selectedProfileId, setSelectedProfileId] = useState<string>(() => {
+        if (
+            requestedProfileId !== null &&
+            scanProfiles.some(
+                (profile) => String(profile.id) === requestedProfileId,
+            )
+        ) {
+            return requestedProfileId;
+        }
+
+        return scanProfiles[0] ? String(scanProfiles[0].id) : '';
+    });
     const [submitting, setSubmitting] = useState(false);
     const [scanStartedNotice, setScanStartedNotice] = useState(false);
     const [updatingStatus, setUpdatingStatus] = useState(false);

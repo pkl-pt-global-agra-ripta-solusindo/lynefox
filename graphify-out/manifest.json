@@ -439,27 +439,27 @@
     "semantic_hash": ""
   },
   "resources/js/features/management/components/AddTargetSection.tsx": {
-    "mtime": 1797143746.2694564,
-    "seen": 1797210865.9580567,
-    "ast_hash": "368c170d9664add33aa0881aecfebd01",
+    "mtime": 1797314648.859878,
+    "seen": 1797314677.4760292,
+    "ast_hash": "a966eb5127092e22cd7a8728d0f3972c",
     "semantic_hash": ""
   },
   "resources/js/features/management/components/ManagementHeaderSection.tsx": {
-    "mtime": 1797307544.5115566,
-    "seen": 1797311000.744,
-    "ast_hash": "3e8bfbd1336e4672a4d274cd71c48f07",
+    "mtime": 1797314648.837878,
+    "seen": 1797314677.4760308,
+    "ast_hash": "840f03fb7c86ef0f580288f707ce2c7f",
     "semantic_hash": ""
   },
   "resources/js/features/management/components/TargetsListSection.tsx": {
-    "mtime": 1797307544.5117583,
-    "seen": 1797311000.744001,
-    "ast_hash": "cb0db7d73459cf982ced0e5d637208b0",
+    "mtime": 1797314661.8748875,
+    "seen": 1797314677.476032,
+    "ast_hash": "af05ae56c60aa42128b3022ec78d408e",
     "semantic_hash": ""
   },
   "resources/js/features/management/type/management.ts": {
-    "mtime": 1797143746.269957,
-    "seen": 1797210865.9580667,
-    "ast_hash": "ab60b500bf7085003e839ec855c5b1a1",
+    "mtime": 1797314648.652878,
+    "seen": 1797314677.4760332,
+    "ast_hash": "f924c6a1b83993618b0fb0c374caa995",
     "semantic_hash": ""
   },
   "resources/js/features/report/components/GeneratedReportsSection.tsx": {
@@ -571,9 +571,9 @@
     "semantic_hash": "9cba93befc96bbeae62aee6d87c6a644"
   },
   "resources/js/layouts/LayoutApp.tsx": {
-    "mtime": 1797307544.5135136,
-    "seen": 1797311000.7440224,
-    "ast_hash": "a9c420fa69b575b06c01813d8e011b49",
+    "mtime": 1797314648.8688781,
+    "seen": 1797314677.4760559,
+    "ast_hash": "c28e44d9d8cfcdcd80465e5989b676dd",
     "semantic_hash": ""
   },
   "resources/js/lib/utils.ts": {
@@ -589,9 +589,9 @@
     "semantic_hash": ""
   },
   "resources/js/pages/Admin/ManagementPage.tsx": {
-    "mtime": 1797143746.2739947,
-    "seen": 1797210865.9581323,
-    "ast_hash": "cd8bff5517b0b942672cf312f9f9141b",
+    "mtime": 1797314637.3868694,
+    "seen": 1797314677.4760594,
+    "ast_hash": "c48ccd37c736f69e47661c3c23892bc9",
     "semantic_hash": ""
   },
   "resources/js/pages/Admin/ReportPage.tsx": {
@@ -601,9 +601,9 @@
     "semantic_hash": "45068e847e12fd163e357eaeb60f04a9"
   },
   "resources/js/pages/Admin/ScanPage.tsx": {
-    "mtime": 1797310952.8032005,
-    "seen": 1797311000.7440286,
-    "ast_hash": "345119ec8b296b50a6b7c28a258cf96c",
+    "mtime": 1797314645.1828754,
+    "seen": 1797314677.4760628,
+    "ast_hash": "e369cf40716ab50f0cf8ea0bafceb44b",
     "semantic_hash": ""
   },
   "resources/js/pages/Admin/VulnerabilityPage.tsx": {
