@@ -49,8 +49,8 @@ test('admin pages load real seeded data from controllers', function () {
     $this->get(route('scan-profiles.index'))
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
-            ->component('Admin/ScanPage')
-            ->has('scanProfiles', 3)
+            ->component('Admin/ScanProfilePage')
+            ->has('profiles', 3)
         );
 
     $this->get(route('vulnerability'))

@@ -65,6 +65,12 @@ const NAV_ITEMS: NavItem[] = [
         icon: 'radar',
         roles: ['admin_master', 'admin_checker'],
     },
+    {
+        label: 'Scan Profiles',
+        href: '/scan-profiles',
+        icon: 'tune',
+        roles: ['admin_master'],
+    },
     { label: 'Vulnerabilities', href: '/vulnerability', icon: 'bug_report' },
     { label: 'Reports', href: '/report', icon: 'description' },
     {
@@ -92,11 +98,11 @@ const PAGE_META: Record<string, { title: string; subtitle: string }> = {
         title: 'Scan Center',
         subtitle: 'Run OWASP ZAP assessments and monitor progress.',
     },
-    '/scan-jobs': {
-        title: 'Scan Center',
-        subtitle: 'Run OWASP ZAP assessments and monitor progress.',
-    },
     '/scan-profiles': {
+        title: 'Scan Profiles',
+        subtitle: 'Create and tune reusable ZAP scan configurations.',
+    },
+    '/scan-jobs': {
         title: 'Scan Center',
         subtitle: 'Run OWASP ZAP assessments and monitor progress.',
     },
@@ -193,8 +199,8 @@ export default function LayoutApp({ children, title }: LayoutAppProps) {
         !dismissedFlash && (props.flash?.success || props.flash?.error);
 
     const isNavActive = (item: NavItem): boolean => {
-        if (item.href === '/') {
-            return pathname === '/';
+        if (item.href === '/' || item.href === '/scan') {
+            return pathname === item.href;
         }
 
         return pathname.startsWith(item.href);
