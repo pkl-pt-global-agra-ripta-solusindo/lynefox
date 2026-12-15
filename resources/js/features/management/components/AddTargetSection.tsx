@@ -1,24 +1,17 @@
 import type { Dispatch, SetStateAction } from 'react';
-import type { ScanProfileOption } from '@/features/management/type/management';
 
 interface AddTargetSectionProps {
-    scanProfiles: ScanProfileOption[];
     targetInput: string;
     setTargetInput: Dispatch<SetStateAction<string>>;
     inputError: boolean;
-    selectedProfileId: string;
-    setSelectedProfileId: Dispatch<SetStateAction<string>>;
     submitting: boolean;
     handleAddTarget: () => void;
 }
 
 export default function AddTargetSection({
-    scanProfiles,
     targetInput,
     setTargetInput,
     inputError,
-    selectedProfileId,
-    setSelectedProfileId,
     submitting,
     handleAddTarget,
 }: AddTargetSectionProps) {
@@ -68,56 +61,19 @@ export default function AddTargetSection({
                     </div>
                 </div>
 
-                <div className="grid grid-cols-1 gap-3 pt-1 sm:grid-cols-12">
-                    <div className="sm:col-span-8">
-                        <label className="mb-2 block text-xs font-medium text-[#fafafa]">
-                            OWASP Top 10 Scan Profile
-                        </label>
-                        <div className="relative">
-                            <select
-                                value={selectedProfileId}
-                                onChange={(e) =>
-                                    setSelectedProfileId(e.target.value)
-                                }
-                                className="h-11 w-full cursor-pointer appearance-none rounded-lg bg-[#09090b] px-3.5 pr-10 text-sm text-[#fafafa] transition-colors outline-none focus:bg-[#18181b]"
-                            >
-                                {scanProfiles.length === 0 ? (
-                                    <option value="">
-                                        No scan profiles available
-                                    </option>
-                                ) : (
-                                    scanProfiles.map((profile) => (
-                                        <option
-                                            key={profile.id}
-                                            value={String(profile.id)}
-                                        >
-                                            {profile.name} (
-                                            {profile.maxDurationMinutes} mins •{' '}
-                                            {profile.zapScanPolicy})
-                                        </option>
-                                    ))
-                                )}
-                            </select>
-                            <span className="material-symbols-outlined pointer-events-none absolute top-1/2 right-3.5 -translate-y-1/2 text-[20px] text-[#a1a1aa]">
-                                unfold_more
-                            </span>
-                        </div>
-                    </div>
-
-                    <div className="flex items-end sm:col-span-4">
-                        <button
-                            type="submit"
-                            disabled={submitting}
-                            className="flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-[#38bdf8] text-sm font-medium text-[#00113f] shadow-sm transition-all hover:brightness-110 active:brightness-95 disabled:opacity-60"
-                        >
-                            <span className="material-symbols-outlined text-[18px]">
-                                add_circle
-                            </span>
-                            <span>
-                                {submitting ? 'Registering...' : 'Register Target'}
-                            </span>
-                        </button>
-                    </div>
+                <div className="pt-1">
+                    <button
+                        type="submit"
+                        disabled={submitting}
+                        className="flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-[#38bdf8] text-sm font-medium text-[#00113f] shadow-sm transition-all hover:brightness-110 active:brightness-95 disabled:opacity-60"
+                    >
+                        <span className="material-symbols-outlined text-[18px]">
+                            add_circle
+                        </span>
+                        <span>
+                            {submitting ? 'Registering...' : 'Register Target'}
+                        </span>
+                    </button>
                 </div>
             </form>
         </div>

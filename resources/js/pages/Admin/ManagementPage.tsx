@@ -19,7 +19,7 @@ export default function ManagementPage({
     const [targetInput, setTargetInput] = useState('');
     const [inputError, setInputError] = useState(false);
 
-    const [selectedProfileId, setSelectedProfileId] = useState<string>(
+    const [selectedProfileId] = useState<string>(
         scanProfiles[0] ? String(scanProfiles[0].id) : '',
     );
 
@@ -119,12 +119,9 @@ export default function ManagementPage({
 
             {permissions.canCreateTarget && (
                 <AddTargetSection
-                    scanProfiles={scanProfiles}
                     targetInput={targetInput}
                     setTargetInput={setTargetInput}
                     inputError={inputError}
-                    selectedProfileId={selectedProfileId}
-                    setSelectedProfileId={setSelectedProfileId}
                     submitting={submitting}
                     handleAddTarget={handleAddTarget}
                 />
