@@ -6,6 +6,15 @@
 
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 
+        <script>
+            try {
+                if (localStorage.getItem('lynefox-theme') === 'light') {
+                    document.documentElement.classList.remove('dark');
+                    document.documentElement.classList.add('light');
+                }
+            } catch (e) {}
+        </script>
+
         @viteReactRefresh
         @vite(['resources/css/app.css', 'resources/js/app.tsx'])
 

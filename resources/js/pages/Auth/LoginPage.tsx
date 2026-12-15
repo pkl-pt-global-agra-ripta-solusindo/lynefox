@@ -24,13 +24,13 @@ export default function LoginPage() {
         <>
             <Head title="Login" />
 
-            <div className="grid min-h-screen bg-[#09090b] text-white lg:grid-cols-2">
+            <div className="grid min-h-screen bg-[#09090b] text-[#fafafa] lg:grid-cols-2">
                 {/* Brand panel */}
                 <div className="relative hidden overflow-hidden border-r border-white/5 bg-gradient-to-br from-[#0a1020] via-[#09090b] to-[#020617] p-12 lg:flex lg:items-center lg:justify-center">
                     <div className="pointer-events-none absolute -top-24 -left-24 h-96 w-96 rounded-full bg-[#0066ff]/20 blur-[120px]" />
                     <div className="pointer-events-none absolute -right-24 -bottom-24 h-96 w-96 rounded-full bg-[#38bdf8]/10 blur-[120px]" />
 
-                    <div className="relative z-10 scale-125">
+                    <div className="relative z-10 scale-250">
                         <Logo tagline={false} />
                     </div>
                 </div>
@@ -71,7 +71,7 @@ export default function LoginPage() {
                                         placeholder="name@company.com"
                                         autoComplete="username"
                                         required
-                                        className="w-full rounded-lg border border-white/10 bg-[#09090b] px-4 py-3 text-sm text-white transition outline-none placeholder:text-gray-600 focus:border-[#0066ff] focus:ring-2 focus:ring-[#0066ff]/20"
+                                        className="w-full rounded-lg border border-white/10 bg-[#09090b] px-4 py-3 text-sm text-[#fafafa] transition outline-none placeholder:text-gray-600 focus:border-[#0066ff] focus:ring-2 focus:ring-[#0066ff]/20"
                                     />
 
                                     {errors.email && (
@@ -105,7 +105,7 @@ export default function LoginPage() {
                                             placeholder="Enter your password"
                                             autoComplete="current-password"
                                             required
-                                            className="w-full rounded-lg border border-white/10 bg-[#09090b] px-4 py-3 pr-16 text-sm text-white transition outline-none placeholder:text-gray-600 focus:border-[#0066ff] focus:ring-2 focus:ring-[#0066ff]/20"
+                                            className="w-full rounded-lg border border-white/10 bg-[#09090b] px-4 py-3 pr-16 text-sm text-[#fafafa] transition outline-none placeholder:text-gray-600 focus:border-[#0066ff] focus:ring-2 focus:ring-[#0066ff]/20"
                                         />
 
                                         <button

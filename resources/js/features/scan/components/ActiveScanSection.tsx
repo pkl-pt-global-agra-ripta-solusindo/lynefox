@@ -61,17 +61,49 @@ function ActiveScanSection({
 
     const summaryCards = activeScan
         ? [
-              { label: 'Critical', value: activeScan.summaryCritical },
-              { label: 'High', value: activeScan.summaryHigh },
-              { label: 'Medium', value: activeScan.summaryMedium },
-              { label: 'Low', value: activeScan.summaryLow },
+              {
+                  label: 'Critical',
+                  value: activeScan.summaryCritical,
+                  colorClass: 'text-[#fb7185]',
+              },
+              {
+                  label: 'High',
+                  value: activeScan.summaryHigh,
+                  colorClass: 'text-[#c084fc]',
+              },
+              {
+                  label: 'Medium',
+                  value: activeScan.summaryMedium,
+                  colorClass: 'text-amber-400',
+              },
+              {
+                  label: 'Low',
+                  value: activeScan.summaryLow,
+                  colorClass: 'text-[#34d399]',
+              },
           ]
         : shownCompleted
           ? [
-                { label: 'Critical', value: shownCompleted.summaryCritical },
-                { label: 'High', value: shownCompleted.summaryHigh },
-                { label: 'Medium', value: shownCompleted.summaryMedium },
-                { label: 'Low', value: shownCompleted.summaryLow },
+                {
+                    label: 'Critical',
+                    value: shownCompleted.summaryCritical,
+                    colorClass: 'text-[#fb7185]',
+                },
+                {
+                    label: 'High',
+                    value: shownCompleted.summaryHigh,
+                    colorClass: 'text-[#c084fc]',
+                },
+                {
+                    label: 'Medium',
+                    value: shownCompleted.summaryMedium,
+                    colorClass: 'text-amber-400',
+                },
+                {
+                    label: 'Low',
+                    value: shownCompleted.summaryLow,
+                    colorClass: 'text-[#34d399]',
+                },
             ]
           : [];
 
@@ -160,7 +192,9 @@ function ActiveScanSection({
                                     key={card.label}
                                     className="flex flex-col rounded-lg bg-[#0f0f12] p-3"
                                 >
-                                    <span className="font-mono text-[11px] tracking-wider text-[#71717a] uppercase">
+                                    <span
+                                        className={`font-mono text-[11px] tracking-wider uppercase ${card.colorClass}`}
+                                    >
                                         {card.label}
                                     </span>
                                     <div className="mt-1 flex items-baseline gap-1.5">
@@ -287,7 +321,9 @@ function ActiveScanSection({
                                     key={card.label}
                                     className="flex flex-col rounded-lg bg-[#0f0f12] p-3"
                                 >
-                                    <span className="font-mono text-[11px] tracking-wider text-[#71717a] uppercase">
+                                    <span
+                                        className={`font-mono text-[11px] tracking-wider uppercase ${card.colorClass}`}
+                                    >
                                         {card.label}
                                     </span>
                                     <div className="mt-1 flex items-baseline gap-1.5">

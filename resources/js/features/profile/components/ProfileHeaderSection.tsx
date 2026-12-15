@@ -9,9 +9,6 @@ export default function ProfileHeaderSection({
         <div className="flex flex-wrap items-end justify-between gap-3 pt-4">
             <div className="space-y-1.5">
                 <div className="flex items-center gap-2">
-                    <span className="material-symbols-outlined text-[22px] text-[#38bdf8]">
-                        tune
-                    </span>
                     <h1 className="text-2xl font-bold tracking-tight text-[#fafafa] lg:text-3xl">
                         Scan Profiles
                     </h1>

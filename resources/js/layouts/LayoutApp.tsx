@@ -4,6 +4,8 @@ import Logo from '@/components/Logo';
 
 type UserRole = 'admin_checker' | 'admin_approver' | 'admin_master';
 
+type Theme = 'light' | 'dark';
+
 interface AuthUser {
     id: number;
     name: string;
@@ -181,6 +183,25 @@ export default function LayoutApp({ children, title }: LayoutAppProps) {
     const [notificationsOpen, setNotificationsOpen] = useState(false);
     const [settingsOpen, setSettingsOpen] = useState(false);
     const [dismissedFlash, setDismissedFlash] = useState(false);
+    const [theme, setTheme] = useState<Theme>(() =>
+        typeof document !== 'undefined' &&
+        document.documentElement.classList.contains('light')
+            ? 'light'
+            : 'dark',
+    );
+
+    useEffect(() => {
+        const root = document.documentElement;
+
+        root.classList.toggle('light', theme === 'light');
+        root.classList.toggle('dark', theme === 'dark');
+
+        try {
+            localStorage.setItem('lynefox-theme', theme);
+        } catch {
+            // Theme still applies for this session when storage is blocked.
+        }
+    }, [theme]);
 
     useEffect(() => {
         setDismissedFlash(false);
@@ -601,8 +622,8 @@ export default function LayoutApp({ children, title }: LayoutAppProps) {
                                         Platform Settings
                                     </h3>
                                     <p className="mt-0.5 text-xs text-[#71717a]">
-                                        Read-only runtime configuration for this
-                                        deployment.
+                                        Appearance and read-only runtime
+                                        configuration for this deployment.
                                     </p>
                                 </div>
 
@@ -615,6 +636,55 @@ export default function LayoutApp({ children, title }: LayoutAppProps) {
                                         close
                                     </span>
                                 </button>
+                            </div>
+
+                            <div className="mb-3 flex items-center justify-between rounded-lg bg-[#09090b] p-3">
+                                <div className="flex flex-col">
+                                    <span className="text-xs text-[#a1a1aa]">
+                                        Theme
+                                    </span>
+                                    <span className="text-[10px] text-[#71717a]">
+                                        Saved for this browser.
+                                    </span>
+                                </div>
+
+                                <div className="flex items-center gap-1 rounded-md bg-[#121216] p-1 text-xs">
+                                    {(
+                                        [
+                                            {
+                                                value: 'light',
+                                                label: 'Light',
+                                                icon: 'light_mode',
+                                            },
+                                            {
+                                                value: 'dark',
+                                                label: 'Dark',
+                                                icon: 'dark_mode',
+                                            },
+                                        ] as const
+                                    ).map((option) => (
+                                        <button
+                                            key={option.value}
+                                            type="button"
+                                            onClick={() =>
+                                                setTheme(option.value)
+                                            }
+                                            aria-pressed={
+                                                theme === option.value
+                                            }
+                                            className={`flex cursor-pointer items-center gap-1.5 rounded px-2.5 py-1.5 font-medium transition-colors ${
+                                                theme === option.value
+                                                    ? 'bg-[#38bdf8] text-[#00113f]'
+                                                    : 'text-[#a1a1aa] hover:text-[#fafafa]'
+                                            }`}
+                                        >
+                                            <span className="material-symbols-outlined text-[15px]">
+                                                {option.icon}
+                                            </span>
+                                            {option.label}
+                                        </button>
+                                    ))}
+                                </div>
                             </div>
 
                             <div className="space-y-3 text-xs">

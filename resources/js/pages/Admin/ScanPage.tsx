@@ -173,9 +173,6 @@ export default function ScanPage({
 
             <div className="space-y-1.5 pt-4 pb-6">
                 <div className="flex items-center gap-2">
-                    <span className="material-symbols-outlined text-[22px] text-[#38bdf8]">
-                        radar
-                    </span>
                     <h1 className="text-2xl font-bold tracking-tight text-[#fafafa] lg:text-3xl">
                         Scan Center
                     </h1>

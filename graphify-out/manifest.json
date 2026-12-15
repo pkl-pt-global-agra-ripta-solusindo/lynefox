@@ -385,9 +385,9 @@
     "semantic_hash": "d8eda274115af5fd2aaa8230af329ef7"
   },
   "resources/css/app.css": {
-    "mtime": 1797143746.267107,
-    "seen": 1797210865.9580255,
-    "ast_hash": "be81ae4752564c5d3ebb61cee3f790ff",
+    "mtime": 1797322026.724037,
+    "seen": 1797322032.4911559,
+    "ast_hash": "b986bb83ec3f6554d630a191f34e0a9d",
     "semantic_hash": ""
   },
   "resources/js/app.tsx": {
@@ -439,9 +439,9 @@
     "semantic_hash": ""
   },
   "resources/js/features/management/components/AddTargetSection.tsx": {
-    "mtime": 1797314683.6869013,
-    "seen": 1797318517.5295365,
-    "ast_hash": "368c170d9664add33aa0881aecfebd01",
+    "mtime": 1797318660.4495919,
+    "seen": 1797322032.4911768,
+    "ast_hash": "5533326f97f92624bf54c9a69e0de65c",
     "semantic_hash": ""
   },
   "resources/js/features/management/components/ManagementHeaderSection.tsx": {
@@ -493,9 +493,9 @@
     "semantic_hash": ""
   },
   "resources/js/features/scan/components/ActiveScanSection.tsx": {
-    "mtime": 1797317212.8796525,
-    "seen": 1797318517.529553,
-    "ast_hash": "0dfb288289620a8bba0469219c6f803c",
+    "mtime": 1797320829.5866282,
+    "seen": 1797322032.4911923,
+    "ast_hash": "f8c376759425efda4d7358e4c5b71c43",
     "semantic_hash": ""
   },
   "resources/js/features/scan/components/OwaspAlertsSection.tsx": {
@@ -547,9 +547,9 @@
     "semantic_hash": ""
   },
   "resources/js/features/vulnerability/components/VulnerabilitySelectorSection.tsx": {
-    "mtime": 1797317212.8796525,
-    "seen": 1797318517.529565,
-    "ast_hash": "9adbae3acc5f4cabb0ee4cff42590bf7",
+    "mtime": 1797318660.4497733,
+    "seen": 1797322032.491205,
+    "ast_hash": "1a1b1952e82aa91250c2d742a328aca5",
     "semantic_hash": ""
   },
   "resources/js/features/vulnerability/type/vulnerability.ts": {
@@ -571,9 +571,9 @@
     "semantic_hash": "9cba93befc96bbeae62aee6d87c6a644"
   },
   "resources/js/layouts/LayoutApp.tsx": {
-    "mtime": 1797318495.7666867,
-    "seen": 1797318517.529572,
-    "ast_hash": "2d1fc38861f06420499779f5138c78b5",
+    "mtime": 1797321982.3110187,
+    "seen": 1797322032.491217,
+    "ast_hash": "5c3c04468aad434ac206b5e4510cacd4",
     "semantic_hash": ""
   },
   "resources/js/lib/utils.ts": {
@@ -589,9 +589,9 @@
     "semantic_hash": ""
   },
   "resources/js/pages/Admin/ManagementPage.tsx": {
-    "mtime": 1797314637.3868694,
-    "seen": 1797314677.4760594,
-    "ast_hash": "c48ccd37c736f69e47661c3c23892bc9",
+    "mtime": 1797318660.450156,
+    "seen": 1797322032.4912205,
+    "ast_hash": "0bef4a4ac4dfe05ee812a9fec1e02d69",
     "semantic_hash": ""
   },
   "resources/js/pages/Admin/ReportPage.tsx": {
@@ -601,21 +601,21 @@
     "semantic_hash": "45068e847e12fd163e357eaeb60f04a9"
   },
   "resources/js/pages/Admin/ScanPage.tsx": {
-    "mtime": 1797314645.1828754,
-    "seen": 1797314677.4760628,
-    "ast_hash": "e369cf40716ab50f0cf8ea0bafceb44b",
+    "mtime": 1797320547.5747974,
+    "seen": 1797322032.491224,
+    "ast_hash": "f4ffda3fe46c7f913081a525a299bd6f",
     "semantic_hash": ""
   },
   "resources/js/pages/Admin/VulnerabilityPage.tsx": {
-    "mtime": 1797317212.8811545,
-    "seen": 1797318517.5295823,
-    "ast_hash": "fefd5a5b81391448c0c3c085e3e22e6e",
+    "mtime": 1797318660.450156,
+    "seen": 1797322032.4912264,
+    "ast_hash": "c3d8c5f1e9df444ad88e92688043434d",
     "semantic_hash": ""
   },
   "resources/js/pages/Auth/LoginPage.tsx": {
-    "mtime": 1797307544.5138764,
-    "seen": 1797311000.7440307,
-    "ast_hash": "92e93055fffefdae76b194b8d1b3d3f2",
+    "mtime": 1797321986.0790205,
+    "seen": 1797322032.4912276,
+    "ast_hash": "59d4bea223a59482103b7449fc178132",
     "semantic_hash": ""
   },
   "resources/js/pages/welcome.tsx": {
@@ -667,9 +667,9 @@
     "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
   },
   "resources/views/app.blade.php": {
-    "mtime": 1797143746.2754169,
-    "seen": 1797210865.9581738,
-    "ast_hash": "516f1675dcd7950d74da4311a8ec263e",
+    "mtime": 1797321967.217011,
+    "seen": 1797322032.4912376,
+    "ast_hash": "c9174b92a098a0348956af20e0947d5c",
     "semantic_hash": ""
   },
   "routes/api.php": {
@@ -895,15 +895,15 @@
     "semantic_hash": ""
   },
   "public/apple-touch-icon.png": {
-    "mtime": 1796263990.1648278,
-    "seen": 1797210865.9582613,
-    "ast_hash": "4ec34bfee5050d402638888ce2e9a968",
+    "mtime": 1797320439.604856,
+    "seen": 1797322032.4912717,
+    "ast_hash": "9ead7c07fad08d99ceab5b4449b1324f",
     "semantic_hash": ""
   },
   "public/favicon.svg": {
-    "mtime": 1797143746.2666767,
-    "seen": 1797210865.9582639,
-    "ast_hash": "fec13332444ee5fb2e2b3d558be98d08",
+    "mtime": 1797320439.6053057,
+    "seen": 1797322032.4912727,
+    "ast_hash": "67212ca8ff7fb36c98a96a707af1a1c6",
     "semantic_hash": ""
   },
   "public/images/empty-vulnerabilities.jpg": {
@@ -931,9 +931,9 @@
     "semantic_hash": ""
   },
   "resources/js/features/profile/components/ProfileHeaderSection.tsx": {
-    "mtime": 1797318441.6073334,
-    "seen": 1797318517.5295434,
-    "ast_hash": "80dfb68de5f68c1d93eec157d987a5b3",
+    "mtime": 1797320562.9866302,
+    "seen": 1797322032.491183,
+    "ast_hash": "73982f57d0c7e2f04c0e6f0e550af492",
     "semantic_hash": ""
   },
   "resources/js/features/profile/components/ProfileListSection.tsx": {
@@ -976,6 +976,12 @@
     "mtime": 1797318478.0826867,
     "seen": 1797318517.5296066,
     "ast_hash": "f9ff1e25514788fef7989a76e5af98fd",
+    "semantic_hash": ""
+  },
+  "resources/js/features/vulnerability/utils/reportExport.ts": {
+    "mtime": 1797318660.4498882,
+    "seen": 1797322032.4912121,
+    "ast_hash": "191817a73d28927fea0bd4598945fa9f",
     "semantic_hash": ""
   },
   "package-lock.json": {
