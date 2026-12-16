@@ -9,6 +9,7 @@ use App\Models\Vulnerability;
 use App\Models\VulnerabilityReview;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
+use Inertia\Testing\AssertableInertia as Assert;
 
 /**
  * Minimal vulnerability fixture owned by a checker so evidence uploads can be
@@ -88,6 +89,68 @@ test('remediation evidence is stored and fingerprinted', function () {
         ->and($review->evidence_hash)->toHaveLength(64);
 
     Storage::disk('public')->assertExists($review->proof_attachment_path);
+});
+
+test('image evidence is exposed from the public storage link', function () {
+    Storage::fake('public');
+
+    $checker = User::factory()->create(['role' => User::ROLE_CHECKER]);
+    $vulnerability = evidenceVulnerability();
+
+    $path = tempnam(sys_get_temp_dir(), 'evidence');
+    file_put_contents(
+        $path,
+        base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=='),
+    );
+
+    $this->actingAs($checker)
+        ->post(route('vulnerability-reviews.store'), [
+            'vulnerability_id' => $vulnerability->id,
+            'action' => 'submitted_fix',
+            'proof_attachment' => new UploadedFile($path, 'screen.png', 'image/png', null, true),
+        ])
+        ->assertRedirect();
+
+    $review = VulnerabilityReview::query()->firstOrFail();
+
+    $this->actingAs($checker)
+        ->get(route('vulnerability', ['vulnerability_id' => $vulnerability->id]))
+        ->assertOk()
+        ->assertInertia(fn (Assert $page) => $page
+            ->where(
+                'vulnerabilities.0.reviews.0.proofAttachmentUrl',
+                Storage::disk('public')->url($review->proof_attachment_path),
+            ));
+});
+
+test('code evidence stays behind the authenticated download route', function () {
+    Storage::fake('public');
+
+    $checker = User::factory()->create(['role' => User::ROLE_CHECKER]);
+    $vulnerability = evidenceVulnerability();
+
+    $this->actingAs($checker)
+        ->post(route('vulnerability-reviews.store'), [
+            'vulnerability_id' => $vulnerability->id,
+            'action' => 'submitted_fix',
+            'proof_attachment' => UploadedFile::fake()->create(
+                'request.log',
+                10,
+                'text/plain',
+            ),
+        ])
+        ->assertRedirect();
+
+    $review = VulnerabilityReview::query()->firstOrFail();
+
+    $this->actingAs($checker)
+        ->get(route('vulnerability', ['vulnerability_id' => $vulnerability->id]))
+        ->assertOk()
+        ->assertInertia(fn (Assert $page) => $page
+            ->where(
+                'vulnerabilities.0.reviews.0.proofAttachmentUrl',
+                route('evidence.download', $review),
+            ));
 });
 
 test('an upload rejected by the php limit names the server maximum', function () {
