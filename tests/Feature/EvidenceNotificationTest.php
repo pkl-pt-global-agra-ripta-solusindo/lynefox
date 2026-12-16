@@ -90,6 +90,33 @@ test('remediation evidence is stored and fingerprinted', function () {
     Storage::disk('public')->assertExists($review->proof_attachment_path);
 });
 
+test('an upload rejected by the php limit names the server maximum', function () {
+    $checker = User::factory()->create(['role' => User::ROLE_CHECKER]);
+    $vulnerability = evidenceVulnerability();
+
+    $this->actingAs($checker)
+        ->post(route('vulnerability-reviews.store'), [
+            'vulnerability_id' => $vulnerability->id,
+            'action' => 'submitted_fix',
+            'proof_attachment' => new UploadedFile(
+                __FILE__,
+                'evidence.png',
+                'image/png',
+                UPLOAD_ERR_INI_SIZE,
+                true,
+            ),
+        ])
+        ->assertSessionHasErrors('proof_attachment');
+
+    $message = session('errors')->getBag('default')->first('proof_attachment');
+
+    expect($message)
+        ->toContain('server accepts')
+        ->toContain(ini_get('upload_max_filesize'));
+
+    expect(VulnerabilityReview::query()->count())->toBe(0);
+});
+
 test('evidence is downloadable only by an authenticated administrator', function () {
     Storage::fake('public');
 

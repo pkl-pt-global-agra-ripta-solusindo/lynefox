@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Route;
 // })->middleware('auth:sanctum');
 
 // Route::middleware('auth')->group(function () {
+    Route::get('/version', [ZapController::class, 'checkVersion']);
     Route::get('/addtask', [ZapController::class, 'addTask']);
     Route::get('/scanowasp', [ZapController::class, 'scanOWASP']);
     Route::get('/scanowasp/short', [ZapController::class, 'scanOWASPShort']);

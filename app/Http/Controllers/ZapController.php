@@ -15,11 +15,11 @@ class ZapController extends Controller
     /**
      * Helper terpusat untuk memanggil OWASP ZAP API menggunakan config().
      */
-    private function callZap(string $path, array $params = []): Response
+    private function callZap(string $path, array $params = [], ?int $timeout = null): Response
     {
         $zapUrl = rtrim((string) config('services.zap.url'), '/');
         $apiKey = config('services.zap.key');
-        $timeout = (int) config('services.zap.timeout', 30);
+        $timeout = $timeout ?? (int) config('services.zap.timeout', 30);
 
         if (! empty($apiKey)) {
             $params['apikey'] = $apiKey;
@@ -31,7 +31,7 @@ class ZapController extends Controller
     public function checkVersion(): JsonResponse
     {
         try {
-            $response = $this->callZap('/JSON/core/view/version/');
+            $response = $this->callZap('/JSON/core/view/version/', [], 5);
 
             if ($response->successful()) {
                 return response()->json([

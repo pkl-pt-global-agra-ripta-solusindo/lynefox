@@ -41,6 +41,7 @@ html.light [class~='bg-[#09090b]/85'] {
 }
 
 html.light [class~='bg-[#0c0c10]'],
+html.light [class~='bg-[#0e0e12]'],
 html.light [class~='bg-[#121216]'] {
     background-color: #ffffff !important;
 }

@@ -1,6 +1,7 @@
 import { type ReactNode, useEffect, useMemo, useState } from 'react';
 import { Head, Link, router, usePage } from '@inertiajs/react';
 import Logo from '@/components/Logo';
+import { checkVersionAPI } from '@/service/zapService';
 
 type UserRole = 'admin_checker' | 'admin_approver' | 'admin_master';
 
@@ -189,6 +190,33 @@ export default function LayoutApp({ children, title }: LayoutAppProps) {
             ? 'light'
             : 'dark',
     );
+    const [zapReachable, setZapReachable] = useState<boolean | null>(null);
+
+    useEffect(() => {
+        if (!system.zapConfigured) {
+            setZapReachable(false);
+
+            return;
+        }
+
+        let cancelled = false;
+
+        checkVersionAPI()
+            .then((response) => {
+                if (!cancelled) {
+                    setZapReachable(response.data?.success === true);
+                }
+            })
+            .catch(() => {
+                if (!cancelled) {
+                    setZapReachable(false);
+                }
+            });
+
+        return () => {
+            cancelled = true;
+        };
+    }, [system.zapConfigured]);
 
     useEffect(() => {
         const root = document.documentElement;
@@ -428,20 +456,28 @@ export default function LayoutApp({ children, title }: LayoutAppProps) {
                         <div className="hidden items-center gap-2 rounded-lg border border-white/5 bg-[#121216] px-3 py-1.5 md:flex">
                             <span
                                 className={`material-symbols-outlined text-[15px] ${
-                                    system.zapConfigured
+                                    zapReachable
                                         ? 'text-[#34d399]'
-                                        : 'text-amber-400'
+                                        : system.zapConfigured
+                                          ? 'text-[#ef4444]'
+                                          : 'text-amber-400'
                                 }`}
                             >
-                                {system.zapConfigured
+                                {zapReachable
                                     ? 'check_circle'
-                                    : 'error'}
+                                    : system.zapConfigured
+                                      ? 'cancel'
+                                      : 'error'}
                             </span>
                             <span className="text-[10px] font-medium tracking-wide text-[#a1a1aa] uppercase">
                                 ZAP{' '}
-                                {system.zapConfigured
-                                    ? 'connected'
-                                    : 'not configured'}
+                                {!system.zapConfigured
+                                    ? 'not configured'
+                                    : zapReachable === null
+                                      ? 'checking'
+                                      : zapReachable
+                                        ? 'connected'
+                                        : 'not connected'}
                             </span>
                         </div>
 

@@ -16,6 +16,7 @@ export const addTaskAPI = (url: string, steps: ScanSteps) => {
         },
     });
 };
+export const checkVersionAPI = () => api.get('/version');
 export const scanOWASPAPI = (url: string) => {
     return api.get('/scanowasp', { params: { url } });
 };
