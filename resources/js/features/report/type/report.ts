@@ -31,6 +31,17 @@ export interface ProgressSeriesPoint {
     open: number;
 }
 
+export interface ReportFindingRow {
+    id: number;
+    code: string;
+    title: string;
+    severity: string;
+    status: string;
+    url: string;
+    targetName: string;
+    remediationRecommendation: string | null;
+}
+
 export interface ReportPageProps {
     selectedRange?: string;
     lastUpdatedText?: string | null;
@@ -47,5 +58,6 @@ export interface ReportPageProps {
 
     progressSeries: ProgressSeriesPoint[];
     projects: ReportProjectRow[];
+    findings: ReportFindingRow[];
     reports: ReportArchiveItem[];
 }

@@ -8,6 +8,10 @@ import GeneratedReportsSection from '@/features/report/components/GeneratedRepor
 import ProjectSummarySection from '@/features/report/components/ProjectSummarySection';
 
 import type { ReportPageProps } from '@/features/report/type/report';
+import {
+    downloadRecapHtml,
+    printRecapPdf,
+} from '@/features/report/utils/reportExport';
 
 export default function ReportPage({
     selectedRange = '30d',
@@ -15,8 +19,11 @@ export default function ReportPage({
     overview,
     progressSeries,
     projects,
+    findings = [],
     reports,
 }: ReportPageProps) {
+    const recapData = { selectedRange, overview, projects, findings };
+
     return (
         <div className="flex w-full flex-col pb-12">
             <Head title="Executive Reporting & PM Summary" />
@@ -24,6 +31,8 @@ export default function ReportPage({
             <HeaderReportSection
                 selectedRange={selectedRange}
                 reportsCount={reports.length}
+                onExportPdf={() => printRecapPdf(recapData)}
+                onExportHtml={() => downloadRecapHtml(recapData)}
             />
 
           <RemediationSection

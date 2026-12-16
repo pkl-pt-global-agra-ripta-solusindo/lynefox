@@ -25,11 +25,15 @@ export function MaterialIcon({
 interface HeaderReportSectionProps {
     selectedRange: string;
     reportsCount: number;
+    onExportPdf?: () => void;
+    onExportHtml?: () => void;
 }
 
 export default function HeaderReportSection({
     selectedRange,
     reportsCount,
+    onExportPdf,
+    onExportHtml,
 }: HeaderReportSectionProps) {
     const [rangeOpen, setRangeOpen] = useState(false);
 
@@ -63,7 +67,7 @@ export default function HeaderReportSection({
                 <div className="flex flex-wrap items-center gap-2.5 print:hidden">
                     <button
                         type="button"
-                        onClick={() => window.print()}
+                        onClick={onExportPdf ?? (() => window.print())}
                         className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-[#18181b] px-3.5 py-2 text-xs font-medium text-[#fafafa] shadow-sm transition-colors hover:bg-[#1e1e22]"
                     >
                         <MaterialIcon className="text-[16px] text-[#38bdf8]">
@@ -74,18 +78,21 @@ export default function HeaderReportSection({
 
                     <button
                         type="button"
-                        onClick={() => {
-                            const blob = new Blob(
-                                [document.documentElement.outerHTML],
-                                { type: 'text/html' },
-                            );
-                            const url = URL.createObjectURL(blob);
-                            const link = document.createElement('a');
-                            link.href = url;
-                            link.download = 'lynefox-report.html';
-                            link.click();
-                            URL.revokeObjectURL(url);
-                        }}
+                        onClick={
+                            onExportHtml ??
+                            (() => {
+                                const blob = new Blob(
+                                    [document.documentElement.outerHTML],
+                                    { type: 'text/html' },
+                                );
+                                const url = URL.createObjectURL(blob);
+                                const link = document.createElement('a');
+                                link.href = url;
+                                link.download = 'lynefox-report.html';
+                                link.click();
+                                URL.revokeObjectURL(url);
+                            })
+                        }
                         className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-[#18181b] px-3.5 py-2 text-xs font-medium text-[#fafafa] shadow-sm transition-colors hover:bg-[#1e1e22]"
                     >
                         <MaterialIcon className="text-[16px] text-[#34d399]">

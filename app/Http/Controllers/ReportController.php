@@ -151,6 +151,24 @@ class ReportController extends Controller
             ->values()
             ->all();
 
+        $findings = Vulnerability::query()
+            ->with('target')
+            ->orderByRaw("CASE severity WHEN 'critical' THEN 0 WHEN 'high' THEN 1 WHEN 'medium' THEN 2 WHEN 'low' THEN 3 ELSE 4 END")
+            ->latest('id')
+            ->get()
+            ->map(static fn (Vulnerability $vuln): array => [
+                'id' => $vuln->id,
+                'code' => 'VULN-'.str_pad((string) $vuln->id, 4, '0', STR_PAD_LEFT),
+                'title' => $vuln->title,
+                'severity' => $vuln->severity,
+                'status' => $vuln->status,
+                'url' => $vuln->url,
+                'targetName' => $vuln->target?->name ?? 'Unknown Target',
+                'remediationRecommendation' => $vuln->remediation_recommendation,
+            ])
+            ->values()
+            ->all();
+
         $reports = Report::query()
             ->with(['target', 'generatedBy'])
             ->latest('created_at')
@@ -192,6 +210,7 @@ class ReportController extends Controller
             ],
             'progressSeries' => $progressSeries,
             'projects' => $projects,
+            'findings' => $findings,
             'reports' => $reports,
         ]);
     }
