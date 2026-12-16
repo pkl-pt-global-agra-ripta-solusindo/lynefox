@@ -14,6 +14,9 @@ use Illuminate\Support\Carbon;
  * @property int $target_id
  * @property int $scan_profile_id
  * @property string|null $zap_scan_id
+ * @property string|null $spider_scan_id
+ * @property string|null $ascan_scan_id
+ * @property bool $ajax_spider_enabled
  * @property string $status
  * @property int $progress
  * @property Carbon|null $started_at
@@ -25,7 +28,7 @@ use Illuminate\Support\Carbon;
  * @property-read Collection<int, Vulnerability> $vulnerabilities
  * @property-read Collection<int, Report> $reports
  */
-#[Fillable(['zap_scan_id', 'status', 'progress', 'started_at', 'finished_at'])]
+#[Fillable(['zap_scan_id', 'spider_scan_id', 'ascan_scan_id', 'ajax_spider_enabled', 'status', 'progress', 'started_at', 'finished_at'])]
 class ScanJob extends Model
 {
     /**
@@ -47,6 +50,7 @@ class ScanJob extends Model
     {
         return [
             'progress' => 'integer',
+            'ajax_spider_enabled' => 'boolean',
             'started_at' => 'datetime',
             'finished_at' => 'datetime',
         ];

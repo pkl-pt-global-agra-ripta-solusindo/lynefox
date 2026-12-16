@@ -3,6 +3,7 @@ import {
     scanOWASPAPI,
     scanOWASPShort as scanOWASPShortAPI,
 } from '@/service/zapService';
+import type { ScanSteps } from '@/service/zapService';
 import { useCallback, useState } from 'react';
 
 export interface ZapResponse<T = unknown> {
@@ -11,6 +12,8 @@ export interface ZapResponse<T = unknown> {
     message?: string;
     zap_error?: unknown;
 }
+
+export type ZapTasks = Record<string, { scan?: string | number } | undefined>;
 
 function useZap() {
     const [scan, setScan] = useState<ZapResponse | null>(null);
@@ -44,7 +47,8 @@ function useZap() {
     );
 
     const addTask = useCallback(
-        (url: string) => execute<{ scan: string }>(() => addTaskAPI(url)),
+        (url: string, steps: ScanSteps) =>
+            execute<ZapTasks>(() => addTaskAPI(url, steps)),
         [execute],
     );
 

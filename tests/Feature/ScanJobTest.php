@@ -221,6 +221,88 @@ test('alertRef severity override wins over ZAP risk and unknown refs fall back',
         ->toBe('high');
 });
 
+test('a multi-step scan job polls every enabled ZAP stage', function () {
+    $user = User::factory()->create();
+    $profile = ScanProfile::create([
+        'name' => 'Full Scan',
+        'zap_scan_policy' => 'Default Policy',
+        'spider_enabled' => true,
+        'ajax_spider_enabled' => false,
+        'active_scan_enabled' => true,
+        'max_duration_minutes' => 30,
+    ]);
+    $target = scanTarget($user, $profile);
+
+    Http::fake([
+        '*spider/view/status*' => Http::response(['status' => '100']),
+        '*ascan/view/status*' => Http::response(['status' => '40']),
+    ]);
+
+    $this->actingAs($user)->post(route('scan-jobs.store'), [
+        'target_id' => $target->id,
+        'scan_profile_id' => $profile->id,
+        'spider_scan_id' => '11',
+        'ascan_scan_id' => '12',
+    ])->assertRedirect();
+
+    $job = ScanJob::query()->firstOrFail();
+
+    expect($job->spider_scan_id)->toBe('11')
+        ->and($job->ascan_scan_id)->toBe('12')
+        ->and($job->status)->toBe('running')
+        ->and($job->progress)->toBe(40);
+});
+
+test('an ajax-spider-only scan completes when ZAP reports it stopped', function () {
+    $user = User::factory()->create();
+    $profile = ScanProfile::create([
+        'name' => 'Ajax Only',
+        'zap_scan_policy' => 'Default Policy',
+        'spider_enabled' => false,
+        'ajax_spider_enabled' => true,
+        'active_scan_enabled' => false,
+        'max_duration_minutes' => 30,
+    ]);
+    $target = scanTarget($user, $profile);
+
+    Http::fake([
+        '*ajaxSpider/view/status*' => Http::response(['status' => 'stopped']),
+        '*core/view/alerts*' => Http::response(['alerts' => []]),
+    ]);
+
+    $this->actingAs($user)->post(route('scan-jobs.store'), [
+        'target_id' => $target->id,
+        'scan_profile_id' => $profile->id,
+        'ajax_spider_enabled' => true,
+    ])->assertRedirect();
+
+    $job = ScanJob::query()->firstOrFail();
+
+    expect($job->ajax_spider_enabled)->toBeTrue()
+        ->and($job->status)->toBe('completed')
+        ->and($job->progress)->toBe(100);
+});
+
+test('ZAP add task only starts the steps the profile enables', function () {
+    $user = User::factory()->create();
+    $profile = scanProfile();
+    $target = scanTarget($user, $profile);
+
+    Http::fake([
+        '*spider/action/scan*' => Http::response(['scan' => '1']),
+        '*ajaxSpider/action/scan*' => Http::response(['result' => 'OK']),
+        '*ascan/action/scan*' => Http::response(['scan' => '2']),
+    ]);
+
+    $this->actingAs($user)
+        ->getJson('/api/addtask?url='.urlencode($target->target_url).'&spider_enabled=0&ajax_spider_enabled=1&active_scan_enabled=1')
+        ->assertOk()
+        ->assertJsonPath('data.active_scan.scan', '2')
+        ->assertJsonMissingPath('data.spider');
+
+    Http::assertNotSent(fn ($request) => str_contains($request->url(), 'spider/action/scan'));
+});
+
 test('starting a scan job from scan center saves progress in db and syncs to completion', function () {
     $user = User::factory()->create();
     $profile = scanProfile();

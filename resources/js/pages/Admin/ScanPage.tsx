@@ -103,7 +103,11 @@ export default function ScanPage({
             (item) => String(item.id) === selectedTargetId,
         );
 
-        if (!target || !target.isVerified || !selectedProfileId || submitting) {
+        const profile = scanProfiles.find(
+            (item) => String(item.id) === selectedProfileId,
+        );
+
+        if (!target || !target.isVerified || !profile || submitting) {
             return;
         }
 
@@ -111,17 +115,23 @@ export default function ScanPage({
         setScanError(null);
         setCompletedScanId(null);
 
-        const response = await addTask(target.targetUrl);
-        const zapScanId = response?.data?.scan;
-        const hasZapScanId =
-            zapScanId !== undefined &&
-            zapScanId !== null &&
-            String(zapScanId).trim() !== '';
+        const response = await addTask(target.targetUrl, {
+            spider: profile.spiderEnabled,
+            ajaxSpider: profile.ajaxSpiderEnabled,
+            activeScan: profile.activeScanEnabled,
+        });
+        const spiderScanId = response?.data?.spider?.scan;
+        const ascanScanId = response?.data?.active_scan?.scan;
+        const ajaxStarted = response?.data?.ajax_spider !== undefined;
+        const hasLiveStage =
+            (spiderScanId !== undefined && spiderScanId !== null) ||
+            (ascanScanId !== undefined && ascanScanId !== null) ||
+            ajaxStarted;
 
-        if (!response?.success || !hasZapScanId) {
+        if (!response?.success || !hasLiveStage) {
             setScanError(
                 response?.message ??
-                    'Unable to start ZAP spider scan. Make sure OWASP ZAP is running.',
+                    'Unable to start the ZAP scan. Make sure OWASP ZAP is running.',
             );
             setSubmitting(false);
             return;
@@ -134,7 +144,15 @@ export default function ScanPage({
             {
                 target_id: target.id,
                 scan_profile_id: Number(selectedProfileId),
-                zap_scan_id: String(zapScanId),
+                spider_scan_id:
+                    spiderScanId !== undefined && spiderScanId !== null
+                        ? String(spiderScanId)
+                        : null,
+                ascan_scan_id:
+                    ascanScanId !== undefined && ascanScanId !== null
+                        ? String(ascanScanId)
+                        : null,
+                ajax_spider_enabled: ajaxStarted,
             },
             {
                 preserveScroll: true,

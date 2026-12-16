@@ -16,6 +16,7 @@ return new class extends Migration
             $table->string('name')->unique();
             $table->string('zap_scan_policy');
             $table->boolean('spider_enabled')->default(true);
+            $table->boolean('ajax_spider_enabled')->default(true);
             $table->boolean('active_scan_enabled')->default(true);
             $table->unsignedInteger('max_duration_minutes')->default(30);
             $table->timestamps();

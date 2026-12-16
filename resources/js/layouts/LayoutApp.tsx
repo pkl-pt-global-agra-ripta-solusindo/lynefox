@@ -67,14 +67,14 @@ const NAV_ITEMS: NavItem[] = [
         icon: 'radar',
         roles: ['admin_master', 'admin_checker'],
     },
+    { label: 'Vulnerabilities', href: '/vulnerability', icon: 'bug_report' },
+    { label: 'Reports', href: '/report', icon: 'description' },
     {
         label: 'Scan Profiles',
         href: '/scan-profiles',
         icon: 'tune',
         roles: ['admin_master'],
     },
-    { label: 'Vulnerabilities', href: '/vulnerability', icon: 'bug_report' },
-    { label: 'Reports', href: '/report', icon: 'description' },
     {
         label: 'Accounts',
         href: '/register',

@@ -6,6 +6,7 @@ use App\Models\ScanProfile;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -24,6 +25,7 @@ class ScanProfileController extends Controller
                 'name' => $profile->name,
                 'zapScanPolicy' => $profile->zap_scan_policy,
                 'spiderEnabled' => $profile->spider_enabled,
+                'ajaxSpiderEnabled' => $profile->ajax_spider_enabled,
                 'activeScanEnabled' => $profile->active_scan_enabled,
                 'maxDurationMinutes' => $profile->max_duration_minutes,
                 'scanJobsCount' => $profile->scan_jobs_count,
@@ -75,7 +77,7 @@ class ScanProfileController extends Controller
      */
     private function validateProfile(Request $request, ?ScanProfile $profile = null): array
     {
-        return $request->validate([
+        $validated = $request->validate([
             'name' => [
                 'required',
                 'string',
@@ -84,8 +86,17 @@ class ScanProfileController extends Controller
             ],
             'zap_scan_policy' => ['required', 'string', 'max:255'],
             'spider_enabled' => ['required', 'boolean'],
+            'ajax_spider_enabled' => ['required', 'boolean'],
             'active_scan_enabled' => ['required', 'boolean'],
             'max_duration_minutes' => ['required', 'integer', 'min:1', 'max:1440'],
         ]);
+
+        if (! $validated['spider_enabled'] && ! $validated['ajax_spider_enabled'] && ! $validated['active_scan_enabled']) {
+            throw ValidationException::withMessages([
+                'spider_enabled' => 'Enable at least one scan step.',
+            ]);
+        }
+
+        return $validated;
     }
 }

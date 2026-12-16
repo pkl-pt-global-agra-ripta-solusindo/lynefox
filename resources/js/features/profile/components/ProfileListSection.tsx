@@ -96,6 +96,12 @@ function ProfileListSection({
                                             />
                                             <Flag
                                                 enabled={
+                                                    profile.ajaxSpiderEnabled
+                                                }
+                                                label="Ajax"
+                                            />
+                                            <Flag
+                                                enabled={
                                                     profile.activeScanEnabled
                                                 }
                                                 label="Active"

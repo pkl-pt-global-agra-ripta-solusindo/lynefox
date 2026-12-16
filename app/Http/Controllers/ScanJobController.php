@@ -41,6 +41,7 @@ class ScanJobController extends Controller
                 'name' => $profile->name,
                 'zapScanPolicy' => $profile->zap_scan_policy,
                 'spiderEnabled' => $profile->spider_enabled,
+                'ajaxSpiderEnabled' => $profile->ajax_spider_enabled,
                 'activeScanEnabled' => $profile->active_scan_enabled,
                 'maxDurationMinutes' => $profile->max_duration_minutes,
             ])
@@ -141,32 +142,85 @@ class ScanJobController extends Controller
     }
 
     /**
-     * Ambil progress spider dari ZAP, lalu simpan ke scan job.
-     * Status: running selama < 100, completed saat spider selesai.
+     * Ambil progress satu stage ZAP (0-100) lewat endpoint view/status.
+     * Null berarti status tidak bisa dibaca dan polling dilewati.
+     */
+    private function zapStatus(string $path, array $params): ?int
+    {
+        $response = Http::timeout(5)->get($this->zapBaseUrl().$path, $params + [
+            'apikey' => config('services.zap.key'),
+        ]);
+
+        if (! $response->successful()) {
+            return null;
+        }
+
+        $status = filter_var($response->json('status'), FILTER_VALIDATE_INT);
+
+        return $status === false ? null : max(0, min(100, $status));
+    }
+
+    /**
+     * Poll setiap stage yang aktif (spider, ajax spider, active scan) lalu
+     * simpan stage dengan progress paling kecil sebagai progress job.
      */
     private function syncProgress(ScanJob $scanJob): void
     {
         // Only poll ZAP for scans that are actually running. Queued/paused jobs
-        // have no live spider session, so polling them would waste timeout budget.
-        if ($scanJob->zap_scan_id === null || $scanJob->status !== 'running') {
+        // have no live ZAP session, so polling them would waste timeout budget.
+        if ($scanJob->status !== 'running') {
+            return;
+        }
+
+        // Job lama hanya menyimpan zap_scan_id untuk spider.
+        $spiderScanId = $scanJob->spider_scan_id
+            ?? ($scanJob->ascan_scan_id === null && ! $scanJob->ajax_spider_enabled ? $scanJob->zap_scan_id : null);
+
+        if ($spiderScanId === null && $scanJob->ascan_scan_id === null && ! $scanJob->ajax_spider_enabled) {
             return;
         }
 
         try {
-            $response = Http::timeout(5)->get($this->zapBaseUrl().'/JSON/spider/view/status/', [
-                'apikey' => config('services.zap.key'),
-                'scanid' => $scanJob->zap_scan_id,
-            ]);
+            $progresses = [];
 
-            $status = $response->successful()
-                ? filter_var($response->json('status'), FILTER_VALIDATE_INT)
-                : false;
+            if ($spiderScanId !== null) {
+                $progress = $this->zapStatus('/JSON/spider/view/status/', ['scanId' => $spiderScanId]);
 
-            if ($status === false) {
+                if ($progress === null) {
+                    return;
+                }
+
+                $progresses[] = $progress;
+            }
+
+            if ($scanJob->ascan_scan_id !== null) {
+                $progress = $this->zapStatus('/JSON/ascan/view/status/', ['scanId' => $scanJob->ascan_scan_id]);
+
+                if ($progress === null) {
+                    return;
+                }
+
+                $progresses[] = $progress;
+            }
+
+            if ($scanJob->ajax_spider_enabled) {
+                $response = Http::timeout(5)->get($this->zapBaseUrl().'/JSON/ajaxSpider/view/status/', [
+                    'apikey' => config('services.zap.key'),
+                ]);
+
+                if (! $response->successful()) {
+                    return;
+                }
+
+                // Ajax spider tidak melaporkan persentase, hanya running/stopped.
+                $progresses[] = $response->json('status') === 'running' ? 50 : 100;
+            }
+
+            if ($progresses === []) {
                 return;
             }
 
-            $progress = max(0, min(100, $status));
+            $progress = min($progresses);
             $wasCompleted = $scanJob->status === 'completed';
 
             $scanJob->progress = $progress;
@@ -331,6 +385,9 @@ class ScanJobController extends Controller
             'target_id' => ['required', 'exists:targets,id'],
             'scan_profile_id' => ['required', 'exists:scan_profiles,id'],
             'zap_scan_id' => ['nullable', 'string', 'max:255'],
+            'spider_scan_id' => ['nullable', 'string', 'max:255'],
+            'ascan_scan_id' => ['nullable', 'string', 'max:255'],
+            'ajax_spider_enabled' => ['sometimes', 'boolean'],
         ]);
 
         $target = Target::query()->findOrFail($validated['target_id']);
@@ -338,11 +395,28 @@ class ScanJobController extends Controller
 
         $profile = ScanProfile::query()->findOrFail($validated['scan_profile_id']);
 
-        $hasZapScanId = isset($validated['zap_scan_id']) && trim($validated['zap_scan_id']) !== '';
+        $spiderScanId = trim((string) ($validated['spider_scan_id'] ?? ''));
+        $ascanScanId = trim((string) ($validated['ascan_scan_id'] ?? ''));
+        $ajaxEnabled = (bool) ($validated['ajax_spider_enabled'] ?? false);
+
+        // Permintaan lama hanya mengirim zap_scan_id (spider).
+        if ($spiderScanId === '' && $ascanScanId === '' && ! $ajaxEnabled) {
+            $spiderScanId = trim((string) ($validated['zap_scan_id'] ?? ''));
+        }
+
+        $hasLiveStage = $spiderScanId !== '' || $ascanScanId !== '' || $ajaxEnabled;
+        $zapScanId = match (true) {
+            $spiderScanId !== '' => $spiderScanId,
+            $ascanScanId !== '' => $ascanScanId,
+            default => (string) random_int(1004, 9999),
+        };
 
         $scanJob = new ScanJob([
-            'zap_scan_id' => $hasZapScanId ? trim($validated['zap_scan_id']) : (string) random_int(1004, 9999),
-            'status' => $hasZapScanId ? 'running' : 'queued',
+            'zap_scan_id' => $zapScanId,
+            'spider_scan_id' => $spiderScanId !== '' ? $spiderScanId : null,
+            'ascan_scan_id' => $ascanScanId !== '' ? $ascanScanId : null,
+            'ajax_spider_enabled' => $ajaxEnabled,
+            'status' => $hasLiveStage ? 'running' : 'queued',
             'progress' => 0,
             'started_at' => now(),
         ]);
@@ -359,7 +433,7 @@ class ScanJobController extends Controller
             $request->user()?->id,
         );
 
-        if ($hasZapScanId) {
+        if ($hasLiveStage) {
             $this->syncProgress($scanJob);
         }
 
@@ -381,23 +455,38 @@ class ScanJobController extends Controller
         }
         $scanJob->save();
 
-        if ($scanJob->zap_scan_id !== null) {
-            $zapAction = match ($nextStatus) {
-                'paused' => 'pause',
-                'running' => 'resume',
-                'stopped' => 'stop',
-                default => null,
-            };
+        $zapActions = match ($nextStatus) {
+            'paused' => ['spider' => 'pause', 'ascan' => 'pause'],
+            'running' => ['spider' => 'resume', 'ascan' => 'resume'],
+            'stopped' => ['spider' => 'stop', 'ascan' => 'stop', 'ajaxSpider' => 'stop'],
+            default => [],
+        };
 
-            if ($zapAction !== null && config('services.zap.url')) {
+        if ($zapActions !== [] && config('services.zap.url')) {
+            $spiderScanId = $scanJob->spider_scan_id
+                ?? ($scanJob->ascan_scan_id === null && ! $scanJob->ajax_spider_enabled ? $scanJob->zap_scan_id : null);
+
+            $scanIds = [
+                'spider' => $spiderScanId,
+                'ascan' => $scanJob->ascan_scan_id,
+                'ajaxSpider' => null,
+            ];
+
+            foreach ($zapActions as $stage => $zapAction) {
+                // Ajax spider hanya punya aksi stop, tanpa scan id.
+                if ($stage !== 'ajaxSpider' && $scanIds[$stage] === null) {
+                    continue;
+                }
+
                 try {
-                    Http::timeout(3)->get($this->zapBaseUrl()."/JSON/spider/action/{$zapAction}/", [
+                    Http::timeout(3)->get($this->zapBaseUrl()."/JSON/{$stage}/action/{$zapAction}/", array_filter([
                         'apikey' => config('services.zap.key'),
-                        'scanId' => $scanJob->zap_scan_id,
-                    ]);
+                        'scanId' => $scanIds[$stage],
+                    ]));
                 } catch (\Throwable $e) {
-                    Log::warning('ZAP spider status action failed', [
+                    Log::warning('ZAP scan status action failed', [
                         'scan_job_id' => $scanJob->id,
+                        'stage' => $stage,
                         'action' => $zapAction,
                         'error' => $e->getMessage(),
                     ]);

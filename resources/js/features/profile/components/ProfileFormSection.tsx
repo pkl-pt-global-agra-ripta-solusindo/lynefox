@@ -125,7 +125,7 @@ function ProfileFormSection({
                     </div>
                 </div>
 
-                <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+                <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
                     <label className="flex cursor-pointer items-start gap-3 rounded-lg bg-[#0f0f12] p-4">
                         <input
                             type="checkbox"
@@ -141,6 +141,25 @@ function ProfileFormSection({
                             </span>
                             <span className="text-xs text-[#a1a1aa]">
                                 Discover pages and links before testing.
+                            </span>
+                        </span>
+                    </label>
+
+                    <label className="flex cursor-pointer items-start gap-3 rounded-lg bg-[#0f0f12] p-4">
+                        <input
+                            type="checkbox"
+                            checked={data.ajax_spider_enabled}
+                            onChange={(e) =>
+                                set('ajax_spider_enabled', e.target.checked)
+                            }
+                            className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer accent-[#38bdf8]"
+                        />
+                        <span className="flex flex-col">
+                            <span className="text-sm font-medium text-[#fafafa]">
+                                Ajax spider
+                            </span>
+                            <span className="text-xs text-[#a1a1aa]">
+                                Crawl JavaScript-heavy pages.
                             </span>
                         </span>
                     </label>
@@ -164,6 +183,12 @@ function ProfileFormSection({
                         </span>
                     </label>
                 </div>
+
+                {errors.spider_enabled && (
+                    <p className="text-xs text-[#ef4444]">
+                        {errors.spider_enabled}
+                    </p>
+                )}
 
                 <div className="flex flex-col items-stretch justify-end gap-2 pt-2 sm:flex-row sm:items-center">
                     {editing && (

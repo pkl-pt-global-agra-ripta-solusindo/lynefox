@@ -12,6 +12,7 @@ export interface ScanProfileItem {
     name: string;
     zapScanPolicy: string;
     spiderEnabled: boolean;
+    ajaxSpiderEnabled: boolean;
     activeScanEnabled: boolean;
     maxDurationMinutes: number;
 }

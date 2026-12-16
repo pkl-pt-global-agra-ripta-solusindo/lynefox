@@ -13,6 +13,7 @@ use Illuminate\Support\Carbon;
  * @property string $name
  * @property string $zap_scan_policy
  * @property bool $spider_enabled
+ * @property bool $ajax_spider_enabled
  * @property bool $active_scan_enabled
  * @property int $max_duration_minutes
  * @property Carbon|null $created_at
@@ -20,7 +21,7 @@ use Illuminate\Support\Carbon;
  * @property-read Collection<int, ScanJob> $scanJobs
  * @property-read Collection<int, Target> $targets
  */
-#[Fillable(['name', 'zap_scan_policy', 'spider_enabled', 'active_scan_enabled', 'max_duration_minutes'])]
+#[Fillable(['name', 'zap_scan_policy', 'spider_enabled', 'ajax_spider_enabled', 'active_scan_enabled', 'max_duration_minutes'])]
 class ScanProfile extends Model
 {
     /**
@@ -32,6 +33,7 @@ class ScanProfile extends Model
     {
         return [
             'spider_enabled' => 'boolean',
+            'ajax_spider_enabled' => 'boolean',
             'active_scan_enabled' => 'boolean',
             'max_duration_minutes' => 'integer',
         ];

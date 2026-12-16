@@ -4,20 +4,34 @@ namespace App\Http\Controllers;
 
 use App\Models\Target;
 use App\Services\NotificationService;
+use Illuminate\Http\Client\Response;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
+use Throwable;
 
 class ZapController extends Controller
 {
-    public function checkVersion()
+    /**
+     * Helper terpusat untuk memanggil OWASP ZAP API menggunakan config().
+     */
+    private function callZap(string $path, array $params = []): Response
     {
-        $zapUrl = config('services.zap.url');
+        $zapUrl = rtrim((string) config('services.zap.url'), '/');
         $apiKey = config('services.zap.key');
+        $timeout = (int) config('services.zap.timeout', 30);
 
+        if (! empty($apiKey)) {
+            $params['apikey'] = $apiKey;
+        }
+
+        return Http::timeout($timeout)->get("{$zapUrl}{$path}", $params);
+    }
+
+    public function checkVersion(): JsonResponse
+    {
         try {
-            $response = Http::get("{$zapUrl}/JSON/core/view/version/", [
-                'apikey' => $apiKey,
-            ]);
+            $response = $this->callZap('/JSON/core/view/version/');
 
             if ($response->successful()) {
                 return response()->json([
@@ -29,8 +43,8 @@ class ZapController extends Controller
             return response()->json([
                 'success' => false,
                 'message' => 'Failed to connect to ZAP',
-            ], 500);
-        } catch (\Exception $e) {
+            ], 502);
+        } catch (Throwable $e) {
             return response()->json([
                 'success' => false,
                 'message' => $e->getMessage(),
@@ -38,9 +52,27 @@ class ZapController extends Controller
         }
     }
 
-    public function addTask(Request $request)
+    public function addTask(Request $request): JsonResponse
     {
-        $targetUrl = (string) $request->input('url');
+        $validated = $request->validate([
+            'url' => ['required', 'url'],
+            'spider_enabled' => ['sometimes', 'boolean'],
+            'ajax_spider_enabled' => ['sometimes', 'boolean'],
+            'active_scan_enabled' => ['sometimes', 'boolean'],
+            'delay_in_ms' => ['nullable', 'integer', 'min:0'],
+        ]);
+
+        $targetUrl = $validated['url'];
+        $spiderEnabled = (bool) ($validated['spider_enabled'] ?? true);
+        $ajaxSpiderEnabled = (bool) ($validated['ajax_spider_enabled'] ?? false);
+        $activeScanEnabled = (bool) ($validated['active_scan_enabled'] ?? false);
+
+        if (! $spiderEnabled && ! $ajaxSpiderEnabled && ! $activeScanEnabled) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Pilih minimal satu mode scan (spider, ajax spider, atau active scan).',
+            ], 422);
+        }
 
         // Scan hanya boleh untuk target yang sudah di-approve admin approver.
         $isVerified = Target::query()
@@ -55,46 +87,109 @@ class ZapController extends Controller
             ], 403);
         }
 
-        $zapUrl = config('services.zap.url');
-        $apiKey = config('services.zap.key');
-
         try {
-            $response = Http::get("{$zapUrl}/JSON/spider/action/scan/", [
-                'apikey' => $apiKey,
-                'url' => $request->url,
-                'recurse' => 'true',
-            ]);
+            $tasks = [];
 
-            if ($response->successful()) {
-                return response()->json([
-                    'success' => true,
-                    'data' => $response->json(),
+            // Opsional: atur delay/rate limit sebelum active scan berjalan
+            if (isset($validated['delay_in_ms'])) {
+                $this->callZap('/JSON/ascan/action/setOptionDelayInMs/', [
+                    'Integer' => (int) $validated['delay_in_ms'],
                 ]);
             }
 
+            // 1. Standard Spider
+            if ($spiderEnabled) {
+                $res = $this->callZap('/JSON/spider/action/scan/', [
+                    'url' => $targetUrl,
+                    'recurse' => 'true',
+                ]);
+
+                if (! $res->successful()) {
+                    return $this->handleZapFailure($targetUrl, $res);
+                }
+
+                $tasks['spider'] = $res->json();
+            }
+
+            // 2. AJAX Spider (untuk SPA / JS-heavy)
+            if ($ajaxSpiderEnabled) {
+                $res = $this->callZap('/JSON/ajaxSpider/action/scan/', [
+                    'url' => $targetUrl,
+                ]);
+
+                if (! $res->successful()) {
+                    return $this->handleZapFailure($targetUrl, $res);
+                }
+
+                $tasks['ajax_spider'] = $res->json();
+            }
+
+            // 3. Active Scan (pengujian kerentanan aktif)
+            if ($activeScanEnabled) {
+                $res = $this->callZap('/JSON/ascan/action/scan/', [
+                    'url' => $targetUrl,
+                    'recurse' => 'true',
+                ]);
+
+                if (! $res->successful()) {
+                    return $this->handleZapFailure($targetUrl, $res);
+                }
+
+                $tasks['active_scan'] = $res->json();
+            }
+
+            return response()->json([
+                'success' => true,
+                'data' => $tasks,
+            ]);
+        } catch (Throwable $e) {
             NotificationService::toAll(
                 'scan.failed',
                 'Scan failed to start',
-                'OWASP ZAP rejected the scan request for '.$targetUrl.' (HTTP '.$response->status().').',
+                'OWASP ZAP could not be reached for ' . $targetUrl . ': ' . $e->getMessage(),
                 '/scan',
                 ['target_url' => $targetUrl],
             );
 
             return response()->json([
                 'success' => false,
-                'message' => 'Failed to connect to ZAP',
+                'message' => $e->getMessage(),
+            ], 500);
+        }
+    }
+
+    public function progressCheck(Request $request): JsonResponse
+    {
+        $validated = $request->validate([
+            'type' => ['required', 'in:spider,ajax_spider,ascan'],
+            'scanId' => ['required_unless:type,ajax_spider', 'nullable', 'string'],
+        ]);
+
+        try {
+            $response = match ($validated['type']) {
+                'spider' => $this->callZap('/JSON/spider/view/status/', [
+                    'scanId' => $validated['scanId'],
+                ]),
+                'ajax_spider' => $this->callZap('/JSON/ajaxSpider/view/status/'),
+                'ascan' => $this->callZap('/JSON/ascan/view/status/', [
+                    'scanId' => $validated['scanId'],
+                ]),
+            };
+
+            if ($response->successful()) {
+                return response()->json([
+                    'success' => true,
+                    'type' => $validated['type'],
+                    'data' => $response->json(),
+                ]);
+            }
+
+            return response()->json([
+                'success' => false,
+                'message' => 'Failed to fetch scan progress from ZAP',
                 'zap_error' => $response->json(),
-            ], $response->status());
-
-        } catch (\Exception $e) {
-            NotificationService::toAll(
-                'scan.failed',
-                'Scan failed to start',
-                'OWASP ZAP could not be reached for '.$targetUrl.': '.$e->getMessage(),
-                '/scan',
-                ['target_url' => $targetUrl],
-            );
-
+            ], 502);
+        } catch (Throwable $e) {
             return response()->json([
                 'success' => false,
                 'message' => $e->getMessage(),
@@ -102,15 +197,15 @@ class ZapController extends Controller
         }
     }
 
-    public function scanOWASP(Request $request)
+    public function scanOWASP(Request $request): JsonResponse
     {
-        $zapUrl = config('services.zap.url');
-        $apiKey = config('services.zap.key');
+        $validated = $request->validate([
+            'url' => ['required', 'url'],
+        ]);
 
         try {
-            $response = Http::get("{$zapUrl}/JSON/core/view/alerts/", [
-                'apikey' => $apiKey,
-                'baseurl' => $request->url,
+            $response = $this->callZap('/JSON/core/view/alerts/', [
+                'baseurl' => $validated['url'],
             ]);
 
             if ($response->successful()) {
@@ -124,9 +219,8 @@ class ZapController extends Controller
                 'success' => false,
                 'message' => 'Failed to connect to ZAP',
                 'zap_error' => $response->json(),
-            ], $response->status());
-
-        } catch (\Exception $e) {
+            ], 502);
+        } catch (Throwable $e) {
             return response()->json([
                 'success' => false,
                 'message' => $e->getMessage(),
@@ -134,15 +228,15 @@ class ZapController extends Controller
         }
     }
 
-    public function scanOWASPShort(Request $request)
+    public function scanOWASPShort(Request $request): JsonResponse
     {
-        $zapUrl = config('services.zap.url');
-        $apiKey = config('services.zap.key');
+        $validated = $request->validate([
+            'url' => ['required', 'url'],
+        ]);
 
         try {
-            $response = Http::get("{$zapUrl}/JSON/alert/view/alertsSummary/", [
-                'apikey' => $apiKey,
-                'baseurl' => $request->url,
+            $response = $this->callZap('/JSON/alert/view/alertsSummary/', [
+                'baseurl' => $validated['url'],
             ]);
 
             if ($response->successful()) {
@@ -156,9 +250,8 @@ class ZapController extends Controller
                 'success' => false,
                 'message' => 'Failed to connect to ZAP',
                 'zap_error' => $response->json(),
-            ], $response->status());
-
-        } catch (\Exception $e) {
+            ], 502);
+        } catch (Throwable $e) {
             return response()->json([
                 'success' => false,
                 'message' => $e->getMessage(),
@@ -166,15 +259,17 @@ class ZapController extends Controller
         }
     }
 
-    public function progressCheck(Request $request)
+    public function scanOWASPByRisk(Request $request): JsonResponse
     {
-        $zapUrl = config('services.zap.url');
-        $apiKey = config('services.zap.key');
+        $validated = $request->validate([
+            'url' => ['required', 'url'],
+            'riskId' => ['required', 'integer', 'between:0,3'],
+        ]);
 
         try {
-            $response = Http::get("{$zapUrl}/JSON/spider/view/status/", [
-                'apikey' => $apiKey,
-                'scanid' => $request->scanid,
+            $response = $this->callZap('/JSON/core/view/alerts/', [
+                'baseurl' => $validated['url'],
+                'riskId' => $validated['riskId'],
             ]);
 
             if ($response->successful()) {
@@ -188,9 +283,8 @@ class ZapController extends Controller
                 'success' => false,
                 'message' => 'Failed to connect to ZAP',
                 'zap_error' => $response->json(),
-            ], $response->status());
-
-        } catch (\Exception $e) {
+            ], 502);
+        } catch (Throwable $e) {
             return response()->json([
                 'success' => false,
                 'message' => $e->getMessage(),
@@ -198,16 +292,19 @@ class ZapController extends Controller
         }
     }
 
-    public function scanOWASPByRisk(Request $request)
+    public function scanOWASPRateLimit(Request $request): JsonResponse
     {
-        $zapUrl = config('services.zap.url');
-        $apiKey = config('services.zap.key');
+        $validated = $request->validate([
+            'url' => ['required', 'url'],
+            'start' => ['nullable', 'integer', 'min:0'],
+            'count' => ['nullable', 'integer', 'min:1', 'max:500'],
+        ]);
 
         try {
-            $response = Http::get("{$zapUrl}/JSON/core/view/alerts/", [
-                'apikey' => $apiKey,
-                'url' => $request->url,
-                'riskId' => $request->riskId,
+            $response = $this->callZap('/JSON/core/view/alerts/', [
+                'baseurl' => $validated['url'],
+                'start' => $validated['start'] ?? 0,
+                'count' => $validated['count'] ?? 50,
             ]);
 
             if ($response->successful()) {
@@ -221,9 +318,8 @@ class ZapController extends Controller
                 'success' => false,
                 'message' => 'Failed to connect to ZAP',
                 'zap_error' => $response->json(),
-            ], $response->status());
-
-        } catch (\Exception $e) {
+            ], 502);
+        } catch (Throwable $e) {
             return response()->json([
                 'success' => false,
                 'message' => $e->getMessage(),
@@ -231,17 +327,15 @@ class ZapController extends Controller
         }
     }
 
-    public function scanOWASPRateLimit(Request $request)
+    public function scanOWASPNetworkThrottle(Request $request): JsonResponse
     {
-        $zapUrl = config('services.zap.url');
-        $apiKey = config('services.zap.key');
+        $validated = $request->validate([
+            'integer' => ['required', 'integer', 'min:0'],
+        ]);
 
         try {
-            $response = Http::get("{$zapUrl}/JSON/core/view/alerts/", [
-                'apikey' => $apiKey,
-                'url' => $request->url,
-                'start' => $request->start,
-                'count' => $request->count,
+            $response = $this->callZap('/JSON/ascan/action/setOptionDelayInMs/', [
+                'Integer' => (int) $validated['integer'],
             ]);
 
             if ($response->successful()) {
@@ -255,9 +349,8 @@ class ZapController extends Controller
                 'success' => false,
                 'message' => 'Failed to connect to ZAP',
                 'zap_error' => $response->json(),
-            ], $response->status());
-
-        } catch (\Exception $e) {
+            ], 502);
+        } catch (Throwable $e) {
             return response()->json([
                 'success' => false,
                 'message' => $e->getMessage(),
@@ -265,35 +358,20 @@ class ZapController extends Controller
         }
     }
 
-    public function scanOWASPNetworkThrottle(Request $request)
+    private function handleZapFailure(string $targetUrl, Response $response): JsonResponse
     {
-        $zapUrl = config('services.zap.url');
-        $apiKey = config('services.zap.key');
+        NotificationService::toAll(
+            'scan.failed',
+            'Scan failed to start',
+            'OWASP ZAP rejected the scan request for ' . $targetUrl . ' (HTTP ' . $response->status() . ').',
+            '/scan',
+            ['target_url' => $targetUrl],
+        );
 
-        try {
-            $response = Http::get("{$zapUrl}/JSON/ascan/action/setOptionDelayInMs/", [
-                'apikey' => $apiKey,
-                'Integer' => $request->integer,
-            ]);
-
-            if ($response->successful()) {
-                return response()->json([
-                    'success' => true,
-                    'data' => $response->json(),
-                ]);
-            }
-
-            return response()->json([
-                'success' => false,
-                'message' => 'Failed to connect to ZAP',
-                'zap_error' => $response->json(),
-            ], $response->status());
-
-        } catch (\Exception $e) {
-            return response()->json([
-                'success' => false,
-                'message' => $e->getMessage(),
-            ], 500);
-        }
+        return response()->json([
+            'success' => false,
+            'message' => 'Failed to connect to ZAP',
+            'zap_error' => $response->json(),
+        ], 502);
     }
 }

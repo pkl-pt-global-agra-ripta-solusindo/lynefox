@@ -126,6 +126,18 @@ function ScanConfigurationSection({
                                             <span className="text-sm font-semibold text-[#fafafa]">
                                                 {profile.name}
                                             </span>
+                                            <span className="text-[11px] text-[#71717a]">
+                                                {[
+                                                    profile.spiderEnabled &&
+                                                        'Spider',
+                                                    profile.ajaxSpiderEnabled &&
+                                                        'Ajax',
+                                                    profile.activeScanEnabled &&
+                                                        'Active',
+                                                ]
+                                                    .filter(Boolean)
+                                                    .join(' • ')}
+                                            </span>
                                         </div>
                                         <div
                                             className={`flex h-5 w-5 items-center justify-center rounded-full ${

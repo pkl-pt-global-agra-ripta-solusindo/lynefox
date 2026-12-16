@@ -14,6 +14,7 @@ const EMPTY_FORM: ScanProfileFormData = {
     name: '',
     zap_scan_policy: 'Default Policy',
     spider_enabled: true,
+    ajax_spider_enabled: true,
     active_scan_enabled: true,
     max_duration_minutes: 30,
 };
@@ -49,6 +50,7 @@ export default function ScanProfilePage({ profiles }: ScanProfilePageProps) {
             name: profile.name,
             zap_scan_policy: profile.zapScanPolicy,
             spider_enabled: profile.spiderEnabled,
+            ajax_spider_enabled: profile.ajaxSpiderEnabled,
             active_scan_enabled: profile.activeScanEnabled,
             max_duration_minutes: profile.maxDurationMinutes,
         });

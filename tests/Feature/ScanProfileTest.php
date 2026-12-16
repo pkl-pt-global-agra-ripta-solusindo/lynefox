@@ -14,6 +14,7 @@ function customProfilePayload(array $overrides = []): array
         'name' => 'Custom Profile',
         'zap_scan_policy' => 'Default Policy',
         'spider_enabled' => true,
+        'ajax_spider_enabled' => false,
         'active_scan_enabled' => false,
         'max_duration_minutes' => 20,
     ], $overrides);
@@ -40,8 +41,23 @@ test('a master can create a scan profile', function () {
     expect($profile->name)->toBe('Custom Profile')
         ->and($profile->zap_scan_policy)->toBe('Default Policy')
         ->and($profile->spider_enabled)->toBeTrue()
+        ->and($profile->ajax_spider_enabled)->toBeFalse()
         ->and($profile->active_scan_enabled)->toBeFalse()
         ->and($profile->max_duration_minutes)->toBe(20);
+});
+
+test('a scan profile must enable at least one step', function () {
+    $master = User::factory()->create(['role' => User::ROLE_MASTER]);
+
+    $this->actingAs($master)
+        ->post(route('scan-profiles.store'), customProfilePayload([
+            'spider_enabled' => false,
+            'ajax_spider_enabled' => false,
+            'active_scan_enabled' => false,
+        ]))
+        ->assertSessionHasErrors('spider_enabled');
+
+    expect(ScanProfile::count())->toBe(0);
 });
 
 test('a master can update a scan profile', function () {
