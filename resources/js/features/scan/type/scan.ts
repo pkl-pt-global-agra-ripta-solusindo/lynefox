@@ -10,7 +10,6 @@ export interface ScanTargetOption {
 export interface ScanProfileItem {
     id: number;
     name: string;
-    zapScanPolicy: string;
     spiderEnabled: boolean;
     ajaxSpiderEnabled: boolean;
     activeScanEnabled: boolean;

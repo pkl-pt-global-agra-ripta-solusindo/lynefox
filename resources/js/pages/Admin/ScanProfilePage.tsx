@@ -12,7 +12,6 @@ import type {
 
 const EMPTY_FORM: ScanProfileFormData = {
     name: '',
-    zap_scan_policy: 'Default Policy',
     spider_enabled: true,
     ajax_spider_enabled: true,
     active_scan_enabled: true,
@@ -48,7 +47,6 @@ export default function ScanProfilePage({ profiles }: ScanProfilePageProps) {
         setEditing(profile);
         setData({
             name: profile.name,
-            zap_scan_policy: profile.zapScanPolicy,
             spider_enabled: profile.spiderEnabled,
             ajax_spider_enabled: profile.ajaxSpiderEnabled,
             active_scan_enabled: profile.activeScanEnabled,

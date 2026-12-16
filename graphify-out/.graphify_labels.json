@@ -1,5 +1,4 @@
 {
-  "2": "Illuminate\\Database\\Schema\\Blueprint",
   "3": "GlobalPage.tsx",
   "4": "VulnerabilityPage.tsx",
   "9": "PentestDataSeeder.php",
@@ -16,7 +15,6 @@
   "25": "Scan OWASP Top 10 (Rate limit).request.yaml",
   "26": "Scan OWASP Top 10.request.yaml",
   "27": "vite.config.ts",
-  "28": "devDependencies",
   "29": "Add Task Progress.request.yaml",
   "30": "Progress Check.request.yaml",
   "31": "Scan OWASP Top 10 (by risk).request.yaml",

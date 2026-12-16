@@ -23,7 +23,6 @@ class ScanProfileController extends Controller
             ->map(static fn (ScanProfile $profile): array => [
                 'id' => $profile->id,
                 'name' => $profile->name,
-                'zapScanPolicy' => $profile->zap_scan_policy,
                 'spiderEnabled' => $profile->spider_enabled,
                 'ajaxSpiderEnabled' => $profile->ajax_spider_enabled,
                 'activeScanEnabled' => $profile->active_scan_enabled,
@@ -84,7 +83,6 @@ class ScanProfileController extends Controller
                 'max:255',
                 Rule::unique('scan_profiles', 'name')->ignore($profile?->id),
             ],
-            'zap_scan_policy' => ['required', 'string', 'max:255'],
             'spider_enabled' => ['required', 'boolean'],
             'ajax_spider_enabled' => ['required', 'boolean'],
             'active_scan_enabled' => ['required', 'boolean'],

@@ -23,7 +23,6 @@ export interface TargetRow {
 export interface ScanProfileOption {
     id: number;
     name: string;
-    zapScanPolicy: string;
     maxDurationMinutes: number;
     spiderEnabled: boolean;
     activeScanEnabled: boolean;

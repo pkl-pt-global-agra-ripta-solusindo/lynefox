@@ -63,7 +63,6 @@ class TargetController extends Controller
         $profilesPayload = $scanProfiles->map(static fn (ScanProfile $profile): array => [
             'id' => $profile->id,
             'name' => $profile->name,
-            'zapScanPolicy' => $profile->zap_scan_policy,
             'maxDurationMinutes' => $profile->max_duration_minutes,
             'spiderEnabled' => $profile->spider_enabled,
             'activeScanEnabled' => $profile->active_scan_enabled,

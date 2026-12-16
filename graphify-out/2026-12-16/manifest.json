@@ -990,6 +990,12 @@
     "ast_hash": "ae351ae0b78ef20830ef65cfd8fce39b",
     "semantic_hash": ""
   },
+  "database/migrations/2026_12_16_000001_add_ajax_spider_enabled_to_scan_profiles_table.php": {
+    "mtime": 1797392779.1194532,
+    "seen": 1797392788.8642561,
+    "ast_hash": "91e0847f9018398022c0f833d2a19f59",
+    "semantic_hash": ""
+  },
   "package-lock.json": {
     "mtime": 1797143809.4141872,
     "seen": 1797210865.9582696,

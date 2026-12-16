@@ -12,7 +12,6 @@ function customProfilePayload(array $overrides = []): array
 {
     return array_merge([
         'name' => 'Custom Profile',
-        'zap_scan_policy' => 'Default Policy',
         'spider_enabled' => true,
         'ajax_spider_enabled' => false,
         'active_scan_enabled' => false,
@@ -39,7 +38,6 @@ test('a master can create a scan profile', function () {
     $profile = ScanProfile::query()->firstOrFail();
 
     expect($profile->name)->toBe('Custom Profile')
-        ->and($profile->zap_scan_policy)->toBe('Default Policy')
         ->and($profile->spider_enabled)->toBeTrue()
         ->and($profile->ajax_spider_enabled)->toBeFalse()
         ->and($profile->active_scan_enabled)->toBeFalse()

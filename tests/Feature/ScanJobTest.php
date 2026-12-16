@@ -11,7 +11,6 @@ function scanProfile(): ScanProfile
 {
     return ScanProfile::create([
         'name' => 'Test Profile',
-        'zap_scan_policy' => 'Default Policy',
         'spider_enabled' => true,
         'active_scan_enabled' => false,
         'max_duration_minutes' => 10,
@@ -225,7 +224,6 @@ test('a multi-step scan job polls every enabled ZAP stage', function () {
     $user = User::factory()->create();
     $profile = ScanProfile::create([
         'name' => 'Full Scan',
-        'zap_scan_policy' => 'Default Policy',
         'spider_enabled' => true,
         'ajax_spider_enabled' => false,
         'active_scan_enabled' => true,
@@ -257,7 +255,6 @@ test('an ajax-spider-only scan completes when ZAP reports it stopped', function 
     $user = User::factory()->create();
     $profile = ScanProfile::create([
         'name' => 'Ajax Only',
-        'zap_scan_policy' => 'Default Policy',
         'spider_enabled' => false,
         'ajax_spider_enabled' => true,
         'active_scan_enabled' => false,
@@ -301,6 +298,50 @@ test('ZAP add task only starts the steps the profile enables', function () {
         ->assertJsonMissingPath('data.spider');
 
     Http::assertNotSent(fn ($request) => str_contains($request->url(), 'spider/action/scan'));
+});
+
+test('an approver cannot open the scan center', function () {
+    $approver = User::factory()->create(['role' => User::ROLE_APPROVER]);
+
+    $this->actingAs($approver)->get(route('scan'))->assertForbidden();
+});
+
+test('a running scan is stopped when it exceeds the profile max duration', function () {
+    $user = User::factory()->create();
+    $profile = ScanProfile::create([
+        'name' => 'Short Scan',
+        'spider_enabled' => true,
+        'ajax_spider_enabled' => false,
+        'active_scan_enabled' => true,
+        'max_duration_minutes' => 1,
+    ]);
+    $target = scanTarget($user, $profile);
+
+    $job = new ScanJob([
+        'zap_scan_id' => '21',
+        'spider_scan_id' => '21',
+        'ascan_scan_id' => '22',
+        'ajax_spider_enabled' => false,
+        'status' => 'running',
+        'progress' => 30,
+        'started_at' => now()->subMinutes(5),
+    ]);
+    $job->target()->associate($target);
+    $job->scanProfile()->associate($profile);
+    $job->save();
+
+    Http::fake();
+
+    $this->actingAs($user)->get(route('scan'))->assertOk();
+
+    $job->refresh();
+
+    expect($job->status)->toBe('stopped')
+        ->and($job->finished_at)->not->toBeNull();
+
+    Http::assertSent(fn ($request) => str_contains($request->url(), 'spider/action/stop'));
+    Http::assertSent(fn ($request) => str_contains($request->url(), 'ascan/action/stop'));
+    Http::assertNotSent(fn ($request) => str_contains($request->url(), 'view/status'));
 });
 
 test('starting a scan job from scan center saves progress in db and syncs to completion', function () {

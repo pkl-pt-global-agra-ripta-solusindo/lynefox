@@ -58,7 +58,7 @@ function ProfileFormSection({
                 }}
                 className="space-y-4"
             >
-                <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                     <div>
                         <label className="mb-2 block text-xs font-medium text-[#fafafa]">
                             Profile Name
@@ -74,27 +74,6 @@ function ProfileFormSection({
                         {errors.name && (
                             <p className="mt-1.5 text-xs text-[#ef4444]">
                                 {errors.name}
-                            </p>
-                        )}
-                    </div>
-
-                    <div>
-                        <label className="mb-2 block text-xs font-medium text-[#fafafa]">
-                            ZAP Scan Policy
-                        </label>
-                        <input
-                            type="text"
-                            value={data.zap_scan_policy}
-                            onChange={(e) =>
-                                set('zap_scan_policy', e.target.value)
-                            }
-                            placeholder="e.g. Default Policy"
-                            required
-                            className={inputClass}
-                        />
-                        {errors.zap_scan_policy && (
-                            <p className="mt-1.5 text-xs text-[#ef4444]">
-                                {errors.zap_scan_policy}
                             </p>
                         )}
                     </div>

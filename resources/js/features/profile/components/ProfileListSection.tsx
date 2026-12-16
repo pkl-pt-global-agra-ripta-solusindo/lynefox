@@ -49,7 +49,6 @@ function ProfileListSection({
                     <thead>
                         <tr className="bg-[#0f0f12] text-[11px] font-semibold tracking-wider text-[#a1a1aa] uppercase">
                             <th className="px-6 py-3">Profile</th>
-                            <th className="px-6 py-3">ZAP Policy</th>
                             <th className="px-6 py-3">Steps</th>
                             <th className="px-6 py-3">Max Duration</th>
                             <th className="px-6 py-3">Used By</th>
@@ -61,7 +60,7 @@ function ProfileListSection({
                         {profiles.length === 0 ? (
                             <tr>
                                 <td
-                                    colSpan={6}
+                                    colSpan={5}
                                     className="px-6 py-8 text-center font-mono text-xs text-[#71717a]"
                                 >
                                     No scan profiles yet. Create one above.
@@ -82,10 +81,6 @@ function ProfileListSection({
                                                 Updated {profile.updatedAtHuman}
                                             </span>
                                         </div>
-                                    </td>
-
-                                    <td className="px-6 py-4 font-mono text-xs text-[#a1a1aa]">
-                                        {profile.zapScanPolicy}
                                     </td>
 
                                     <td className="px-6 py-4">

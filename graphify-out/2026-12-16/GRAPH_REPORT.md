@@ -1,12 +1,12 @@
 # Graph Report - lynefox  (2026-12-16)
 
 ## Corpus Check
-- 150 files · ~51,216 words
+- 151 files · ~51,289 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 21 file(s) not represented in the graph (top: (none) 17, .example 1, .neon 1)
 
 ## Summary
-- 957 nodes · 1771 edges · 76 communities (47 shown, 29 thin omitted)
+- 962 nodes · 1780 edges · 75 communities (49 shown, 26 thin omitted)
 - Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 54 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
@@ -17,7 +17,7 @@
 
 ## Community Hubs (Navigation)
 - ManagementPage.tsx
-- ScanJobController.php
+- LayoutApp.tsx
 - Illuminate\Database\Schema\Blueprint
 - GlobalPage.tsx
 - VulnerabilityPage.tsx
@@ -29,11 +29,11 @@
 - with
 - AdminPagesTest.php
 - EvidenceNotificationTest.php
-- react-dom
+- app.tsx
 - compilerOptions
 - Target.php
 - package.json
-- Controller
+- ProjectSummarySection.tsx
 - scripts
 - AppServiceProvider.php
 - require-dev
@@ -49,7 +49,7 @@
 - Progress Check.request.yaml
 - Scan OWASP Top 10 (by risk).request.yaml
 - RegisterPage.tsx
-- Inertia\Response
+- VulnerabilityController.php
 - Scan OWASP Top 10 (short).request.yaml
 - config
 - require
@@ -63,16 +63,15 @@
 - pnpm-workspace.yaml
 - workspace.globals.yaml
 - ScanProfilePage.tsx
-- ZapController
+- Illuminate\Http\Request
 - Illuminate\Database\Eloquent\Relations\BelongsTo
 - ReportPage.tsx
-- Report
-- Illuminate\Http\Request
-- optionalDependencies
-- HandleInertiaRequests.php
+- management.ts
+- reviewVulnerability
+- SystemNotification
+- Logo
 - Target
 - bootstrap/app.php
-- ScanProfile.php
 - PentestDataSeeder
 - dependencies
 - deploy.sh script
@@ -86,53 +85,53 @@
 6. `@inertiajs/react` - 22 edges
 7. `VulnerabilityPage()` - 18 edges
 8. `reviewVulnerability()` - 17 edges
-9. `LayoutApp()` - 14 edges
-10. `scanTarget()` - 14 edges
+9. `VulnerabilityItem` - 14 edges
+10. `LayoutApp()` - 14 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `reviewVulnerability()` --calls--> `ScanJob`  [INFERRED]
-  tests/Feature/VulnerabilityReviewTest.php → app/Models/ScanJob.php
 - `{closure#5}()` --calls--> `Target`  [INFERRED]
   tests/Feature/ScanProfileTest.php → app/Models/Target.php
 - `reviewVulnerability()` --calls--> `Target`  [INFERRED]
   tests/Feature/VulnerabilityReviewTest.php → app/Models/Target.php
-- `evidenceVulnerability()` --calls--> `ScanJob`  [EXTRACTED]
-  tests/Feature/EvidenceNotificationTest.php → app/Models/ScanJob.php
-- `approvalProfile()` --references--> `ScanProfile`  [EXTRACTED]
-  tests/Feature/TargetApprovalTest.php → app/Models/ScanProfile.php
+- `reviewVulnerability()` --calls--> `ScanJob`  [INFERRED]
+  tests/Feature/VulnerabilityReviewTest.php → app/Models/ScanJob.php
+- `{closure#1}()` --references_constant--> `User`  [EXTRACTED]
+  tests/Feature/ScanJobTest.php → app/Models/User.php
+- `{closure#2}()` --references_constant--> `User`  [EXTRACTED]
+  tests/Feature/ScanJobTest.php → app/Models/User.php
 
 ## Import Cycles
 - None detected.
 
-## Communities (76 total, 29 thin omitted)
+## Communities (75 total, 26 thin omitted)
 
 ### Community 0 - "ManagementPage.tsx"
-Cohesion: 0.16
-Nodes (13): AddTargetSection(), AddTargetSectionProps, ManagementHeaderSection(), ManagementHeaderSectionProps, TargetsListSection(), TargetsListSectionProps, FilterTab, ManagementPageProps (+5 more)
+Cohesion: 0.23
+Nodes (7): react, AddTargetSection(), AddTargetSectionProps, ManagementHeaderSection(), ManagementHeaderSectionProps, TargetsListSection(), ManagementPage()
 
-### Community 1 - "ScanJobController.php"
-Cohesion: 0.20
-Nodes (3): {closure#1}(), {closure#2}(), {closure#3}()
+### Community 1 - "LayoutApp.tsx"
+Cohesion: 0.11
+Nodes (14): AuthUser, InboxNotification, LayoutApp(), handleNotificationClick(), LayoutAppProps, NAV_ITEMS, NavItem, PAGE_META (+6 more)
 
 ### Community 2 - "Illuminate\Database\Schema\Blueprint"
-Cohesion: 0.06
-Nodes (18): {closure#1}(), {closure#2}(), {closure#3}(), {closure#1}(), {closure#2}(), {closure#1}(), {closure#1}(), {closure#1}() (+10 more)
+Cohesion: 0.05
+Nodes (20): {closure#1}(), {closure#2}(), {closure#3}(), {closure#1}(), {closure#2}(), {closure#1}(), {closure#1}(), {closure#1}() (+12 more)
 
 ### Community 3 - "GlobalPage.tsx"
-Cohesion: 0.05
-Nodes (43): @inertiajs/react, FoxMark(), Logo(), HeaderGlobalSection(), buildSparklinePaths(), MetricCardItem(), MetricsGlobalSection(), getScoreColor() (+35 more)
+Cohesion: 0.11
+Nodes (25): HeaderGlobalSection(), buildSparklinePaths(), MetricCardItem(), MetricsGlobalSection(), getScoreColor(), ProjectSecurityStatusGlobalSection(), VulnerabilityTrendGlobalSection(), buildTrendChart() (+17 more)
 
 ### Community 4 - "VulnerabilityPage.tsx"
 Cohesion: 0.06
-Nodes (57): react, Props, RemediationWorkflowSection(), PocTab, Props, VulnerabilityActionsSection(), Props, VulnerabilityDetailsSection() (+49 more)
+Nodes (57): @inertiajs/react, Props, RemediationWorkflowSection(), PocTab, Props, VulnerabilityActionsSection(), Props, VulnerabilityDetailsSection() (+49 more)
 
 ### Community 5 - "LayoutApp.tsx"
 Cohesion: 0.09
 Nodes (32): api, configuredBaseUrl, ActiveScanSection(), getStatusIcon(), getStatusIconClass(), getStatusLabel(), countAlertsBySeverity(), getAlerts() (+24 more)
 
 ### Community 8 - "ScanJob"
-Cohesion: 0.11
-Nodes (23): {closure#3}(), {closure#4}(), {closure#5}(), ScanJobController, ScanJob, {closure#1}(), {closure#11}(), {closure#2}() (+15 more)
+Cohesion: 0.12
+Nodes (22): {closure#4}(), {closure#5}(), ScanJobController, ScanJob, {closure#1}(), {closure#11}(), {closure#2}(), {closure#3}() (+14 more)
 
 ### Community 10 - "with"
 Cohesion: 0.10
@@ -146,21 +145,25 @@ Nodes (10): {closure#10}(), {closure#2}(), {closure#3}(), {closure#4}(), {closur
 Cohesion: 0.27
 Nodes (4): Vulnerability, {closure#1}(), {closure#2}(), evidenceVulnerability()
 
+### Community 13 - "app.tsx"
+Cohesion: 0.25
+Nodes (6): @fontsource-variable/geist@^5.3.1, material-symbols@^0.50.0, react-dom@^19.2.0, @fontsource-variable/geist, material-symbols, react-dom
+
 ### Community 14 - "compilerOptions"
 Cohesion: 0.12
 Nodes (15): compilerOptions, allowJs, esModuleInterop, forceConsistentCasingInFileNames, isolatedModules, jsx, module, moduleResolution (+7 more)
 
 ### Community 15 - "Target.php"
-Cohesion: 0.09
-Nodes (20): {closure#2}(), {closure#4}(), {closure#1}(), {closure#2}(), {closure#3}(), {closure#4}(), {closure#5}(), {closure#1}() (+12 more)
+Cohesion: 0.17
+Nodes (10): {closure#2}(), {closure#3}(), {closure#4}(), {closure#1}(), {closure#2}(), {closure#3}(), {closure#4}(), {closure#5}() (+2 more)
 
 ### Community 16 - "package.json"
-Cohesion: 0.15
-Nodes (12): geist@^1.10.0, @types/react-dom@^19.2.0, description, name, overrides, vite, private, $schema (+4 more)
+Cohesion: 0.14
+Nodes (17): description, name, optionalDependencies, @laravel/multiplex@^0.4.1, lightningcss-linux-x64-gnu@^1.29.1, @rollup/rollup-linux-x64-gnu@4.9.5, @tailwindcss/oxide-linux-x64-gnu@^4.0.1, overrides (+9 more)
 
-### Community 17 - "Controller"
-Cohesion: 0.20
-Nodes (3): LoginController, Controller, GlobalController
+### Community 17 - "ProjectSummarySection.tsx"
+Cohesion: 0.23
+Nodes (7): HeaderReportSection(), HeaderReportSectionProps, MaterialIcon(), RANGES, ProjectSummarySection(), ProjectSummarySectionProps, ReportProjectRow
 
 ### Community 18 - "scripts"
 Cohesion: 0.15
@@ -218,6 +221,10 @@ Nodes (8): $kind, method, order, queryParams, disabled, key, value, url
 Cohesion: 0.14
 Nodes (12): getRoleMeta(), RegisteredUserRow, RegisterPage(), RegisterPageProps, ROLE_OPTIONS, Auth, User, UserRole (+4 more)
 
+### Community 33 - "VulnerabilityController.php"
+Cohesion: 0.31
+Nodes (4): {closure#1}(), {closure#2}(), {closure#3}(), VulnerabilityController
+
 ### Community 34 - "Scan OWASP Top 10 (short).request.yaml"
 Cohesion: 0.25
 Nodes (7): $kind, method, order, queryParams, apikey, baseurl, url
@@ -262,55 +269,55 @@ Nodes (3): extra, laravel, dont-discover
 Cohesion: 0.17
 Nodes (14): ProfileFormSection(), ProfileFormSectionProps, ProfileHeaderSection(), ProfileHeaderSectionProps, Flag(), ProfileListSection(), ProfileListSectionProps, ScanProfileFormData (+6 more)
 
+### Community 61 - "Illuminate\Http\Request"
+Cohesion: 0.05
+Nodes (17): LoginController, Controller, GlobalController, NotificationController, RegisterController, ReportController, {closure#2}(), {closure#3}() (+9 more)
+
 ### Community 63 - "ReportPage.tsx"
-Cohesion: 0.15
-Nodes (16): GeneratedReportsSection(), GeneratedReportsSectionProps, HeaderReportSection(), HeaderReportSectionProps, MaterialIcon(), RANGES, ProjectSummarySection(), ProjectSummarySectionProps (+8 more)
+Cohesion: 0.30
+Nodes (9): GeneratedReportsSection(), GeneratedReportsSectionProps, buildProgressChart(), RemediationSection(), RemediationSectionProps, ProgressSeriesPoint, ReportArchiveItem, ReportPageProps (+1 more)
 
-### Community 64 - "Report"
-Cohesion: 0.31
-Nodes (3): Report, {closure#3}(), NotificationService
+### Community 64 - "management.ts"
+Cohesion: 0.33
+Nodes (7): TargetsListSectionProps, FilterTab, ManagementPageProps, ManagementPermissions, ScanProfileOption, TargetRow, TargetStatus
 
-### Community 65 - "Illuminate\Http\Request"
-Cohesion: 0.27
-Nodes (3): NotificationController, RegisterController, TargetController
+### Community 65 - "reviewVulnerability"
+Cohesion: 0.42
+Nodes (8): {closure#1}(), {closure#2}(), {closure#3}(), {closure#4}(), {closure#5}(), {closure#6}(), {closure#7}(), reviewVulnerability()
 
-### Community 66 - "optionalDependencies"
-Cohesion: 0.22
-Nodes (9): optionalDependencies, @laravel/multiplex@^0.4.1, lightningcss-linux-x64-gnu@^1.29.1, @rollup/rollup-linux-x64-gnu@4.9.5, @tailwindcss/oxide-linux-x64-gnu@^4.0.1, @laravel/multiplex, lightningcss-linux-x64-gnu, @rollup/rollup-linux-x64-gnu (+1 more)
+### Community 67 - "Logo"
+Cohesion: 0.53
+Nodes (3): FoxMark(), Logo(), LoginPage()
 
 ### Community 68 - "Target"
-Cohesion: 0.20
-Nodes (8): Target, approvalProfile(), {closure#1}(), {closure#2}(), {closure#3}(), {closure#4}(), {closure#5}(), {closure#7}()
+Cohesion: 0.23
+Nodes (9): {closure#1}(), Target, approvalProfile(), {closure#1}(), {closure#2}(), {closure#3}(), {closure#4}(), {closure#5}() (+1 more)
 
 ### Community 69 - "bootstrap/app.php"
-Cohesion: 0.28
-Nodes (3): {closure#1}(), {closure#2}(), {closure#3}()
-
-### Community 70 - "ScanProfile.php"
-Cohesion: 0.19
-Nodes (5): {closure#1}(), ScanProfileController, {closure#1}(), {closure#2}(), ScanProfile
+Cohesion: 0.14
+Nodes (4): HandleInertiaRequests, {closure#1}(), {closure#2}(), {closure#3}()
 
 ### Community 73 - "dependencies"
 Cohesion: 0.11
-Nodes (19): dependencies, axios@^1.22.0, concurrently@^10.0.3, @fontsource-variable/geist@^5.3.1, @inertiajs/react@^3.0.0, material-symbols@^0.50.0, react@^19.2.0, tailwindcss@^4.0.0 (+11 more)
+Nodes (19): dependencies, axios@^1.22.0, concurrently@^10.0.3, geist@^1.10.0, @inertiajs/react@^3.0.0, react@^19.2.0, tailwindcss@^4.0.0, @types/react@^19.2.0 (+11 more)
 
 ## Knowledge Gaps
-- **29 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **26 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `react` connect `VulnerabilityPage.tsx` to `ManagementPage.tsx`, `RegisterPage.tsx`, `GlobalPage.tsx`, `LayoutApp.tsx`, `dependencies`, `package.json`, `ScanProfilePage.tsx`, `ReportPage.tsx`?**
+- **Why does `react` connect `ManagementPage.tsx` to `RegisterPage.tsx`, `LayoutApp.tsx`, `GlobalPage.tsx`, `VulnerabilityPage.tsx`, `LayoutApp.tsx`, `Logo`, `dependencies`, `app.tsx`, `package.json`, `ProjectSummarySection.tsx`, `ScanProfilePage.tsx`, `ReportPage.tsx`?**
   _High betweenness centrality (0.052) - this node is a cross-community bridge._
 - **Are the 2 inferred relationships involving `Target` (e.g. with `{closure#5}()` and `reviewVulnerability()`) actually correct?**
   _`Target` has 2 INFERRED edges - model-reasoned connections that need verification._
-- **Should `Illuminate\Database\Schema\Blueprint` be split into smaller, more focused modules?**
-  _Cohesion score 0.05706214689265537 - nodes in this community are weakly interconnected._
-- **Why does `@inertiajs/react` connect `GlobalPage.tsx` to `ManagementPage.tsx`, `RegisterPage.tsx`, `VulnerabilityPage.tsx`, `LayoutApp.tsx`, `dependencies`, `package.json`, `ScanProfilePage.tsx`, `ReportPage.tsx`?**
+- **Should `LayoutApp.tsx` be split into smaller, more focused modules?**
+  _Cohesion score 0.1111111111111111 - nodes in this community are weakly interconnected._
+- **Why does `@inertiajs/react` connect `VulnerabilityPage.tsx` to `management.ts`, `LayoutApp.tsx`, `ManagementPage.tsx`, `GlobalPage.tsx`, `RegisterPage.tsx`, `LayoutApp.tsx`, `Logo`, `dependencies`, `app.tsx`, `package.json`, `ProjectSummarySection.tsx`, `ScanProfilePage.tsx`, `ReportPage.tsx`?**
   _High betweenness centrality (0.038) - this node is a cross-community bridge._
+- **Should `Illuminate\Database\Schema\Blueprint` be split into smaller, more focused modules?**
+  _Cohesion score 0.052884615384615384 - nodes in this community are weakly interconnected._
+- **Why does `User` connect `User` to `Target`, `DatabaseSeeder.php`, `PentestDataSeeder`, `PentestDataSeeder.php`, `ScanJob`, `EvidenceNotificationTest.php`, `Illuminate\Http\Request`, `Illuminate\Database\Eloquent\Relations\BelongsTo`?**
+  _High betweenness centrality (0.018) - this node is a cross-community bridge._
 - **Should `GlobalPage.tsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.05273937532002048 - nodes in this community are weakly interconnected._
-- **Why does `User` connect `User` to `Report`, `Illuminate\Http\Request`, `Target`, `ScanProfile.php`, `DatabaseSeeder.php`, `PentestDataSeeder`, `PentestDataSeeder.php`, `ScanJob`, `EvidenceNotificationTest.php`, `Illuminate\Database\Eloquent\Relations\BelongsTo`?**
-  _High betweenness centrality (0.019) - this node is a cross-community bridge._
-- **Should `VulnerabilityPage.tsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.06101914962674456 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.11363636363636363 - nodes in this community are weakly interconnected._

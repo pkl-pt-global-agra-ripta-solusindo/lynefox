@@ -9,7 +9,6 @@ function approvalProfile(): ScanProfile
 {
     return ScanProfile::create([
         'name' => 'Approval Profile',
-        'zap_scan_policy' => 'Default Policy',
         'spider_enabled' => true,
         'active_scan_enabled' => false,
         'max_duration_minutes' => 10,

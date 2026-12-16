@@ -37,7 +37,6 @@ function evidenceVulnerability(): Vulnerability
 
     $profile = ScanProfile::create([
         'name' => 'Evidence Profile',
-        'zap_scan_policy' => 'Default Policy',
         'spider_enabled' => true,
         'active_scan_enabled' => false,
         'max_duration_minutes' => 10,
