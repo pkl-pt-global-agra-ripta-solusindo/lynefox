@@ -7,6 +7,7 @@ interface RegisteredUserRow {
     name: string;
     email: string;
     role: UserRole;
+    avatar: string | null;
     createdAtFormatted: string;
 }
 
@@ -58,14 +59,7 @@ export default function RegisterPage({ users }: RegisterPageProps) {
     const { props } = usePage<{ flash?: { success?: string | null } }>();
     const successMessage = props.flash?.success ?? null;
 
-    const {
-        data,
-        setData,
-        post,
-        processing,
-        errors,
-        reset,
-    } = useForm({
+    const { data, setData, post, processing, errors, reset } = useForm({
         name: '',
         email: '',
         role: 'admin_checker' as UserRole,
@@ -94,6 +88,16 @@ export default function RegisterPage({ users }: RegisterPageProps) {
         router.delete(`/register/${user.id}`, { preserveScroll: true });
     };
 
+    const handleDeleteAvatar = (user: RegisteredUserRow) => {
+        if (!window.confirm(`Remove profile photo for ${user.name}?`)) {
+            return;
+        }
+
+        router.delete(`/register/${user.id}/avatar`, {
+            preserveScroll: true,
+        });
+    };
+
     return (
         <div className="flex w-full flex-col space-y-8 pb-16">
             <Head title="Register Account" />
@@ -103,8 +107,6 @@ export default function RegisterPage({ users }: RegisterPageProps) {
                 <h1 className="text-2xl font-bold tracking-tight text-[#fafafa] lg:text-3xl">
                     Account Registration &amp; Role Provisioning
                 </h1>
-
-
             </div>
 
             {/* Register Form Card */}
@@ -193,10 +195,7 @@ export default function RegisterPage({ users }: RegisterPageProps) {
                             <select
                                 value={data.role}
                                 onChange={(e) =>
-                                    setData(
-                                        'role',
-                                        e.target.value as UserRole,
-                                    )
+                                    setData('role', e.target.value as UserRole)
                                 }
                                 className="h-11 w-full cursor-pointer appearance-none rounded-lg bg-[#09090b] px-4 pr-10 text-sm text-[#fafafa] transition-colors outline-none focus:bg-[#18181b] focus:ring-1 focus:ring-[#38bdf8]"
                             >
@@ -347,9 +346,7 @@ export default function RegisterPage({ users }: RegisterPageProps) {
                                 <th className="px-6 py-3 text-right">
                                     Created At
                                 </th>
-                                <th className="px-6 py-3 text-right">
-                                    Action
-                                </th>
+                                <th className="px-6 py-3 text-right">Action</th>
                             </tr>
                         </thead>
 
@@ -382,9 +379,17 @@ export default function RegisterPage({ users }: RegisterPageProps) {
                                         >
                                             <td className="px-6 py-4">
                                                 <div className="flex items-center gap-3">
-                                                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#1e1e22] text-xs font-bold text-[#fafafa]">
-                                                        {initial}
-                                                    </div>
+                                                    {user.avatar ? (
+                                                        <img
+                                                            src={user.avatar}
+                                                            alt={`${user.name} profile photo`}
+                                                            className="h-8 w-8 shrink-0 rounded-full border border-white/10 object-cover"
+                                                        />
+                                                    ) : (
+                                                        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#1e1e22] text-xs font-bold text-[#fafafa]">
+                                                            {initial}
+                                                        </div>
+                                                    )}
                                                     <span className="text-sm font-medium text-[#fafafa]">
                                                         {user.name}
                                                     </span>
@@ -405,19 +410,40 @@ export default function RegisterPage({ users }: RegisterPageProps) {
                                                 {user.createdAtFormatted}
                                             </td>
                                             <td className="px-6 py-4 text-right">
-                                                <button
-                                                    type="button"
-                                                    onClick={() =>
-                                                        handleDelete(user)
-                                                    }
-                                                    className="inline-flex cursor-pointer items-center gap-1 rounded-md px-2 py-1 text-[11px] text-[#71717a] transition-colors hover:bg-red-500/10 hover:text-red-400"
-                                                    title="Delete account"
-                                                >
-                                                    <span className="material-symbols-outlined text-[15px]">
-                                                        delete
-                                                    </span>
-                                                    Delete
-                                                </button>
+                                                <div className="inline-flex items-center justify-end gap-1">
+                                                    {user.avatar &&
+                                                        user.role !==
+                                                            'admin_master' && (
+                                                            <button
+                                                                type="button"
+                                                                onClick={() =>
+                                                                    handleDeleteAvatar(
+                                                                        user,
+                                                                    )
+                                                                }
+                                                                className="inline-flex cursor-pointer items-center gap-1 rounded-md px-2 py-1 text-[11px] text-[#71717a] transition-colors hover:bg-amber-500/10 hover:text-amber-300"
+                                                                title="Remove profile photo"
+                                                            >
+                                                                <span className="material-symbols-outlined text-[15px]">
+                                                                    hide_image
+                                                                </span>
+                                                                Remove Photo
+                                                            </button>
+                                                        )}
+                                                    <button
+                                                        type="button"
+                                                        onClick={() =>
+                                                            handleDelete(user)
+                                                        }
+                                                        className="inline-flex cursor-pointer items-center gap-1 rounded-md px-2 py-1 text-[11px] text-[#71717a] transition-colors hover:bg-red-500/10 hover:text-red-400"
+                                                        title="Delete account"
+                                                    >
+                                                        <span className="material-symbols-outlined text-[15px]">
+                                                            delete
+                                                        </span>
+                                                        Delete
+                                                    </button>
+                                                </div>
                                             </td>
                                         </tr>
                                     );

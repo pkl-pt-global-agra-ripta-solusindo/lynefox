@@ -29,6 +29,7 @@ class RegisterController extends Controller
                 'name' => $user->name,
                 'email' => $user->email,
                 'role' => $user->role,
+                'avatar' => $user->avatar,
                 'createdAtFormatted' => $user->created_at?->format('d M Y, H:i T') ?? 'N/A',
             ])
             ->values()

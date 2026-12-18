@@ -12,6 +12,7 @@ interface AuthUser {
     name: string;
     email: string;
     role?: UserRole;
+    avatar?: string | null;
 }
 
 interface InboxNotification {
@@ -82,6 +83,7 @@ const NAV_ITEMS: NavItem[] = [
         icon: 'manage_accounts',
         roles: ['admin_master'],
     },
+    { label: 'Profile', href: '/profile', icon: 'account_circle' },
 ];
 
 const PAGE_META: Record<string, { title: string; subtitle: string }> = {
@@ -128,6 +130,10 @@ const PAGE_META: Record<string, { title: string; subtitle: string }> = {
     '/register': {
         title: 'Account Provisioning',
         subtitle: 'Administrator-driven account and role management.',
+    },
+    '/profile': {
+        title: 'My Profile',
+        subtitle: 'Manage your account details and profile photo.',
     },
 };
 
@@ -620,18 +626,32 @@ export default function LayoutApp({ children, title }: LayoutAppProps) {
 
                         {/* User */}
                         <div className="flex items-center gap-3 border-l border-white/10 pl-3 sm:pl-4">
-                            <div className="hidden text-right sm:block">
-                                <div className="text-xs leading-tight font-semibold text-[#fafafa]">
-                                    {userName}
+                            <Link
+                                href="/profile"
+                                className="flex items-center gap-3"
+                                title="My profile"
+                            >
+                                <div className="hidden text-right sm:block">
+                                    <div className="text-xs leading-tight font-semibold text-[#fafafa]">
+                                        {userName}
+                                    </div>
+                                    <div className="mt-1 text-[10px] leading-tight text-[#71717a]">
+                                        {userEmail}
+                                    </div>
                                 </div>
-                                <div className="mt-1 text-[10px] leading-tight text-[#71717a]">
-                                    {userEmail}
-                                </div>
-                            </div>
 
-                            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-[#0066ff] to-[#38bdf8] text-xs font-bold text-white">
-                                {userInitial}
-                            </div>
+                                {authUser?.avatar ? (
+                                    <img
+                                        src={authUser.avatar}
+                                        alt={`${userName} profile photo`}
+                                        className="h-9 w-9 rounded-full border border-white/10 object-cover"
+                                    />
+                                ) : (
+                                    <div className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-[#0066ff] to-[#38bdf8] text-xs font-bold text-white">
+                                        {userInitial}
+                                    </div>
+                                )}
+                            </Link>
 
                             <button
                                 type="button"

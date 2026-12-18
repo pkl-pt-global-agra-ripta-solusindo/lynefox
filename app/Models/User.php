@@ -6,12 +6,14 @@ namespace App\Models;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Storage;
 
 /**
  * @property int $id
@@ -20,20 +22,29 @@ use Illuminate\Support\Carbon;
  * @property Carbon|null $email_verified_at
  * @property string $password
  * @property string $role
+ * @property string|null $avatar_path
  * @property string|null $remember_token
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
+ * @property-read string|null $avatar
  * @property-read Collection<int, Target> $createdTargets
  * @property-read Collection<int, Vulnerability> $approvedVulnerabilities
  * @property-read Collection<int, VulnerabilityReview> $vulnerabilityReviews
  * @property-read Collection<int, Report> $generatedReports
  */
 #[Fillable(['name', 'email', 'password', 'role'])]
-#[Hidden(['password', 'remember_token'])]
+#[Hidden(['password', 'remember_token', 'avatar_path'])]
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
+
+    /**
+     * Public URL of the uploaded avatar, appended to every serialization.
+     *
+     * @var list<string>
+     */
+    protected $appends = ['avatar'];
 
     public const ROLE_CHECKER = 'admin_checker';
 
@@ -92,5 +103,17 @@ class User extends Authenticatable
     public function systemNotifications(): HasMany
     {
         return $this->hasMany(SystemNotification::class);
+    }
+
+    /**
+     * Relative URL of the profile photo, so the same build works on any host.
+     */
+    protected function avatar(): Attribute
+    {
+        return Attribute::make(
+            get: fn (): ?string => $this->avatar_path
+                ? Storage::disk('public')->url($this->avatar_path)
+                : null,
+        );
     }
 }
