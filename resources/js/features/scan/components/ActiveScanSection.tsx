@@ -1,4 +1,5 @@
 import { Link } from '@inertiajs/react';
+import ScanStageFlow from './ScanStageFlow';
 import { ActiveScanSectionProps } from '../type/scan';
 
 function getStatusLabel(
@@ -108,7 +109,7 @@ function ActiveScanSection({
           : [];
 
     return (
-        <section className="flex h-full flex-col gap-6 rounded-xl border border-white/5 bg-[#121216] p-6 shadow-sm">
+        <section className="flex h-full flex-col gap-4 rounded-xl border border-white/5 bg-[#121216] p-5 shadow-sm">
             <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
                     <span
@@ -131,7 +132,7 @@ function ActiveScanSection({
 
             {activeScan ? (
                 <>
-                    <div className="flex flex-col gap-1 rounded-lg bg-[#0f0f12] p-3.5 font-mono">
+                    <div className="flex flex-col gap-1 rounded-lg bg-[#0f0f12] p-2.5 font-mono">
                         <div className="flex items-center justify-between gap-2 text-xs">
                             <span className="truncate font-semibold text-[#fafafa]">
                                 {activeScan.targetUrl}
@@ -147,58 +148,54 @@ function ActiveScanSection({
                     </div>
 
                     <div className="flex flex-col gap-2">
-                        <div className="flex items-baseline justify-between">
-                            <span className="text-xs font-medium tracking-wider text-[#a1a1aa] uppercase">
-                                Audit Execution
-                            </span>
-                            <span className="text-2xl font-bold text-[#fafafa]">
-                                {activeScan.progress}
-                                <span className="text-xs font-normal text-[#38bdf8]">
+                        <div className="flex items-end justify-between gap-3">
+                            <div className="flex flex-col">
+                                <span className="text-xs font-medium tracking-wider text-[#a1a1aa] uppercase">
+                                    Audit Execution
+                                </span>
+                                <div className="mt-0.5 flex flex-wrap items-center gap-2 font-mono text-[11px] text-[#71717a]">
+                                    <span className="flex items-center gap-1.5">
+                                        <span className="material-symbols-outlined text-[14px]">
+                                            schedule
+                                        </span>
+                                        {activeScan.elapsedText}
+                                    </span>
+                                    <span className="text-[#3f3f46]">•</span>
+                                    <span>Job #{activeScan.id}</span>
+                                </div>
+                            </div>
+                            <div className="flex items-baseline gap-0.5">
+                                <span className="text-2xl font-bold tracking-tight text-[#fafafa] tabular-nums">
+                                    {activeScan.progress}
+                                </span>
+                                <span className="text-xs font-semibold text-[#38bdf8]">
                                     %
                                 </span>
-                            </span>
-                        </div>
-                        <div className="h-2.5 w-full overflow-hidden rounded-full bg-[#09090b] p-0.5">
-                            <div
-                                className="h-full rounded-full bg-[#38bdf8] shadow-sm transition-all duration-500"
-                                style={{
-                                    width: `${Math.min(100, Math.max(0, activeScan.progress))}%`,
-                                }}
-                            />
-                        </div>
-                        <div className="flex items-center justify-between pt-1 font-mono text-xs text-[#a1a1aa]">
-                            <div className="flex items-center gap-1.5">
-                                <span className="material-symbols-outlined text-[15px] text-[#a1a1aa]">
-                                    schedule
-                                </span>
-                                <span>Elapsed: {activeScan.elapsedText}</span>
                             </div>
-                            <span>
-                                Job ID:{' '}
-                                <strong className="font-semibold text-[#fafafa]">
-                                    #{activeScan.id}
-                                </strong>
-                            </span>
                         </div>
+                        <ScanStageFlow
+                            progress={activeScan.progress}
+                            status={activeScan.status}
+                        />
                     </div>
 
-                    <div className="flex flex-col gap-2 pt-1">
+                    <div className="flex flex-col gap-1.5">
                         <span className="text-xs font-medium tracking-wider text-[#a1a1aa] uppercase">
                             Realtime Discovered Findings
                         </span>
-                        <div className="grid grid-cols-2 gap-2 xl:grid-cols-4">
+                        <div className="grid grid-cols-4 gap-1.5">
                             {summaryCards.map((card) => (
                                 <div
                                     key={card.label}
-                                    className="flex flex-col rounded-lg bg-[#0f0f12] p-3"
+                                    className="flex flex-col rounded-lg bg-[#0f0f12] p-2"
                                 >
                                     <span
-                                        className={`font-mono text-[11px] tracking-wider uppercase ${card.colorClass}`}
+                                        className={`font-mono text-[9px] tracking-wider uppercase ${card.colorClass}`}
                                     >
                                         {card.label}
                                     </span>
-                                    <div className="mt-1 flex items-baseline gap-1.5">
-                                        <span className="text-xl font-bold text-[#fafafa]">
+                                    <div className="mt-0.5 flex items-baseline gap-1.5">
+                                        <span className="text-base font-bold text-[#fafafa]">
                                             {card.value}
                                         </span>
                                     </div>
@@ -207,7 +204,7 @@ function ActiveScanSection({
                         </div>
                     </div>
 
-                    <div className="flex flex-col gap-1.5 rounded-lg bg-[#09090b] p-3 font-mono text-[11px] text-[#a1a1aa]/80">
+                    <div className="flex flex-col gap-1 rounded-lg bg-[#09090b] p-2.5 font-mono text-[10px] text-[#a1a1aa]/80">
                         <div className="flex items-center justify-between pb-1 text-[#71717a]">
                             <span>SCAN JOB TAIL</span>
                             <span className="material-symbols-outlined text-[14px] text-[#71717a]">
@@ -232,14 +229,14 @@ function ActiveScanSection({
                         )}
                     </div>
 
-                    <div className="mt-auto grid grid-cols-2 gap-3 pt-2">
+                    <div className="mt-auto grid grid-cols-2 gap-2 pt-1">
                         <button
                             type="button"
                             disabled={updatingStatus}
                             onClick={() =>
                                 onUpdateStatus(isPaused ? 'running' : 'paused')
                             }
-                            className="flex cursor-pointer items-center justify-center gap-1.5 rounded-lg bg-[#18181b] px-3 py-2.5 text-xs font-semibold text-[#fafafa] shadow-sm transition-all hover:bg-[#1e1e22] disabled:opacity-60"
+                            className="flex cursor-pointer items-center justify-center gap-1.5 rounded-lg bg-[#18181b] px-3 py-2 text-xs font-semibold text-[#fafafa] shadow-sm transition-all hover:bg-[#1e1e22] disabled:opacity-60"
                         >
                             <span className="material-symbols-outlined text-[16px]">
                                 {isPaused ? 'play_arrow' : 'pause'}
@@ -252,7 +249,7 @@ function ActiveScanSection({
                             type="button"
                             disabled={updatingStatus}
                             onClick={() => onUpdateStatus('stopped')}
-                            className="flex cursor-pointer items-center justify-center gap-1.5 rounded-lg bg-[#3b1111] px-3 py-2.5 text-xs font-semibold text-[#fca5a5] shadow-sm transition-all hover:bg-[#3b1111]/80 disabled:opacity-60"
+                            className="flex cursor-pointer items-center justify-center gap-1.5 rounded-lg bg-[#3b1111] px-3 py-2 text-xs font-semibold text-[#fca5a5] shadow-sm transition-all hover:bg-[#3b1111]/80 disabled:opacity-60"
                         >
                             <span className="material-symbols-outlined text-[16px]">
                                 stop_circle
@@ -263,7 +260,7 @@ function ActiveScanSection({
                 </>
             ) : shownCompleted ? (
                 <>
-                    <div className="flex flex-col gap-1 rounded-lg bg-[#0f0f12] p-3.5 font-mono">
+                    <div className="flex flex-col gap-1 rounded-lg bg-[#0f0f12] p-2.5 font-mono">
                         <div className="flex items-center justify-between gap-2 text-xs">
                             <span className="truncate font-semibold text-[#fafafa]">
                                 {shownCompleted.targetUrl}
@@ -279,55 +276,56 @@ function ActiveScanSection({
                     </div>
 
                     <div className="flex flex-col gap-2">
-                        <div className="flex items-baseline justify-between">
-                            <span className="text-xs font-medium tracking-wider text-[#a1a1aa] uppercase">
-                                Audit Execution
-                            </span>
-                            <span className="text-2xl font-bold text-[#34d399]">
-                                {shownCompleted.progress ?? 100}
-                                <span className="text-xs font-normal text-[#34d399]/80">
+                        <div className="flex items-end justify-between gap-3">
+                            <div className="flex flex-col">
+                                <span className="text-xs font-medium tracking-wider text-[#a1a1aa] uppercase">
+                                    Audit Execution
+                                </span>
+                                <div className="mt-0.5 flex flex-wrap items-center gap-2 font-mono text-[11px] text-[#71717a]">
+                                    <span className="flex items-center gap-1.5">
+                                        <span className="material-symbols-outlined text-[14px]">
+                                            schedule
+                                        </span>
+                                        Finished{' '}
+                                        {shownCompleted.finishedAtHuman}
+                                    </span>
+                                    <span className="text-[#3f3f46]">•</span>
+                                    <span>Job #{shownCompleted.id}</span>
+                                </div>
+                            </div>
+                            <div className="flex items-baseline gap-0.5">
+                                <span className="text-2xl font-bold tracking-tight text-[#34d399] tabular-nums">
+                                    {shownCompleted.progress ?? 100}
+                                </span>
+                                <span className="text-xs font-semibold text-[#34d399]/80">
                                     %
                                 </span>
-                            </span>
+                            </div>
                         </div>
-                        <div className="h-2.5 w-full overflow-hidden rounded-full bg-[#09090b] p-0.5">
-                            <div
-                                className="h-full rounded-full bg-[#34d399] shadow-sm transition-all duration-500"
-                                style={{
-                                    width: `${shownCompleted.progress ?? 100}%`,
-                                }}
-                            />
-                        </div>
-                        <div className="flex items-center justify-between pt-1 font-mono text-xs text-[#a1a1aa]">
-                            <span>
-                                Finished {shownCompleted.finishedAtHuman}
-                            </span>
-                            <span>
-                                Job ID:{' '}
-                                <strong className="font-semibold text-[#fafafa]">
-                                    #{shownCompleted.id}
-                                </strong>
-                            </span>
-                        </div>
+                        <ScanStageFlow
+                            progress={shownCompleted.progress ?? 100}
+                            status="completed"
+                            completed
+                        />
                     </div>
 
-                    <div className="flex flex-col gap-2 pt-1">
+                    <div className="flex flex-col gap-1.5">
                         <span className="text-xs font-medium tracking-wider text-[#a1a1aa] uppercase">
                             Discovered Findings Summary
                         </span>
-                        <div className="grid grid-cols-2 gap-2 xl:grid-cols-4">
+                        <div className="grid grid-cols-4 gap-1.5">
                             {summaryCards.map((card) => (
                                 <div
                                     key={card.label}
-                                    className="flex flex-col rounded-lg bg-[#0f0f12] p-3"
+                                    className="flex flex-col rounded-lg bg-[#0f0f12] p-2"
                                 >
                                     <span
-                                        className={`font-mono text-[11px] tracking-wider uppercase ${card.colorClass}`}
+                                        className={`font-mono text-[9px] tracking-wider uppercase ${card.colorClass}`}
                                     >
                                         {card.label}
                                     </span>
-                                    <div className="mt-1 flex items-baseline gap-1.5">
-                                        <span className="text-xl font-bold text-[#fafafa]">
+                                    <div className="mt-0.5 flex items-baseline gap-1.5">
+                                        <span className="text-base font-bold text-[#fafafa]">
                                             {card.value}
                                         </span>
                                     </div>
@@ -336,10 +334,10 @@ function ActiveScanSection({
                         </div>
                     </div>
 
-                    <div className="mt-auto flex items-center gap-3 pt-1">
+                    <div className="mt-auto flex items-center gap-2 pt-1">
                         <Link
                             href={`/vulnerability?target_id=${shownCompleted.targetId}&scan_job_id=${shownCompleted.id}`}
-                            className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-[#38bdf8] px-4 py-2.5 text-xs font-semibold text-[#00113f] shadow-sm transition-all hover:bg-[#38bdf8]/90"
+                            className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-[#38bdf8] px-4 py-2 text-xs font-semibold text-[#00113f] shadow-sm transition-all hover:bg-[#38bdf8]/90"
                         >
                             <span className="material-symbols-outlined text-[16px]">
                                 bug_report
@@ -350,7 +348,7 @@ function ActiveScanSection({
                             <button
                                 type="button"
                                 onClick={onDismissCompleted}
-                                className="cursor-pointer rounded-lg bg-[#18181b] px-3 py-2.5 text-xs font-semibold text-[#a1a1aa] transition-colors hover:bg-[#1e1e22] hover:text-[#fafafa]"
+                                className="cursor-pointer rounded-lg bg-[#18181b] px-3 py-2 text-xs font-semibold text-[#a1a1aa] transition-colors hover:bg-[#1e1e22] hover:text-[#fafafa]"
                             >
                                 Dismiss
                             </button>
