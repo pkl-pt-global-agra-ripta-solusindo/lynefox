@@ -70,7 +70,6 @@ export default function ProjectSummarySection({
                     <h2 className="text-base font-bold tracking-tight text-[#fafafa]">
                         Project Summary &amp; Remediation Status
                     </h2>
-
                 </div>
 
                 <div className="flex items-center gap-3 print:hidden">

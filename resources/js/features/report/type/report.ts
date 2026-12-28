@@ -1,4 +1,3 @@
-
 export interface ReportProjectRow {
     id: number;
     name: string;

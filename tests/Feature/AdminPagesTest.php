@@ -84,3 +84,14 @@ test('admin pages load real seeded data from controllers', function () {
             ->has('reports', 1)
         );
 });
+
+test('malware page renders for authenticated users', function () {
+    $this->actingAs(User::factory()->create())
+        ->get('/malware')
+        ->assertOk()
+        ->assertInertia(fn (Assert $page) => $page
+            ->component('Admin/MalwarePage')
+        );
+
+    $this->get('/malwares')->assertOk();
+});

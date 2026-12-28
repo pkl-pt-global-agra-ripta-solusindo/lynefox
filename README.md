@@ -16,13 +16,13 @@ LyneFox is an internal penetration-testing management platform. It registers and
 
 ## Tech Stack
 
-| Layer | Technology |
-|-------|------------|
-| Backend | PHP 8.3+, Laravel 13, Inertia 3 |
-| Frontend | React 19, TypeScript, Tailwind CSS 4, Vite |
-| UI | Geist font, Material Symbols, dark cybersecurity theme |
-| Database | MySQL (production), SQLite (tests) |
-| Scanner | OWASP ZAP REST API |
+| Layer    | Technology                                             |
+| -------- | ------------------------------------------------------ |
+| Backend  | PHP 8.3+, Laravel 13, Inertia 3                        |
+| Frontend | React 19, TypeScript, Tailwind CSS 4, Vite             |
+| UI       | Geist font, Material Symbols, dark cybersecurity theme |
+| Database | MySQL (production), SQLite (tests)                     |
+| Scanner  | OWASP ZAP REST API                                     |
 
 ## Quick Start (Development)
 
@@ -87,11 +87,11 @@ The ZAP endpoint is read through `config('services.zap.*')`. Changing `ZAP_URL` 
 
 ## Roles
 
-| Role | Can do |
-|------|--------|
-| **Master Admin** | Everything, including account provisioning and revocation |
-| **Approver** | Validate targets, approve/reject remediation, generate reports |
-| **Checker** | Register targets, start scans, triage findings, submit remediation + evidence |
+| Role             | Can do                                                                        |
+| ---------------- | ----------------------------------------------------------------------------- |
+| **Master Admin** | Everything, including account provisioning and revocation                     |
+| **Approver**     | Validate targets, approve/reject remediation, generate reports                |
+| **Checker**      | Register targets, start scans, triage findings, submit remediation + evidence |
 
 Accounts are provisioned by a Master Admin on the **Accounts** page. Public self-registration is disabled.
 

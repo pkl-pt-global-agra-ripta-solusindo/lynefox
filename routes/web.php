@@ -13,6 +13,7 @@ use App\Http\Controllers\TargetController;
 use App\Http\Controllers\VulnerabilityController;
 use App\Http\Controllers\VulnerabilityReviewController;
 use Illuminate\Support\Facades\Route;
+use Inertia\Inertia;
 
 // Guest: hanya untuk pengguna yang belum login
 Route::middleware('guest')->group(function () {
@@ -29,6 +30,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/management', [TargetController::class, 'index'])->name('management');
     Route::get('/scan', [ScanJobController::class, 'index'])->name('scan');
     Route::get('/vulnerability', [VulnerabilityController::class, 'index'])->name('vulnerability');
+    Route::get('/malware', fn () => Inertia::render('Admin/MalwarePage'))->name('malware');
+    Route::get('/malwares', fn () => Inertia::render('Admin/MalwarePage'))->name('malwares.index');
     Route::get('/report', [ReportController::class, 'index'])->name('report');
 
     Route::get('/register', [RegisterController::class, 'index'])->name('register');
@@ -39,6 +42,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::post('/profile/avatar', [ProfileController::class, 'updateAvatar'])->name('profile.avatar.update');
+    Route::delete('/profile/avatar', [ProfileController::class, 'destroyOwnAvatar'])->name('profile.avatar.destroy');
 
     Route::post('/notifications/{notification}/read', [NotificationController::class, 'markRead'])->name('notifications.read');
     Route::post('/notifications/read-all', [NotificationController::class, 'markAllRead'])->name('notifications.read-all');

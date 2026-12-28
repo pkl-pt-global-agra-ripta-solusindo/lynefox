@@ -260,7 +260,7 @@ export default function RemediationSection({
 
                     <div className="flex items-center gap-3 text-xs">
                         <span className="flex items-center gap-1.5">
-                            <span/>
+                            <span />
                             <span className="text-[11px] text-[#38bdf8]">
                                 Mitigated
                             </span>

@@ -4,11 +4,11 @@ LyneFox integrates with OWASP ZAP over its REST API. The integration is delibera
 
 ## Configuration Contract
 
-| Variable | Purpose | Example |
-|----------|---------|---------|
-| `ZAP_URL` | Base URL of the ZAP API | `http://127.0.0.1:8080` |
-| `ZAP_API_KEY` | ZAP API key (`apikey` param) | `changeme` |
-| `ZAP_TIMEOUT` | Outbound HTTP timeout (seconds) | `120` |
+| Variable      | Purpose                         | Example                 |
+| ------------- | ------------------------------- | ----------------------- |
+| `ZAP_URL`     | Base URL of the ZAP API         | `http://127.0.0.1:8080` |
+| `ZAP_API_KEY` | ZAP API key (`apikey` param)    | `changeme`              |
+| `ZAP_TIMEOUT` | Outbound HTTP timeout (seconds) | `120`                   |
 
 These are read exclusively through `config('services.zap.*')`:
 
@@ -47,12 +47,12 @@ sequenceDiagram
 
 ## Endpoint Usage
 
-| Operation | ZAP Endpoint | Called from |
-|-----------|--------------|-------------|
-| Start spider | `/JSON/spider/action/scan/` | `TargetController` (addtask) |
-| Spider status | `/JSON/spider/view/status/` | `ScanJobController::syncProgress` |
-| Pause / resume / stop | `/JSON/spider/action/{pause,resume,stop}/` | `ScanJobController::updateStatus` |
-| Fetch alerts | `/JSON/core/view/alerts/` | `ScanJobController::syncVulnerabilities` |
+| Operation             | ZAP Endpoint                               | Called from                              |
+| --------------------- | ------------------------------------------ | ---------------------------------------- |
+| Start spider          | `/JSON/spider/action/scan/`                | `TargetController` (addtask)             |
+| Spider status         | `/JSON/spider/view/status/`                | `ScanJobController::syncProgress`        |
+| Pause / resume / stop | `/JSON/spider/action/{pause,resume,stop}/` | `ScanJobController::updateStatus`        |
+| Fetch alerts          | `/JSON/core/view/alerts/`                  | `ScanJobController::syncVulnerabilities` |
 
 ## Fingerprint & Deduplication
 

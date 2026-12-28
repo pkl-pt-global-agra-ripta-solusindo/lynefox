@@ -159,6 +159,23 @@ test('profile photo rejects non-images and files over the php limit', function (
         ->and($user->refresh()->avatar_path)->toBeNull();
 });
 
+test('an admin can remove their own profile photo', function () {
+    Storage::fake('public');
+
+    $user = User::factory()->create(['role' => User::ROLE_CHECKER]);
+    Storage::disk('public')->put('avatars/own.png', 'photo');
+    $user->avatar_path = 'avatars/own.png';
+    $user->save();
+
+    $this->actingAs($user)
+        ->delete(route('profile.avatar.destroy'))
+        ->assertRedirect()
+        ->assertSessionHas('success');
+
+    expect($user->refresh()->avatar_path)->toBeNull();
+    Storage::disk('public')->assertMissing('avatars/own.png');
+});
+
 test('a master can remove a subordinate photo but cannot replace it', function () {
     Storage::fake('public');
 

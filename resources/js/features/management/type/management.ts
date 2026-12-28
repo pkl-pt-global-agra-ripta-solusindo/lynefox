@@ -1,4 +1,3 @@
-
 export type TargetStatus = 'verified' | 'pending' | 'unverified';
 
 export type FilterTab = 'all' | 'verified' | 'action';

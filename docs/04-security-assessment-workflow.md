@@ -22,11 +22,11 @@ flowchart TD
 
 A checker submits:
 
-| Field | Notes |
-|-------|-------|
-| Name | Human-readable asset name |
-| URL | Root URL that ZAP will scan |
-| Type | `web` or `api` |
+| Field       | Notes                         |
+| ----------- | ----------------------------- |
+| Name        | Human-readable asset name     |
+| URL         | Root URL that ZAP will scan   |
+| Type        | `web` or `api`                |
 | Environment | `production`, `staging`, etc. |
 
 The target starts **unverified**. A notification is sent to approvers and masters.
@@ -121,8 +121,8 @@ flowchart TD
 
 ## Scan Profiles
 
-| Profile | Spider | Active scan | Default duration | Use case |
-|---------|:------:|:-----------:|:----------------:|----------|
-| OWASP Top 10 | yes | yes | 30 min | Standard web assessment |
-| API Deep Scan | no | yes | 60 min | API endpoints |
-| Passive Only | yes | no | 15 min | Safe recon / production read-only |
+| Profile       | Spider | Active scan | Default duration | Use case                          |
+| ------------- | :----: | :---------: | :--------------: | --------------------------------- |
+| OWASP Top 10  |  yes   |     yes     |      30 min      | Standard web assessment           |
+| API Deep Scan |   no   |     yes     |      60 min      | API endpoints                     |
+| Passive Only  |  yes   |     no      |      15 min      | Safe recon / production read-only |

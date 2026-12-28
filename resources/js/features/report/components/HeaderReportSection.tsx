@@ -61,7 +61,6 @@ export default function HeaderReportSection({
                             {reportsCount} Reports Archived
                         </span>
                     </div>
-
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2.5 print:hidden">

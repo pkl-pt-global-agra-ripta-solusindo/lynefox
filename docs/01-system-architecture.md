@@ -41,19 +41,19 @@ flowchart TB
 
 ## Component Responsibilities
 
-| Component | Responsibility |
-|-----------|----------------|
-| **React/Inertia SPA** | Renders pages, forms, dashboards. Uses relative URLs only, so the host/IP is irrelevant. |
-| **Laravel routes** | `routes/web.php` groups guest routes (`/login`) and authenticated routes behind `auth`. |
-| **Role middleware / guards** | Controllers call `isChecker()`, `isApprover()`, `isMaster()` and abort with `403` on violation. |
-| **TargetController** | Registers assets, validates scope, triggers scans, enforces the "verified before scan" rule. |
-| **ScanJobController** | Creates scan jobs, polls ZAP spider progress, imports alerts as vulnerabilities. |
-| **VulnerabilityController** | Builds the findings workspace and remediation timeline. |
-| **VulnerabilityReviewController** | Records remediation submissions, approvals/rejections, evidence files, and hashes. |
-| **ReportController** | Aggregates remediation performance for executive reporting. |
-| **RegisterController** | Master-only account provisioning and revocation. |
-| **NotificationService** | Fans out DB-backed in-app notifications to the right roles. |
-| **SystemNotification model** | Per-user inbox rows with `read_at` state. |
+| Component                         | Responsibility                                                                                  |
+| --------------------------------- | ----------------------------------------------------------------------------------------------- |
+| **React/Inertia SPA**             | Renders pages, forms, dashboards. Uses relative URLs only, so the host/IP is irrelevant.        |
+| **Laravel routes**                | `routes/web.php` groups guest routes (`/login`) and authenticated routes behind `auth`.         |
+| **Role middleware / guards**      | Controllers call `isChecker()`, `isApprover()`, `isMaster()` and abort with `403` on violation. |
+| **TargetController**              | Registers assets, validates scope, triggers scans, enforces the "verified before scan" rule.    |
+| **ScanJobController**             | Creates scan jobs, polls ZAP spider progress, imports alerts as vulnerabilities.                |
+| **VulnerabilityController**       | Builds the findings workspace and remediation timeline.                                         |
+| **VulnerabilityReviewController** | Records remediation submissions, approvals/rejections, evidence files, and hashes.              |
+| **ReportController**              | Aggregates remediation performance for executive reporting.                                     |
+| **RegisterController**            | Master-only account provisioning and revocation.                                                |
+| **NotificationService**           | Fans out DB-backed in-app notifications to the right roles.                                     |
+| **SystemNotification model**      | Per-user inbox rows with `read_at` state.                                                       |
 
 ## Trust Boundaries
 
@@ -85,14 +85,14 @@ flowchart LR
 
 ## Technology Stack
 
-| Layer | Technology |
-|-------|------------|
-| Backend | PHP 8.3+, Laravel 13, Inertia Laravel 3 |
-| Frontend | React 19, Inertia React 3, Tailwind CSS 4, Vite (vite-plus) |
-| UI | Geist variable font, Material Symbols, custom `#09090b`/`#38bdf8` design system |
-| Database | MySQL (production), SQLite (tests) |
-| Scanner | OWASP ZAP REST API |
-| Files | Laravel `public` disk + `storage:link` |
+| Layer    | Technology                                                                      |
+| -------- | ------------------------------------------------------------------------------- |
+| Backend  | PHP 8.3+, Laravel 13, Inertia Laravel 3                                         |
+| Frontend | React 19, Inertia React 3, Tailwind CSS 4, Vite (vite-plus)                     |
+| UI       | Geist variable font, Material Symbols, custom `#09090b`/`#38bdf8` design system |
+| Database | MySQL (production), SQLite (tests)                                              |
+| Scanner  | OWASP ZAP REST API                                                              |
+| Files    | Laravel `public` disk + `storage:link`                                          |
 
 ## Deployment Topology
 

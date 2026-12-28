@@ -4,17 +4,17 @@ LyneFox is an internal penetration-testing management platform built on **Larave
 
 This folder is the single source of truth for how the system is architected, used, operated, and deployed.
 
-| # | Document | Purpose |
-|---|----------|---------|
-| 01 | [System Architecture](01-system-architecture.md) | Runtime components, trust boundaries, technology stack |
-| 02 | [Business Process Flow](02-business-process-flow.md) | End-to-end business lifecycle of an assessment |
-| 03 | [User Access Workflow](03-user-access-workflow.md) | Account provisioning, roles, authentication, revocation |
-| 04 | [Security Assessment Workflow](04-security-assessment-workflow.md) | Target validation → scan → findings → remediation |
-| 05 | [Data Flow Diagram](05-data-flow-diagram.md) | DFD Level 0/1, data stores, data movement |
-| 06 | [Integration Workflow](06-integration-workflow.md) | OWASP ZAP integration and configuration contract |
-| 07 | [Notification Workflow](07-notification-workflow.md) | Event-driven in-app notification lifecycle |
-| 08 | [Error Handling Workflow](08-error-handling-workflow.md) | Failure modes, fallbacks, and operator response |
-| 09 | [Deployment Workflow](09-deployment-workflow.md) | Portable deployment to any server/IP |
+| #   | Document                                                           | Purpose                                                 |
+| --- | ------------------------------------------------------------------ | ------------------------------------------------------- |
+| 01  | [System Architecture](01-system-architecture.md)                   | Runtime components, trust boundaries, technology stack  |
+| 02  | [Business Process Flow](02-business-process-flow.md)               | End-to-end business lifecycle of an assessment          |
+| 03  | [User Access Workflow](03-user-access-workflow.md)                 | Account provisioning, roles, authentication, revocation |
+| 04  | [Security Assessment Workflow](04-security-assessment-workflow.md) | Target validation → scan → findings → remediation       |
+| 05  | [Data Flow Diagram](05-data-flow-diagram.md)                       | DFD Level 0/1, data stores, data movement               |
+| 06  | [Integration Workflow](06-integration-workflow.md)                 | OWASP ZAP integration and configuration contract        |
+| 07  | [Notification Workflow](07-notification-workflow.md)               | Event-driven in-app notification lifecycle              |
+| 08  | [Error Handling Workflow](08-error-handling-workflow.md)           | Failure modes, fallbacks, and operator response         |
+| 09  | [Deployment Workflow](09-deployment-workflow.md)                   | Portable deployment to any server/IP                    |
 
 ## Core Principles
 

@@ -4,14 +4,14 @@ LyneFox is portable: the same source and build can be deployed to any server or 
 
 ## Prerequisites
 
-| Dependency | Minimum |
-|------------|---------|
-| PHP | 8.3 (with `pdo_mysql`, `mbstring`, `openssl`, `fileinfo`) |
-| Composer | 2.x |
-| Node.js | 20+ |
-| MySQL | 8.0 (or MariaDB 10.6+) |
-| Web server | nginx or Apache + PHP-FPM |
-| OWASP ZAP | reachable over HTTP(S) |
+| Dependency | Minimum                                                   |
+| ---------- | --------------------------------------------------------- |
+| PHP        | 8.3 (with `pdo_mysql`, `mbstring`, `openssl`, `fileinfo`) |
+| Composer   | 2.x                                                       |
+| Node.js    | 20+                                                       |
+| MySQL      | 8.0 (or MariaDB 10.6+)                                    |
+| Web server | nginx or Apache + PHP-FPM                                 |
+| OWASP ZAP  | reachable over HTTP(S)                                    |
 
 ## First-Time Deployment
 
@@ -84,19 +84,19 @@ php artisan view:cache
 
 ## Environment Variables
 
-| Variable | Deployment-specific? | Notes |
-|----------|:--------------------:|-------|
-| `APP_NAME` | optional | Display name (`LyneFox`) |
-| `APP_VERSION` | optional | Shown in UI |
-| `APP_ENV` | **yes** | `production` on servers |
-| `APP_DEBUG` | **yes** | `false` in production |
-| `APP_URL` | optional | Leave empty to auto-detect the request host/IP/domain |
-| `APP_TIMEZONE` | optional | Default `Asia/Jakarta` |
-| `DB_*` | **yes** | Database host/name/user |
-| `ZAP_URL` | **yes** | Scanner host for this environment |
-| `ZAP_API_KEY` | **yes** | Scanner key |
-| `SEED_DEMO_DATA` | **yes** | `false` for real deployment |
-| `SESSION_DRIVER` | optional | `database` by default |
+| Variable         | Deployment-specific? | Notes                                                 |
+| ---------------- | :------------------: | ----------------------------------------------------- |
+| `APP_NAME`       |       optional       | Display name (`LyneFox`)                              |
+| `APP_VERSION`    |       optional       | Shown in UI                                           |
+| `APP_ENV`        |       **yes**        | `production` on servers                               |
+| `APP_DEBUG`      |       **yes**        | `false` in production                                 |
+| `APP_URL`        |       optional       | Leave empty to auto-detect the request host/IP/domain |
+| `APP_TIMEZONE`   |       optional       | Default `Asia/Jakarta`                                |
+| `DB_*`           |       **yes**        | Database host/name/user                               |
+| `ZAP_URL`        |       **yes**        | Scanner host for this environment                     |
+| `ZAP_API_KEY`    |       **yes**        | Scanner key                                           |
+| `SEED_DEMO_DATA` |       **yes**        | `false` for real deployment                           |
+| `SESSION_DRIVER` |       optional       | `database` by default                                 |
 
 ## Portability Contract
 
@@ -156,13 +156,13 @@ flowchart TD
 
 ## Health Checks
 
-| Check | Expected |
-|-------|----------|
-| `GET {APP_URL}/login` | 200, login page |
-| Login with a seeded account | Dashboard loads |
-| Settings drawer | Shows correct timezone and ZAP endpoint |
-| Start scan on a verified target | Progress increases |
-| Upload evidence | Review shows file + SHA-256 |
+| Check                           | Expected                                |
+| ------------------------------- | --------------------------------------- |
+| `GET {APP_URL}/login`           | 200, login page                         |
+| Login with a seeded account     | Dashboard loads                         |
+| Settings drawer                 | Shows correct timezone and ZAP endpoint |
+| Start scan on a verified target | Progress increases                      |
+| Upload evidence                 | Review shows file + SHA-256             |
 
 ## Rollback
 

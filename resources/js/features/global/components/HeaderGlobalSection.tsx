@@ -14,7 +14,6 @@ function HeaderGlobalSection() {
             <h1 className="text-2xl font-bold tracking-tight text-[#fafafa] lg:text-3xl">
                 Executive Security Dashboard
             </h1>
-
         </div>
     );
 }

@@ -1,5 +1,6 @@
 import { type FormEvent, useState } from 'react';
 import { Head, router, useForm, usePage } from '@inertiajs/react';
+import ConfirmDialog from '@/components/ConfirmDialog';
 import type { UserRole } from '@/types/auth';
 
 interface RegisteredUserRow {
@@ -8,6 +9,8 @@ interface RegisteredUserRow {
     email: string;
     role: UserRole;
     avatar: string | null;
+    canDelete: boolean;
+    deleteBlockedReason: string | null;
     createdAtFormatted: string;
 }
 
@@ -55,6 +58,10 @@ function getRoleMeta(role: UserRole) {
 export default function RegisterPage({ users }: RegisterPageProps) {
     const [showPassword, setShowPassword] = useState(false);
     const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+    const [pendingDelete, setPendingDelete] =
+        useState<RegisteredUserRow | null>(null);
+    const [pendingAvatarRemove, setPendingAvatarRemove] =
+        useState<RegisteredUserRow | null>(null);
 
     const { props } = usePage<{ flash?: { success?: string | null } }>();
     const successMessage = props.flash?.success ?? null;
@@ -76,22 +83,24 @@ export default function RegisterPage({ users }: RegisterPageProps) {
         });
     };
 
-    const handleDelete = (user: RegisteredUserRow) => {
-        if (
-            !window.confirm(
-                `Delete administrator account ${user.email}? This cannot be undone.`,
-            )
-        ) {
+    const handleDelete = () => {
+        if (!pendingDelete) {
             return;
         }
+
+        const user = pendingDelete;
+        setPendingDelete(null);
 
         router.delete(`/register/${user.id}`, { preserveScroll: true });
     };
 
-    const handleDeleteAvatar = (user: RegisteredUserRow) => {
-        if (!window.confirm(`Remove profile photo for ${user.name}?`)) {
+    const handleDeleteAvatar = () => {
+        if (!pendingAvatarRemove) {
             return;
         }
+
+        const user = pendingAvatarRemove;
+        setPendingAvatarRemove(null);
 
         router.delete(`/register/${user.id}/avatar`, {
             preserveScroll: true,
@@ -417,7 +426,7 @@ export default function RegisterPage({ users }: RegisterPageProps) {
                                                             <button
                                                                 type="button"
                                                                 onClick={() =>
-                                                                    handleDeleteAvatar(
+                                                                    setPendingAvatarRemove(
                                                                         user,
                                                                     )
                                                                 }
@@ -432,16 +441,30 @@ export default function RegisterPage({ users }: RegisterPageProps) {
                                                         )}
                                                     <button
                                                         type="button"
-                                                        onClick={() =>
-                                                            handleDelete(user)
+                                                        disabled={
+                                                            !user.canDelete
                                                         }
-                                                        className="inline-flex cursor-pointer items-center gap-1 rounded-md px-2 py-1 text-[11px] text-[#71717a] transition-colors hover:bg-red-500/10 hover:text-red-400"
-                                                        title="Delete account"
+                                                        onClick={() =>
+                                                            setPendingDelete(
+                                                                user,
+                                                            )
+                                                        }
+                                                        title={
+                                                            user.canDelete
+                                                                ? 'Delete account'
+                                                                : (user.deleteBlockedReason ??
+                                                                  'Account is still in use')
+                                                        }
+                                                        className="inline-flex cursor-pointer items-center gap-1 rounded-md px-2 py-1 text-[11px] text-[#71717a] transition-colors hover:bg-red-500/10 hover:text-red-400 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-[#71717a]"
                                                     >
                                                         <span className="material-symbols-outlined text-[15px]">
-                                                            delete
+                                                            {user.canDelete
+                                                                ? 'delete'
+                                                                : 'lock'}
                                                         </span>
-                                                        Delete
+                                                        {user.canDelete
+                                                            ? 'Delete'
+                                                            : 'In use'}
                                                     </button>
                                                 </div>
                                             </td>
@@ -453,6 +476,32 @@ export default function RegisterPage({ users }: RegisterPageProps) {
                     </table>
                 </div>
             </div>
+
+            <ConfirmDialog
+                open={pendingDelete !== null}
+                title="Delete administrator account?"
+                description={
+                    pendingDelete
+                        ? `Account ${pendingDelete.email} will be permanently deleted. This action cannot be undone.`
+                        : ''
+                }
+                confirmLabel="Delete Account"
+                onConfirm={handleDelete}
+                onCancel={() => setPendingDelete(null)}
+            />
+
+            <ConfirmDialog
+                open={pendingAvatarRemove !== null}
+                title="Remove profile photo?"
+                description={
+                    pendingAvatarRemove
+                        ? `The profile photo for ${pendingAvatarRemove.name} will be removed.`
+                        : ''
+                }
+                confirmLabel="Remove Photo"
+                onConfirm={handleDeleteAvatar}
+                onCancel={() => setPendingAvatarRemove(null)}
+            />
         </div>
     );
 }

@@ -84,6 +84,16 @@ class ProfileController extends Controller
     }
 
     /**
+     * Remove the signed-in administrator's own photo.
+     */
+    public function destroyOwnAvatar(Request $request): RedirectResponse
+    {
+        $this->clearAvatar($request->user());
+
+        return back()->with('success', 'Profile photo removed.');
+    }
+
+    /**
      * Remove a subordinate administrator's photo (master only). A master can
      * never upload a replacement for someone else, only clear it.
      */
@@ -96,12 +106,19 @@ class ProfileController extends Controller
             'A master can only remove photos of checker or approver accounts.',
         );
 
-        if ($user->avatar_path !== null) {
-            Storage::disk('public')->delete($user->avatar_path);
-            $user->avatar_path = null;
-            $user->save();
-        }
+        $this->clearAvatar($user);
 
         return back()->with('success', 'Profile photo removed for '.$user->name.'.');
+    }
+
+    private function clearAvatar(User $user): void
+    {
+        if ($user->avatar_path === null) {
+            return;
+        }
+
+        Storage::disk('public')->delete($user->avatar_path);
+        $user->avatar_path = null;
+        $user->save();
     }
 }

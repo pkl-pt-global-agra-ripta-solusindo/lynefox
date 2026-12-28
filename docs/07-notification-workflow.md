@@ -6,30 +6,30 @@ LyneFox uses **real, database-backed in-app notifications**. There is no dummy n
 
 `system_notifications`:
 
-| Column | Type | Purpose |
-|--------|------|---------|
-| `id` | bigint | Primary key |
-| `user_id` | FK users | Inbox owner (per-user read state) |
-| `type` | string | Event key, e.g. `scan.completed` |
-| `title` | string | Short heading |
-| `message` | text | Human-readable detail |
-| `link` | string, nullable | Deep link into the app |
-| `data` | json, nullable | Structured event metadata |
-| `read_at` | timestamp, nullable | `NULL` = unread |
-| `created_at` / `updated_at` | timestamps | Ordering (rendered in UTC+7) |
+| Column                      | Type                | Purpose                           |
+| --------------------------- | ------------------- | --------------------------------- |
+| `id`                        | bigint              | Primary key                       |
+| `user_id`                   | FK users            | Inbox owner (per-user read state) |
+| `type`                      | string              | Event key, e.g. `scan.completed`  |
+| `title`                     | string              | Short heading                     |
+| `message`                   | text                | Human-readable detail             |
+| `link`                      | string, nullable    | Deep link into the app            |
+| `data`                      | json, nullable      | Structured event metadata         |
+| `read_at`                   | timestamp, nullable | `NULL` = unread                   |
+| `created_at` / `updated_at` | timestamps          | Ordering (rendered in UTC+7)      |
 
 ## Event → Recipient Matrix
 
-| Event | Type | Recipients | Trigger |
-|-------|------|------------|---------|
-| Target registered | `target.submitted` | Approvers, Masters | `TargetController@store` |
-| Target validated | `target.verified` | Checkers, Masters, creator | `TargetController@verify` |
-| Scan started | `scan.started` | All admins (except actor) | `ScanJobController@store` |
-| Scan completed | `scan.completed` | All admins | `ScanJobController@syncProgress` |
-| Fix submitted | `remediation.submitted` | Approvers, Masters | `VulnerabilityReviewController@store` |
-| Fix approved/rejected | `remediation.*` | Checkers, Masters, creator | `VulnerabilityReviewController@store` |
-| Account created | `account.created` | The new user | `RegisterController@store` |
-| Account provisioned | `account.provisioned` | Masters (except actor) | `RegisterController@store` |
+| Event                 | Type                    | Recipients                 | Trigger                               |
+| --------------------- | ----------------------- | -------------------------- | ------------------------------------- |
+| Target registered     | `target.submitted`      | Approvers, Masters         | `TargetController@store`              |
+| Target validated      | `target.verified`       | Checkers, Masters, creator | `TargetController@verify`             |
+| Scan started          | `scan.started`          | All admins (except actor)  | `ScanJobController@store`             |
+| Scan completed        | `scan.completed`        | All admins                 | `ScanJobController@syncProgress`      |
+| Fix submitted         | `remediation.submitted` | Approvers, Masters         | `VulnerabilityReviewController@store` |
+| Fix approved/rejected | `remediation.*`         | Checkers, Masters, creator | `VulnerabilityReviewController@store` |
+| Account created       | `account.created`       | The new user               | `RegisterController@store`            |
+| Account provisioned   | `account.provisioned`   | Masters (except actor)     | `RegisterController@store`            |
 
 ## Lifecycle
 

@@ -16,7 +16,10 @@ void createInertiaApp({
     resolve: (name) => {
         const pages = import.meta.glob('./pages/**/*.tsx', {
             eager: true,
-        }) as Record<string, { default: ComponentType<Record<string, unknown>> }>;
+        }) as Record<
+            string,
+            { default: ComponentType<Record<string, unknown>> }
+        >;
 
         const page = pages[`./pages/${name}.tsx`];
 

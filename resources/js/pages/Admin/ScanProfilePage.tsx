@@ -1,5 +1,6 @@
 import { Head, router, useForm } from '@inertiajs/react';
 import { type ReactNode, useState } from 'react';
+import ConfirmDialog from '@/components/ConfirmDialog';
 import LayoutApp from '@/layouts/LayoutApp';
 import ProfileFormSection from '@/features/profile/components/ProfileFormSection';
 import ProfileHeaderSection from '@/features/profile/components/ProfileHeaderSection';
@@ -20,6 +21,9 @@ const EMPTY_FORM: ScanProfileFormData = {
 
 export default function ScanProfilePage({ profiles }: ScanProfilePageProps) {
     const [editing, setEditing] = useState<ScanProfileItem | null>(null);
+    const [pendingDelete, setPendingDelete] = useState<ScanProfileItem | null>(
+        null,
+    );
     const { data, setData, post, patch, processing, errors, reset } =
         useForm<ScanProfileFormData>(EMPTY_FORM);
 
@@ -59,14 +63,13 @@ export default function ScanProfilePage({ profiles }: ScanProfilePageProps) {
         reset();
     };
 
-    const handleDelete = (profile: ScanProfileItem) => {
-        if (
-            !window.confirm(
-                `Delete scan profile "${profile.name}"? This cannot be undone.`,
-            )
-        ) {
+    const handleDelete = () => {
+        if (!pendingDelete) {
             return;
         }
+
+        const profile = pendingDelete;
+        setPendingDelete(null);
 
         router.delete(`/scan-profiles/${profile.id}`, {
             preserveScroll: true,
@@ -97,7 +100,20 @@ export default function ScanProfilePage({ profiles }: ScanProfilePageProps) {
             <ProfileListSection
                 profiles={profiles}
                 onEdit={handleEdit}
-                onDelete={handleDelete}
+                onDelete={setPendingDelete}
+            />
+
+            <ConfirmDialog
+                open={pendingDelete !== null}
+                title="Delete scan profile?"
+                description={
+                    pendingDelete
+                        ? `Scan profile "${pendingDelete.name}" will be permanently deleted. This action cannot be undone.`
+                        : ''
+                }
+                confirmLabel="Delete Profile"
+                onConfirm={handleDelete}
+                onCancel={() => setPendingDelete(null)}
             />
         </div>
     );

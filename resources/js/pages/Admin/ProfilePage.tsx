@@ -1,5 +1,6 @@
 import { type FormEvent, useRef, useState } from 'react';
 import { Head, router, useForm, usePage } from '@inertiajs/react';
+import ConfirmDialog from '@/components/ConfirmDialog';
 
 const ROLE_LABEL: Record<string, string> = {
     admin_master: 'Master Admin',
@@ -12,6 +13,8 @@ export default function ProfilePage() {
 
     const fileInput = useRef<HTMLInputElement>(null);
     const [uploading, setUploading] = useState(false);
+    const [removingAvatar, setRemovingAvatar] = useState(false);
+    const [confirmRemoveAvatar, setConfirmRemoveAvatar] = useState(false);
     const [avatarError, setAvatarError] = useState<string | null>(null);
 
     const { data, setData, patch, processing, errors, reset } = useForm({
@@ -70,6 +73,18 @@ export default function ProfilePage() {
         );
     };
 
+    const removeAvatar = () => {
+        setConfirmRemoveAvatar(false);
+        setAvatarError(null);
+        setRemovingAvatar(true);
+
+        router.delete('/profile/avatar', {
+            preserveScroll: true,
+            onError: () => setAvatarError('Unable to remove profile photo.'),
+            onFinish: () => setRemovingAvatar(false),
+        });
+    };
+
     return (
         <div className="flex w-full flex-col space-y-8 pb-16">
             <Head title="My Profile" />
@@ -110,17 +125,35 @@ export default function ProfilePage() {
                     )}
 
                     <div className="space-y-2">
-                        <button
-                            type="button"
-                            disabled={uploading}
-                            onClick={() => fileInput.current?.click()}
-                            className="inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-lg bg-[#38bdf8] px-4 text-sm font-medium text-[#00113f] shadow-sm transition-all hover:brightness-110 active:brightness-95 disabled:cursor-not-allowed disabled:opacity-60"
-                        >
-                            <span className="material-symbols-outlined text-[18px]">
-                                photo_camera
-                            </span>
-                            {uploading ? 'Uploading...' : 'Upload Photo'}
-                        </button>
+                        <div className="flex flex-wrap items-center gap-2">
+                            <button
+                                type="button"
+                                disabled={uploading || removingAvatar}
+                                onClick={() => fileInput.current?.click()}
+                                className="inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-lg bg-[#38bdf8] px-4 text-sm font-medium text-[#00113f] shadow-sm transition-all hover:brightness-110 active:brightness-95 disabled:cursor-not-allowed disabled:opacity-60"
+                            >
+                                <span className="material-symbols-outlined text-[18px]">
+                                    photo_camera
+                                </span>
+                                {uploading ? 'Uploading...' : 'Upload Photo'}
+                            </button>
+
+                            {user?.avatar && (
+                                <button
+                                    type="button"
+                                    disabled={uploading || removingAvatar}
+                                    onClick={() => setConfirmRemoveAvatar(true)}
+                                    className="inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-lg border border-red-500/25 px-4 text-sm font-medium text-[#fca5a5] transition-colors hover:bg-red-500/10 disabled:cursor-not-allowed disabled:opacity-60"
+                                >
+                                    <span className="material-symbols-outlined text-[18px]">
+                                        delete
+                                    </span>
+                                    {removingAvatar
+                                        ? 'Removing...'
+                                        : 'Remove Photo'}
+                                </button>
+                            )}
+                        </div>
 
                         <p className="text-xs text-[#71717a]">
                             PNG, JPG, or WebP, up to 2 MB. A new upload replaces
@@ -291,6 +324,15 @@ export default function ProfilePage() {
                     </div>
                 </form>
             </div>
+
+            <ConfirmDialog
+                open={confirmRemoveAvatar}
+                title="Remove profile photo?"
+                description="Your current profile photo will be removed from this account. You can upload a new one at any time."
+                confirmLabel="Remove Photo"
+                onConfirm={removeAvatar}
+                onCancel={() => setConfirmRemoveAvatar(false)}
+            />
         </div>
     );
 }

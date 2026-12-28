@@ -1,0 +1,515 @@
+{
+    "nodes": [
+        {
+            "id": "$graphify-root$_tests_feature_accountdeletiontest_php",
+            "label": "AccountDeletionTest.php",
+            "file_type": "code",
+            "source_file": "tests/Feature/AccountDeletionTest.php",
+            "source_location": "L1"
+        },
+        {
+            "id": "$graphify-root$_tests_feature_accountdeletiontest_closure_1",
+            "label": "{closure#1}()",
+            "file_type": "code",
+            "source_file": "tests/Feature/AccountDeletionTest.php",
+            "source_location": "L7",
+            "_callable": true
+        },
+        {
+            "id": "$graphify-root$_tests_feature_accountdeletiontest_closure_2",
+            "label": "{closure#2}()",
+            "file_type": "code",
+            "source_file": "tests/Feature/AccountDeletionTest.php",
+            "source_location": "L35",
+            "_callable": true
+        }
+    ],
+    "edges": [
+        {
+            "source": "$graphify-root$_tests_feature_accountdeletiontest_php",
+            "target": "target",
+            "relation": "imports",
+            "context": "import",
+            "confidence": "EXTRACTED",
+            "source_file": "tests/Feature/AccountDeletionTest.php",
+            "source_location": "L3",
+            "weight": 1.0
+        },
+        {
+            "source": "$graphify-root$_tests_feature_accountdeletiontest_php",
+            "target": "user",
+            "relation": "imports",
+            "context": "import",
+            "confidence": "EXTRACTED",
+            "source_file": "tests/Feature/AccountDeletionTest.php",
+            "source_location": "L4",
+            "weight": 1.0
+        },
+        {
+            "source": "$graphify-root$_tests_feature_accountdeletiontest_php",
+            "target": "storage",
+            "relation": "imports",
+            "context": "import",
+            "confidence": "EXTRACTED",
+            "source_file": "tests/Feature/AccountDeletionTest.php",
+            "source_location": "L5",
+            "weight": 1.0
+        },
+        {
+            "source": "$graphify-root$_tests_feature_accountdeletiontest_php",
+            "target": "$graphify-root$_tests_feature_accountdeletiontest_closure_1",
+            "relation": "contains",
+            "confidence": "EXTRACTED",
+            "source_file": "tests/Feature/AccountDeletionTest.php",
+            "source_location": "L7",
+            "weight": 1.0
+        },
+        {
+            "source": "$graphify-root$_tests_feature_accountdeletiontest_php",
+            "target": "$graphify-root$_tests_feature_accountdeletiontest_closure_2",
+            "relation": "contains",
+            "confidence": "EXTRACTED",
+            "source_file": "tests/Feature/AccountDeletionTest.php",
+            "source_location": "L35",
+            "weight": 1.0
+        }
+    ],
+    "raw_calls": [
+        {
+            "caller_nid": "$graphify-root$_tests_feature_accountdeletiontest_closure_1",
+            "callee": "create",
+            "is_member_call": true,
+            "source_file": "tests/Feature/AccountDeletionTest.php",
+            "source_location": "L8",
+            "receiver": null,
+            "php_scoped": false
+        },
+        {
+            "caller_nid": "$graphify-root$_tests_feature_accountdeletiontest_closure_1",
+            "callee": "factory",
+            "is_member_call": true,
+            "source_file": "tests/Feature/AccountDeletionTest.php",
+            "source_location": "L8",
+            "receiver": "User",
+            "php_scoped": true
+        },
+        {
+            "caller_nid": "$graphify-root$_tests_feature_accountdeletiontest_closure_1",
+            "callee": "create",
+            "is_member_call": true,
+            "source_file": "tests/Feature/AccountDeletionTest.php",
+            "source_location": "L9",
+            "receiver": null,
+            "php_scoped": false
+        },
+        {
+            "caller_nid": "$graphify-root$_tests_feature_accountdeletiontest_closure_1",
+            "callee": "factory",
+            "is_member_call": true,
+            "source_file": "tests/Feature/AccountDeletionTest.php",
+            "source_location": "L9",
+            "receiver": "User",
+            "php_scoped": true
+        },
+        {
+            "caller_nid": "$graphify-root$_tests_feature_accountdeletiontest_closure_1",
+            "callee": "Target",
+            "is_member_call": false,
+            "source_file": "tests/Feature/AccountDeletionTest.php",
+            "source_location": "L11",
+            "receiver": null,
+            "php_scoped": false
+        },
+        {
+            "caller_nid": "$graphify-root$_tests_feature_accountdeletiontest_closure_1",
+            "callee": "associate",
+            "is_member_call": true,
+            "source_file": "tests/Feature/AccountDeletionTest.php",
+            "source_location": "L17",
+            "receiver": null,
+            "php_scoped": false
+        },
+        {
+            "caller_nid": "$graphify-root$_tests_feature_accountdeletiontest_closure_1",
+            "callee": "creator",
+            "is_member_call": true,
+            "source_file": "tests/Feature/AccountDeletionTest.php",
+            "source_location": "L17",
+            "receiver": "target",
+            "php_scoped": false
+        },
+        {
+            "caller_nid": "$graphify-root$_tests_feature_accountdeletiontest_closure_1",
+            "callee": "save",
+            "is_member_call": true,
+            "source_file": "tests/Feature/AccountDeletionTest.php",
+            "source_location": "L18",
+            "receiver": "target",
+            "php_scoped": false
+        },
+        {
+            "caller_nid": "$graphify-root$_tests_feature_accountdeletiontest_closure_1",
+            "callee": "assertSessionHas",
+            "is_member_call": true,
+            "source_file": "tests/Feature/AccountDeletionTest.php",
+            "source_location": "L20",
+            "receiver": null,
+            "php_scoped": false
+        },
+        {
+            "caller_nid": "$graphify-root$_tests_feature_accountdeletiontest_closure_1",
+            "callee": "assertRedirect",
+            "is_member_call": true,
+            "source_file": "tests/Feature/AccountDeletionTest.php",
+            "source_location": "L20",
+            "receiver": null,
+            "php_scoped": false
+        },
+        {
+            "caller_nid": "$graphify-root$_tests_feature_accountdeletiontest_closure_1",
+            "callee": "delete",
+            "is_member_call": true,
+            "source_file": "tests/Feature/AccountDeletionTest.php",
+            "source_location": "L20",
+            "receiver": null,
+            "php_scoped": false
+        },
+        {
+            "caller_nid": "$graphify-root$_tests_feature_accountdeletiontest_closure_1",
+            "callee": "actingAs",
+            "is_member_call": true,
+            "source_file": "tests/Feature/AccountDeletionTest.php",
+            "source_location": "L20",
+            "receiver": "this",
+            "php_scoped": false
+        },
+        {
+            "caller_nid": "$graphify-root$_tests_feature_accountdeletiontest_closure_1",
+            "callee": "route",
+            "is_member_call": false,
+            "source_file": "tests/Feature/AccountDeletionTest.php",
+            "source_location": "L21",
+            "receiver": null,
+            "php_scoped": false
+        },
+        {
+            "caller_nid": "$graphify-root$_tests_feature_accountdeletiontest_closure_1",
+            "callee": "toBeTrue",
+            "is_member_call": true,
+            "source_file": "tests/Feature/AccountDeletionTest.php",
+            "source_location": "L25",
+            "receiver": null,
+            "php_scoped": false
+        },
+        {
+            "caller_nid": "$graphify-root$_tests_feature_accountdeletiontest_closure_1",
+            "callee": "expect",
+            "is_member_call": false,
+            "source_file": "tests/Feature/AccountDeletionTest.php",
+            "source_location": "L25",
+            "receiver": null,
+            "php_scoped": false
+        },
+        {
+            "caller_nid": "$graphify-root$_tests_feature_accountdeletiontest_closure_1",
+            "callee": "exists",
+            "is_member_call": true,
+            "source_file": "tests/Feature/AccountDeletionTest.php",
+            "source_location": "L25",
+            "receiver": null,
+            "php_scoped": false
+        },
+        {
+            "caller_nid": "$graphify-root$_tests_feature_accountdeletiontest_closure_1",
+            "callee": "whereKey",
+            "is_member_call": true,
+            "source_file": "tests/Feature/AccountDeletionTest.php",
+            "source_location": "L25",
+            "receiver": null,
+            "php_scoped": false
+        },
+        {
+            "caller_nid": "$graphify-root$_tests_feature_accountdeletiontest_closure_1",
+            "callee": "query",
+            "is_member_call": true,
+            "source_file": "tests/Feature/AccountDeletionTest.php",
+            "source_location": "L25",
+            "receiver": "User",
+            "php_scoped": true
+        },
+        {
+            "caller_nid": "$graphify-root$_tests_feature_accountdeletiontest_closure_1",
+            "callee": "get",
+            "is_member_call": true,
+            "source_file": "tests/Feature/AccountDeletionTest.php",
+            "source_location": "L27",
+            "receiver": null,
+            "php_scoped": false
+        },
+        {
+            "caller_nid": "$graphify-root$_tests_feature_accountdeletiontest_closure_1",
+            "callee": "actingAs",
+            "is_member_call": true,
+            "source_file": "tests/Feature/AccountDeletionTest.php",
+            "source_location": "L27",
+            "receiver": "this",
+            "php_scoped": false
+        },
+        {
+            "caller_nid": "$graphify-root$_tests_feature_accountdeletiontest_closure_1",
+            "callee": "route",
+            "is_member_call": false,
+            "source_file": "tests/Feature/AccountDeletionTest.php",
+            "source_location": "L27",
+            "receiver": null,
+            "php_scoped": false
+        },
+        {
+            "caller_nid": "$graphify-root$_tests_feature_accountdeletiontest_closure_1",
+            "callee": "firstWhere",
+            "is_member_call": true,
+            "source_file": "tests/Feature/AccountDeletionTest.php",
+            "source_location": "L28",
+            "receiver": null,
+            "php_scoped": false
+        },
+        {
+            "caller_nid": "$graphify-root$_tests_feature_accountdeletiontest_closure_1",
+            "callee": "collect",
+            "is_member_call": false,
+            "source_file": "tests/Feature/AccountDeletionTest.php",
+            "source_location": "L28",
+            "receiver": null,
+            "php_scoped": false
+        },
+        {
+            "caller_nid": "$graphify-root$_tests_feature_accountdeletiontest_closure_1",
+            "callee": "viewData",
+            "is_member_call": true,
+            "source_file": "tests/Feature/AccountDeletionTest.php",
+            "source_location": "L28",
+            "receiver": "response",
+            "php_scoped": false
+        },
+        {
+            "caller_nid": "$graphify-root$_tests_feature_accountdeletiontest_closure_1",
+            "callee": "toContain",
+            "is_member_call": true,
+            "source_file": "tests/Feature/AccountDeletionTest.php",
+            "source_location": "L31",
+            "receiver": null,
+            "php_scoped": false
+        },
+        {
+            "caller_nid": "$graphify-root$_tests_feature_accountdeletiontest_closure_1",
+            "callee": "and",
+            "is_member_call": true,
+            "source_file": "tests/Feature/AccountDeletionTest.php",
+            "source_location": "L31",
+            "receiver": null,
+            "php_scoped": false
+        },
+        {
+            "caller_nid": "$graphify-root$_tests_feature_accountdeletiontest_closure_1",
+            "callee": "toBeFalse",
+            "is_member_call": true,
+            "source_file": "tests/Feature/AccountDeletionTest.php",
+            "source_location": "L31",
+            "receiver": null,
+            "php_scoped": false
+        },
+        {
+            "caller_nid": "$graphify-root$_tests_feature_accountdeletiontest_closure_1",
+            "callee": "expect",
+            "is_member_call": false,
+            "source_file": "tests/Feature/AccountDeletionTest.php",
+            "source_location": "L31",
+            "receiver": null,
+            "php_scoped": false
+        },
+        {
+            "caller_nid": "$graphify-root$_tests_feature_accountdeletiontest_closure_2",
+            "callee": "fake",
+            "is_member_call": true,
+            "source_file": "tests/Feature/AccountDeletionTest.php",
+            "source_location": "L36",
+            "receiver": "Storage",
+            "php_scoped": true
+        },
+        {
+            "caller_nid": "$graphify-root$_tests_feature_accountdeletiontest_closure_2",
+            "callee": "create",
+            "is_member_call": true,
+            "source_file": "tests/Feature/AccountDeletionTest.php",
+            "source_location": "L38",
+            "receiver": null,
+            "php_scoped": false
+        },
+        {
+            "caller_nid": "$graphify-root$_tests_feature_accountdeletiontest_closure_2",
+            "callee": "factory",
+            "is_member_call": true,
+            "source_file": "tests/Feature/AccountDeletionTest.php",
+            "source_location": "L38",
+            "receiver": "User",
+            "php_scoped": true
+        },
+        {
+            "caller_nid": "$graphify-root$_tests_feature_accountdeletiontest_closure_2",
+            "callee": "create",
+            "is_member_call": true,
+            "source_file": "tests/Feature/AccountDeletionTest.php",
+            "source_location": "L39",
+            "receiver": null,
+            "php_scoped": false
+        },
+        {
+            "caller_nid": "$graphify-root$_tests_feature_accountdeletiontest_closure_2",
+            "callee": "factory",
+            "is_member_call": true,
+            "source_file": "tests/Feature/AccountDeletionTest.php",
+            "source_location": "L39",
+            "receiver": "User",
+            "php_scoped": true
+        },
+        {
+            "caller_nid": "$graphify-root$_tests_feature_accountdeletiontest_closure_2",
+            "callee": "put",
+            "is_member_call": true,
+            "source_file": "tests/Feature/AccountDeletionTest.php",
+            "source_location": "L40",
+            "receiver": null,
+            "php_scoped": false
+        },
+        {
+            "caller_nid": "$graphify-root$_tests_feature_accountdeletiontest_closure_2",
+            "callee": "disk",
+            "is_member_call": true,
+            "source_file": "tests/Feature/AccountDeletionTest.php",
+            "source_location": "L40",
+            "receiver": "Storage",
+            "php_scoped": true
+        },
+        {
+            "caller_nid": "$graphify-root$_tests_feature_accountdeletiontest_closure_2",
+            "callee": "save",
+            "is_member_call": true,
+            "source_file": "tests/Feature/AccountDeletionTest.php",
+            "source_location": "L42",
+            "receiver": "unused",
+            "php_scoped": false
+        },
+        {
+            "caller_nid": "$graphify-root$_tests_feature_accountdeletiontest_closure_2",
+            "callee": "assertSessionHas",
+            "is_member_call": true,
+            "source_file": "tests/Feature/AccountDeletionTest.php",
+            "source_location": "L44",
+            "receiver": null,
+            "php_scoped": false
+        },
+        {
+            "caller_nid": "$graphify-root$_tests_feature_accountdeletiontest_closure_2",
+            "callee": "assertRedirect",
+            "is_member_call": true,
+            "source_file": "tests/Feature/AccountDeletionTest.php",
+            "source_location": "L44",
+            "receiver": null,
+            "php_scoped": false
+        },
+        {
+            "caller_nid": "$graphify-root$_tests_feature_accountdeletiontest_closure_2",
+            "callee": "delete",
+            "is_member_call": true,
+            "source_file": "tests/Feature/AccountDeletionTest.php",
+            "source_location": "L44",
+            "receiver": null,
+            "php_scoped": false
+        },
+        {
+            "caller_nid": "$graphify-root$_tests_feature_accountdeletiontest_closure_2",
+            "callee": "actingAs",
+            "is_member_call": true,
+            "source_file": "tests/Feature/AccountDeletionTest.php",
+            "source_location": "L44",
+            "receiver": "this",
+            "php_scoped": false
+        },
+        {
+            "caller_nid": "$graphify-root$_tests_feature_accountdeletiontest_closure_2",
+            "callee": "route",
+            "is_member_call": false,
+            "source_file": "tests/Feature/AccountDeletionTest.php",
+            "source_location": "L45",
+            "receiver": null,
+            "php_scoped": false
+        },
+        {
+            "caller_nid": "$graphify-root$_tests_feature_accountdeletiontest_closure_2",
+            "callee": "toBeFalse",
+            "is_member_call": true,
+            "source_file": "tests/Feature/AccountDeletionTest.php",
+            "source_location": "L49",
+            "receiver": null,
+            "php_scoped": false
+        },
+        {
+            "caller_nid": "$graphify-root$_tests_feature_accountdeletiontest_closure_2",
+            "callee": "expect",
+            "is_member_call": false,
+            "source_file": "tests/Feature/AccountDeletionTest.php",
+            "source_location": "L49",
+            "receiver": null,
+            "php_scoped": false
+        },
+        {
+            "caller_nid": "$graphify-root$_tests_feature_accountdeletiontest_closure_2",
+            "callee": "exists",
+            "is_member_call": true,
+            "source_file": "tests/Feature/AccountDeletionTest.php",
+            "source_location": "L49",
+            "receiver": null,
+            "php_scoped": false
+        },
+        {
+            "caller_nid": "$graphify-root$_tests_feature_accountdeletiontest_closure_2",
+            "callee": "whereKey",
+            "is_member_call": true,
+            "source_file": "tests/Feature/AccountDeletionTest.php",
+            "source_location": "L49",
+            "receiver": null,
+            "php_scoped": false
+        },
+        {
+            "caller_nid": "$graphify-root$_tests_feature_accountdeletiontest_closure_2",
+            "callee": "query",
+            "is_member_call": true,
+            "source_file": "tests/Feature/AccountDeletionTest.php",
+            "source_location": "L49",
+            "receiver": "User",
+            "php_scoped": true
+        },
+        {
+            "caller_nid": "$graphify-root$_tests_feature_accountdeletiontest_closure_2",
+            "callee": "assertMissing",
+            "is_member_call": true,
+            "source_file": "tests/Feature/AccountDeletionTest.php",
+            "source_location": "L50",
+            "receiver": null,
+            "php_scoped": false
+        },
+        {
+            "caller_nid": "$graphify-root$_tests_feature_accountdeletiontest_closure_2",
+            "callee": "disk",
+            "is_member_call": true,
+            "source_file": "tests/Feature/AccountDeletionTest.php",
+            "source_location": "L50",
+            "receiver": "Storage",
+            "php_scoped": true
+        }
+    ],
+    "php_type_table": {
+        "path": "$graphify-root$/tests/Feature/AccountDeletionTest.php",
+        "table": { "target": "Target" }
+    }
+}

@@ -4,14 +4,14 @@ LyneFox distinguishes between **user-correctable errors**, **authorization failu
 
 ## Error Taxonomy
 
-| Class | HTTP | Example | User sees |
-|-------|------|---------|-----------|
-| Validation | 422 | Missing email, weak password, wrong file type | Inline field errors, form retained |
-| Authentication | 401 / redirect | No session | Redirect to `/login` |
-| Authorization | 403 | Checker tries to approve; unverified target scan | Forbidden, no state change |
-| Not found | 404 | Unknown target/notification | Not found page |
-| Integration | logged | ZAP timeout / connection refused | Last known state + warning log |
-| Unexpected | 500 | Bug / DB failure | Generic error page, detailed log |
+| Class          | HTTP           | Example                                          | User sees                          |
+| -------------- | -------------- | ------------------------------------------------ | ---------------------------------- |
+| Validation     | 422            | Missing email, weak password, wrong file type    | Inline field errors, form retained |
+| Authentication | 401 / redirect | No session                                       | Redirect to `/login`               |
+| Authorization  | 403            | Checker tries to approve; unverified target scan | Forbidden, no state change         |
+| Not found      | 404            | Unknown target/notification                      | Not found page                     |
+| Integration    | logged         | ZAP timeout / connection refused                 | Last known state + warning log     |
+| Unexpected     | 500            | Bug / DB failure                                 | Generic error page, detailed log   |
 
 ## Request Lifecycle
 
@@ -68,12 +68,12 @@ flowchart TD
 
 ## Evidence Upload Failures
 
-| Condition | Result |
-|-----------|--------|
-| File > 10 MB | `422` validation error, no review created |
-| Disallowed extension/MIME | `422` validation error |
-| No notes **and** no file | `422` "Provide remediation notes or an evidence file" |
-| Storage write fails | Exception logged; transaction not committed |
+| Condition                 | Result                                                |
+| ------------------------- | ----------------------------------------------------- |
+| File > 10 MB              | `422` validation error, no review created             |
+| Disallowed extension/MIME | `422` validation error                                |
+| No notes **and** no file  | `422` "Provide remediation notes or an evidence file" |
+| Storage write fails       | Exception logged; transaction not committed           |
 
 ## Notification Failures
 

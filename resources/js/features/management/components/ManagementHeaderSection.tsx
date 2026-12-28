@@ -10,8 +10,6 @@ export default function ManagementHeaderSection({
             <h1 className="text-2xl font-bold tracking-tight text-[#fafafa] lg:text-3xl">
                 Internal Penetration Testing Target Management
             </h1>
-
-
         </div>
     );
 }

@@ -26,16 +26,16 @@ flowchart TD
 
 ## RACI Summary
 
-| Activity | Checker | Approver | Master |
-|----------|:-------:|:--------:|:------:|
-| Register target | **R** | I | A |
-| Validate target scope | I | **R** | A |
-| Start scan | **R** | C | A |
-| Triage findings | **R** | C | A |
-| Submit remediation + evidence | **R** | I | A |
-| Approve / reject remediation | I | **R** | A |
-| Generate report | C | **R** | A |
-| Provision / revoke accounts | — | — | **R** |
+| Activity                      | Checker | Approver | Master |
+| ----------------------------- | :-----: | :------: | :----: |
+| Register target               |  **R**  |    I     |   A    |
+| Validate target scope         |    I    |  **R**   |   A    |
+| Start scan                    |  **R**  |    C     |   A    |
+| Triage findings               |  **R**  |    C     |   A    |
+| Submit remediation + evidence |  **R**  |    I     |   A    |
+| Approve / reject remediation  |    I    |  **R**   |   A    |
+| Generate report               |    C    |  **R**   |   A    |
+| Provision / revoke accounts   |    —    |    —     | **R**  |
 
 `R` responsible · `A` accountable · `C` consulted · `I` informed.
 

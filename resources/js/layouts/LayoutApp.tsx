@@ -70,6 +70,7 @@ const NAV_ITEMS: NavItem[] = [
         roles: ['admin_master', 'admin_checker'],
     },
     { label: 'Vulnerabilities', href: '/vulnerability', icon: 'bug_report' },
+    { label: 'Malwares', href: '/malware', icon: 'coronavirus' },
     { label: 'Reports', href: '/report', icon: 'description' },
     {
         label: 'Scan Profiles',
@@ -118,6 +119,14 @@ const PAGE_META: Record<string, { title: string; subtitle: string }> = {
     '/vulnerabilities': {
         title: 'Vulnerability & Remediation',
         subtitle: 'Review findings and verify evidence-based fixes.',
+    },
+    '/malware': {
+        title: 'Malwares & Remediation',
+        subtitle: 'Review detected malware, artifacts, and quarantine status.',
+    },
+    '/malwares': {
+        title: 'Malwares & Remediation',
+        subtitle: 'Review detected malware, artifacts, and quarantine status.',
     },
     '/report': {
         title: 'Executive Reporting',
@@ -206,21 +215,31 @@ export default function LayoutApp({ children, title }: LayoutAppProps) {
         }
 
         let cancelled = false;
+        let timer: ReturnType<typeof setTimeout> | undefined;
 
-        checkVersionAPI()
-            .then((response) => {
+        const check = async () => {
+            try {
+                const response = await checkVersionAPI();
+
                 if (!cancelled) {
                     setZapReachable(response.data?.success === true);
                 }
-            })
-            .catch(() => {
+            } catch {
                 if (!cancelled) {
                     setZapReachable(false);
                 }
-            });
+            } finally {
+                if (!cancelled) {
+                    timer = setTimeout(check, 5000);
+                }
+            }
+        };
+
+        void check();
 
         return () => {
             cancelled = true;
+            clearTimeout(timer);
         };
     }, [system.zapConfigured]);
 
@@ -771,15 +790,6 @@ export default function LayoutApp({ children, title }: LayoutAppProps) {
 
                                 <div className="flex items-center justify-between rounded-lg bg-[#09090b] p-3">
                                     <span className="text-[#a1a1aa]">
-                                        Application timezone
-                                    </span>
-                                    <span className="font-mono text-[#fafafa]">
-                                        {system.timezone}
-                                    </span>
-                                </div>
-
-                                <div className="flex items-center justify-between rounded-lg bg-[#09090b] p-3">
-                                    <span className="text-[#a1a1aa]">
                                         ZAP endpoint
                                     </span>
                                     <span
@@ -790,16 +800,6 @@ export default function LayoutApp({ children, title }: LayoutAppProps) {
                                         }`}
                                     >
                                         {system.zapEndpoint ?? 'not configured'}
-                                    </span>
-                                </div>
-
-                                <div className="flex items-center justify-between rounded-lg bg-[#09090b] p-3">
-                                    <span className="text-[#a1a1aa]">
-                                        Target coverage
-                                    </span>
-                                    <span className="font-mono text-[#fafafa]">
-                                        {system.scope.verified}/
-                                        {system.scope.total} validated
                                     </span>
                                 </div>
 

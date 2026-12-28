@@ -4,11 +4,11 @@ LyneFox does **not** allow public self-registration. Accounts are provisioned by
 
 ## Roles
 
-| Role | Code | Capabilities |
-|------|------|--------------|
-| **Master Admin** | `admin_master` | Everything: account provisioning/revocation, target validation, scans, remediation decisions, reporting. |
-| **Approver** | `admin_approver` | Validate targets, approve/reject remediation, generate reports. Cannot manage accounts. |
-| **Checker** | `admin_checker` | Register targets, start scans, triage findings, submit remediation with evidence. Cannot approve. |
+| Role             | Code             | Capabilities                                                                                             |
+| ---------------- | ---------------- | -------------------------------------------------------------------------------------------------------- |
+| **Master Admin** | `admin_master`   | Everything: account provisioning/revocation, target validation, scans, remediation decisions, reporting. |
+| **Approver**     | `admin_approver` | Validate targets, approve/reject remediation, generate reports. Cannot manage accounts.                  |
+| **Checker**      | `admin_checker`  | Register targets, start scans, triage findings, submit remediation with evidence. Cannot approve.        |
 
 ## Provisioning Flow
 

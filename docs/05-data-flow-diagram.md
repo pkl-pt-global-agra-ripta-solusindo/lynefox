@@ -64,26 +64,26 @@ flowchart TD
 
 ## Data Stores
 
-| Store | Key Fields | Notes |
-|-------|------------|-------|
-| **D1 Users** | id, name, email, password (bcrypt), role | Created only by a master |
-| **D2 Targets** | id, name, target_url, type, environment, is_verified, creator_id | Scope gate for scanning |
-| **D3 Scan Jobs** | id, target_id, profile_id, zap_scan_id, status, progress, timestamps | One per scan |
-| **D4 Vulnerabilities** | id, fingerprint, severity, owasp_category, cwe_id, url, payload, evidence, status | Deduplicated |
-| **D5 Reviews** | id, vulnerability_id, reviewer_id, action, proof_notes, attachment metadata, evidence_hash | Immutable audit trail |
-| **D6 Reports** | id, target_id, title, format, file_path, executive_summary | Generated summaries |
-| **D7 Notifications** | id, user_id, type, title, message, link, read_at | Per-user inbox |
+| Store                  | Key Fields                                                                                 | Notes                    |
+| ---------------------- | ------------------------------------------------------------------------------------------ | ------------------------ |
+| **D1 Users**           | id, name, email, password (bcrypt), role                                                   | Created only by a master |
+| **D2 Targets**         | id, name, target_url, type, environment, is_verified, creator_id                           | Scope gate for scanning  |
+| **D3 Scan Jobs**       | id, target_id, profile_id, zap_scan_id, status, progress, timestamps                       | One per scan             |
+| **D4 Vulnerabilities** | id, fingerprint, severity, owasp_category, cwe_id, url, payload, evidence, status          | Deduplicated             |
+| **D5 Reviews**         | id, vulnerability_id, reviewer_id, action, proof_notes, attachment metadata, evidence_hash | Immutable audit trail    |
+| **D6 Reports**         | id, target_id, title, format, file_path, executive_summary                                 | Generated summaries      |
+| **D7 Notifications**   | id, user_id, type, title, message, link, read_at                                           | Per-user inbox           |
 
 ## Data Movement Matrix
 
-| From → To | Data | Channel | Protection |
-|-----------|------|---------|------------|
-| Browser → Laravel | Credentials, forms, files | HTTPS | CSRF token, session cookie, validation |
-| Laravel → MySQL | All records | Local socket/TCP | DB credentials from `.env` |
-| Laravel → ZAP | URL, scan ID | HTTP(S) | `ZAP_API_KEY`, server-side only |
-| ZAP → Laravel | Progress, alerts JSON | HTTP(S) | Timeout + error handling |
-| Laravel → Files | Evidence uploads | Filesystem | MIME + size validation, SHA-256 |
-| Laravel → Browser | Evidence downloads | HTTPS via authenticated streaming route | Session + ownership check |
+| From → To         | Data                      | Channel                                 | Protection                             |
+| ----------------- | ------------------------- | --------------------------------------- | -------------------------------------- |
+| Browser → Laravel | Credentials, forms, files | HTTPS                                   | CSRF token, session cookie, validation |
+| Laravel → MySQL   | All records               | Local socket/TCP                        | DB credentials from `.env`             |
+| Laravel → ZAP     | URL, scan ID              | HTTP(S)                                 | `ZAP_API_KEY`, server-side only        |
+| ZAP → Laravel     | Progress, alerts JSON     | HTTP(S)                                 | Timeout + error handling               |
+| Laravel → Files   | Evidence uploads          | Filesystem                              | MIME + size validation, SHA-256        |
+| Laravel → Browser | Evidence downloads        | HTTPS via authenticated streaming route | Session + ownership check              |
 
 ## Timezone Handling
 

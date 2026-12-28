@@ -1,4 +1,3 @@
-
 import type { ReportArchiveItem } from '@/features/report/type/report';
 
 interface GeneratedReportsSectionProps {
@@ -15,7 +14,6 @@ export default function GeneratedReportsSection({
                     <h2 className="text-base font-bold tracking-tight text-[#fafafa]">
                         Generated Security Reports
                     </h2>
-
                 </div>
                 <span className="font-mono text-xs text-[#71717a]">
                     {reports.length} Report(s)

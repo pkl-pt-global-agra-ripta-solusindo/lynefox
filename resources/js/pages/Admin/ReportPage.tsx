@@ -35,11 +35,11 @@ export default function ReportPage({
                 onExportHtml={() => downloadRecapHtml(recapData)}
             />
 
-          <RemediationSection
-    overview={overview}
-    progressSeries={progressSeries}
-    lastUpdatedText={lastUpdatedText}
-/>
+            <RemediationSection
+                overview={overview}
+                progressSeries={progressSeries}
+                lastUpdatedText={lastUpdatedText}
+            />
 
             <GeneratedReportsSection reports={reports} />
 

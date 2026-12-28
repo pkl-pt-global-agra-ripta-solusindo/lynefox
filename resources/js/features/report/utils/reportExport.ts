@@ -174,8 +174,7 @@ export function buildRecapReportHtml(data: RecapReportData): string {
             : findings
                   .map((finding) => {
                       const level = finding.severity.toLowerCase();
-                      const style =
-                          SEVERITY_STYLE[level] ?? SEVERITY_STYLE.low;
+                      const style = SEVERITY_STYLE[level] ?? SEVERITY_STYLE.low;
 
                       return `
                 <tr>
