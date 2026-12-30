@@ -7,21 +7,16 @@ function ScanConfigurationSection({
     selectedProfileId,
     submitting,
     scanStartedNotice,
-    malwareSubmitting,
-    malwareStartedNotice,
-    preferredScanType,
     onTargetChange,
     onProfileChange,
     onStartScan,
-    onStartMalwareScan,
 }: ScanConfigurationSectionProps) {
     const selectedTarget = targets.find(
         (target) => String(target.id) === selectedTargetId,
     );
     const selectedTargetVerified = selectedTarget?.isVerified === true;
-    const busy = submitting || malwareSubmitting;
     const startDisabled =
-        busy ||
+        submitting ||
         !selectedTargetId ||
         !selectedProfileId ||
         !selectedTargetVerified;
@@ -174,56 +169,28 @@ function ScanConfigurationSection({
                             ? 'Target must be approved by an admin approver before scanning.'
                             : scanStartedNotice
                               ? 'Scan job started and synced to database.'
-                              : malwareStartedNotice
-                                ? 'Malware detection job started.'
-                                : preferredScanType === 'malware'
-                                  ? 'Malware Detection selected. Choose a profile and start the scan.'
-                                  : 'Policy check passed. No production lockups detected.'}
+                              : 'Policy check passed. No production lockups detected.'}
                     </span>
                 </div>
-                <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row">
-                    <button
-                        type="button"
-                        disabled={startDisabled}
-                        onClick={onStartScan}
-                        className="flex cursor-pointer items-center justify-center gap-2 rounded-lg bg-[#38bdf8] px-5 py-3 text-xs font-semibold tracking-wide text-[#00113f] shadow-md transition-all hover:bg-[#38bdf8]/90 disabled:opacity-60"
-                    >
-                        <span className="material-symbols-outlined text-[18px]">
-                            {scanStartedNotice
-                                ? 'check_circle'
-                                : 'rocket_launch'}
-                        </span>
-                        <span>
-                            {submitting
-                                ? 'Starting...'
-                                : !selectedTargetVerified
-                                  ? 'Awaiting Approval'
-                                  : scanStartedNotice
-                                    ? 'Started'
-                                    : 'Vulnerability'}
-                        </span>
-                    </button>
-
-                    <button
-                        type="button"
-                        disabled={startDisabled}
-                        onClick={onStartMalwareScan}
-                        className="flex cursor-pointer items-center justify-center gap-2 rounded-lg bg-[#c084fc] px-5 py-3 text-xs font-semibold tracking-wide text-[#2e1065] shadow-md transition-all hover:bg-[#c084fc]/90 disabled:opacity-60"
-                    >
-                        <span className="material-symbols-outlined text-[18px]">
-                            {malwareStartedNotice
-                                ? 'check_circle'
-                                : 'coronavirus'}
-                        </span>
-                        <span>
-                            {malwareSubmitting
-                                ? 'Starting...'
-                                : malwareStartedNotice
-                                  ? 'Started'
-                                  : 'Malware Detection'}
-                        </span>
-                    </button>
-                </div>
+                <button
+                    type="button"
+                    disabled={startDisabled}
+                    onClick={onStartScan}
+                    className="flex w-full cursor-pointer items-center justify-center gap-2.5 rounded-lg bg-[#38bdf8] px-6 py-3 text-xs font-semibold tracking-wide text-[#00113f] shadow-md transition-all hover:bg-[#38bdf8]/90 disabled:opacity-60 sm:w-auto"
+                >
+                    <span className="material-symbols-outlined text-[18px]">
+                        {scanStartedNotice ? 'check_circle' : 'rocket_launch'}
+                    </span>
+                    <span>
+                        {submitting
+                            ? 'Starting Scan...'
+                            : !selectedTargetVerified
+                              ? 'Awaiting Approval'
+                              : scanStartedNotice
+                                ? 'Scan Started'
+                                : 'Start Security Scan'}
+                    </span>
+                </button>
             </div>
         </section>
     );

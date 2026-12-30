@@ -121,12 +121,14 @@ const PAGE_META: Record<string, { title: string; subtitle: string }> = {
         subtitle: 'Review findings and verify evidence-based fixes.',
     },
     '/malware': {
-        title: 'Malwares & Remediation',
-        subtitle: 'Review detected malware, artifacts, and quarantine status.',
+        title: 'Malware Detection',
+        subtitle:
+            'Scan a GitHub repository or ZIP archive with ClamAV or YARA.',
     },
     '/malwares': {
-        title: 'Malwares & Remediation',
-        subtitle: 'Review detected malware, artifacts, and quarantine status.',
+        title: 'Malware Detection',
+        subtitle:
+            'Scan a GitHub repository or ZIP archive with ClamAV or YARA.',
     },
     '/report': {
         title: 'Executive Reporting',

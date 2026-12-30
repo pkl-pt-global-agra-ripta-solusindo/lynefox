@@ -82,13 +82,9 @@ export interface ScanConfigurationSectionProps {
     selectedProfileId: string;
     submitting: boolean;
     scanStartedNotice: boolean;
-    malwareSubmitting: boolean;
-    malwareStartedNotice: boolean;
-    preferredScanType?: 'vulnerability' | 'malware';
     onTargetChange: (targetId: string) => void;
     onProfileChange: (profileId: string) => void;
     onStartScan: () => void;
-    onStartMalwareScan: () => void;
 }
 
 export interface ActiveScanSectionProps {

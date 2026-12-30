@@ -195,31 +195,15 @@ export default function TargetsListSection({
                                             <div className="inline-flex items-center justify-end gap-2">
                                                 {row.status === 'verified' ? (
                                                     canStartScan && (
-                                                        <>
-                                                            <Link
-                                                                href={`/scan?target_id=${row.id}${row.profileId ? `&scan_profile_id=${row.profileId}` : ''}`}
-                                                                className="flex cursor-pointer items-center gap-1 rounded-md bg-[#38bdf8] px-3 py-1.5 text-xs font-semibold text-[#00113f] shadow-sm transition-all hover:brightness-110 active:brightness-95"
-                                                            >
-                                                                <span className="material-symbols-outlined text-[14px]">
-                                                                    radar
-                                                                </span>
-                                                                <span>
-                                                                    Scan
-                                                                </span>
-                                                            </Link>
-                                                            <Link
-                                                                href={`/scan?target_id=${row.id}${row.profileId ? `&scan_profile_id=${row.profileId}` : ''}&scan_type=malware`}
-                                                                className="flex cursor-pointer items-center gap-1 rounded-md bg-[#c084fc] px-3 py-1.5 text-xs font-semibold text-[#2e1065] shadow-sm transition-all hover:brightness-110 active:brightness-95"
-                                                            >
-                                                                <span className="material-symbols-outlined text-[14px]">
-                                                                    coronavirus
-                                                                </span>
-                                                                <span>
-                                                                    Malware
-                                                                    Detection
-                                                                </span>
-                                                            </Link>
-                                                        </>
+                                                        <Link
+                                                            href={`/scan?target_id=${row.id}${row.profileId ? `&scan_profile_id=${row.profileId}` : ''}`}
+                                                            className="flex cursor-pointer items-center gap-1 rounded-md bg-[#38bdf8] px-3 py-1.5 text-xs font-semibold text-[#00113f] shadow-sm transition-all hover:brightness-110 active:brightness-95"
+                                                        >
+                                                            <span className="material-symbols-outlined text-[14px]">
+                                                                radar
+                                                            </span>
+                                                            <span>Scan</span>
+                                                        </Link>
                                                     )
                                                 ) : canApproveTarget ? (
                                                     <button

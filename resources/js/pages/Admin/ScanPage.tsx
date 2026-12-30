@@ -18,8 +18,6 @@ export default function ScanPage({
     const params = new URLSearchParams(url.split('?')[1] ?? '');
     const requestedTargetId = params.get('target_id');
     const requestedProfileId = params.get('scan_profile_id');
-    const preferredScanType: 'vulnerability' | 'malware' =
-        params.get('scan_type') === 'malware' ? 'malware' : 'vulnerability';
 
     const [selectedTargetId, setSelectedTargetId] = useState<string>(() => {
         if (
@@ -48,8 +46,6 @@ export default function ScanPage({
     });
     const [submitting, setSubmitting] = useState(false);
     const [scanStartedNotice, setScanStartedNotice] = useState(false);
-    const [malwareSubmitting, setMalwareSubmitting] = useState(false);
-    const [malwareStartedNotice, setMalwareStartedNotice] = useState(false);
     const [updatingStatus, setUpdatingStatus] = useState(false);
     const [scanError, setScanError] = useState<string | null>(null);
     const [completedScanId, setCompletedScanId] = useState<number | null>(null);
@@ -111,13 +107,7 @@ export default function ScanPage({
             (item) => String(item.id) === selectedProfileId,
         );
 
-        if (
-            !target ||
-            !target.isVerified ||
-            !profile ||
-            submitting ||
-            malwareSubmitting
-        ) {
+        if (!target || !target.isVerified || !profile || submitting) {
             return;
         }
 
@@ -179,36 +169,6 @@ export default function ScanPage({
         );
     };
 
-    const handleStartMalwareScan = () => {
-        const target = targets.find(
-            (item) => String(item.id) === selectedTargetId,
-        );
-
-        const profile = scanProfiles.find(
-            (item) => String(item.id) === selectedProfileId,
-        );
-
-        if (
-            !target ||
-            !target.isVerified ||
-            !profile ||
-            malwareSubmitting ||
-            submitting
-        ) {
-            return;
-        }
-
-        setScanError(null);
-        setMalwareSubmitting(true);
-
-        // shortcut: malware scanning is simulated on the client until a malware scanner backend exists.
-        window.setTimeout(() => {
-            setMalwareSubmitting(false);
-            setMalwareStartedNotice(true);
-            window.setTimeout(() => setMalwareStartedNotice(false), 2500);
-        }, 600);
-    };
-
     const handleUpdateStatus = (nextStatus: string) => {
         if (!activeScan || updatingStatus) {
             return;
@@ -246,13 +206,9 @@ export default function ScanPage({
                         selectedProfileId={selectedProfileId}
                         submitting={submitting}
                         scanStartedNotice={scanStartedNotice}
-                        malwareSubmitting={malwareSubmitting}
-                        malwareStartedNotice={malwareStartedNotice}
-                        preferredScanType={preferredScanType}
                         onTargetChange={setSelectedTargetId}
                         onProfileChange={setSelectedProfileId}
                         onStartScan={handleStartScan}
-                        onStartMalwareScan={handleStartMalwareScan}
                     />
                 </div>
 

@@ -31,6 +31,7 @@ use Illuminate\Support\Facades\Storage;
  * @property-read Collection<int, Vulnerability> $approvedVulnerabilities
  * @property-read Collection<int, VulnerabilityReview> $vulnerabilityReviews
  * @property-read Collection<int, Report> $generatedReports
+ * @property-read Collection<int, ScanSource> $scanSources
  */
 #[Fillable(['name', 'email', 'password', 'role'])]
 #[Hidden(['password', 'remember_token', 'avatar_path'])]
@@ -103,6 +104,11 @@ class User extends Authenticatable
     public function systemNotifications(): HasMany
     {
         return $this->hasMany(SystemNotification::class);
+    }
+
+    public function scanSources(): HasMany
+    {
+        return $this->hasMany(ScanSource::class, 'created_by');
     }
 
     /**

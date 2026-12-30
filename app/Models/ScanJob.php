@@ -27,6 +27,7 @@ use Illuminate\Support\Carbon;
  * @property-read ScanProfile $scanProfile
  * @property-read Collection<int, Vulnerability> $vulnerabilities
  * @property-read Collection<int, Report> $reports
+ * @property-read Collection<int, ScanEngineRun> $engineRuns
  */
 #[Fillable(['zap_scan_id', 'spider_scan_id', 'ascan_scan_id', 'ajax_spider_enabled', 'status', 'progress', 'started_at', 'finished_at'])]
 class ScanJob extends Model
@@ -94,5 +95,10 @@ class ScanJob extends Model
     public function reports(): HasMany
     {
         return $this->hasMany(Report::class);
+    }
+
+    public function engineRuns(): HasMany
+    {
+        return $this->hasMany(ScanEngineRun::class);
     }
 }

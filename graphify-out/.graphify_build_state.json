@@ -1,17 +1,1 @@
-{
-    "ambiguous_scale": "",
-    "code_only": true,
-    "epoch": "v0.9.129-s66-g8e49138c4a55",
-    "excludes": [],
-    "follow_symlinks": false,
-    "full_clean": false,
-    "gitignore": true,
-    "graph_mtime_ns": 1798430841043936130,
-    "graph_size": 1029205,
-    "html_present": true,
-    "no_cluster": false,
-    "rcfile": "",
-    "scan_digest": "353e17b10dcc4fa099e440850f5b6522",
-    "scan_root": "/srv/http/Organization/pkl-pt-global-agra-ripta-solusindo/lynefox",
-    "viz_node_limit": ""
-}
+{"ambiguous_scale": "", "code_only": true, "epoch": "v0.9.129-s66-g8e49138c4a55", "excludes": [], "follow_symlinks": false, "full_clean": false, "gitignore": true, "graph_mtime_ns": 1798615736795959969, "graph_size": 1024984, "html_present": true, "no_cluster": false, "rcfile": "", "scan_digest": "22494ce430f0b4b9e78c562d1eef6312", "scan_root": "/srv/http/Organization/pkl-pt-global-agra-ripta-solusindo/lynefox", "viz_node_limit": ""}
