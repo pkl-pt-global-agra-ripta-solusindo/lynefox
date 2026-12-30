@@ -3,6 +3,7 @@
 
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\GlobalController;
+use App\Http\Controllers\MalwareScanController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\RegisterController;
@@ -69,4 +70,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/evidence/{review}', [VulnerabilityReviewController::class, 'downloadEvidence'])->name('evidence.download');
 
     Route::get('/reports', [ReportController::class, 'index'])->name('reports.index');
+    
+    Route::post('/malware-scans', [MalwareScanController::class, 'store'])
+    ->name('malware-scans.store');
 });

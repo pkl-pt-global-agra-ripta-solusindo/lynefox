@@ -1,1 +1,581 @@
-{"nodes": [{"id": "$graphify-root$_app_models_user_php", "label": "User.php", "file_type": "code", "source_file": "app/Models/User.php", "source_location": "L1"}, {"id": "$graphify-root$_app_models_user_user", "label": "User", "file_type": "code", "source_file": "app/Models/User.php", "source_location": "L36", "metadata": {"type_path": "User"}, "_callable": true, "_callable_class": true}, {"id": "authenticatable", "label": "Authenticatable", "file_type": "code", "source_file": "", "source_location": ""}, {"id": "hasfactory", "label": "HasFactory", "file_type": "code", "source_file": "", "source_location": ""}, {"id": "notifiable", "label": "Notifiable", "file_type": "code", "source_file": "", "source_location": ""}, {"id": "$graphify-root$_app_models_user_user_casts", "label": ".casts()", "file_type": "code", "source_file": "app/Models/User.php", "source_location": "L61", "_callable": true}, {"id": "$graphify-root$_app_models_user_user_ischecker", "label": ".isChecker()", "file_type": "code", "source_file": "app/Models/User.php", "source_location": "L69", "_callable": true}, {"id": "$graphify-root$_app_models_user_user_isapprover", "label": ".isApprover()", "file_type": "code", "source_file": "app/Models/User.php", "source_location": "L74", "_callable": true}, {"id": "$graphify-root$_app_models_user_user_ismaster", "label": ".isMaster()", "file_type": "code", "source_file": "app/Models/User.php", "source_location": "L79", "_callable": true}, {"id": "$graphify-root$_app_models_user_user_createdtargets", "label": ".createdTargets()", "file_type": "code", "source_file": "app/Models/User.php", "source_location": "L84", "_callable": true}, {"id": "hasmany", "label": "HasMany", "file_type": "code", "source_file": "", "source_location": "", "origin_file": "$graphify-root$/app/Models/User.php"}, {"id": "$graphify-root$_app_models_user_user_approvedvulnerabilities", "label": ".approvedVulnerabilities()", "file_type": "code", "source_file": "app/Models/User.php", "source_location": "L89", "_callable": true}, {"id": "$graphify-root$_app_models_user_user_vulnerabilityreviews", "label": ".vulnerabilityReviews()", "file_type": "code", "source_file": "app/Models/User.php", "source_location": "L94", "_callable": true}, {"id": "$graphify-root$_app_models_user_user_generatedreports", "label": ".generatedReports()", "file_type": "code", "source_file": "app/Models/User.php", "source_location": "L99", "_callable": true}, {"id": "$graphify-root$_app_models_user_user_systemnotifications", "label": ".systemNotifications()", "file_type": "code", "source_file": "app/Models/User.php", "source_location": "L104", "_callable": true}, {"id": "$graphify-root$_app_models_user_user_scansources", "label": ".scanSources()", "file_type": "code", "source_file": "app/Models/User.php", "source_location": "L109", "_callable": true}, {"id": "$graphify-root$_app_models_user_user_avatar", "label": ".avatar()", "file_type": "code", "source_file": "app/Models/User.php", "source_location": "L117", "_callable": true}, {"id": "attribute", "label": "Attribute", "file_type": "code", "source_file": "", "source_location": "", "origin_file": "$graphify-root$/app/Models/User.php"}, {"id": "$graphify-root$_app_models_user_closure_1", "label": "{closure#1}()", "file_type": "code", "source_file": "app/Models/User.php", "source_location": "L120", "_callable": true}], "edges": [{"source": "$graphify-root$_app_models_user_php", "target": "userfactory", "relation": "imports", "context": "import", "confidence": "EXTRACTED", "source_file": "app/Models/User.php", "source_location": "L6", "weight": 1.0}, {"source": "$graphify-root$_app_models_user_php", "target": "fillable", "relation": "imports", "context": "import", "confidence": "EXTRACTED", "source_file": "app/Models/User.php", "source_location": "L7", "weight": 1.0}, {"source": "$graphify-root$_app_models_user_php", "target": "hidden", "relation": "imports", "context": "import", "confidence": "EXTRACTED", "source_file": "app/Models/User.php", "source_location": "L8", "weight": 1.0}, {"source": "$graphify-root$_app_models_user_php", "target": "attribute", "relation": "imports", "context": "import", "confidence": "EXTRACTED", "source_file": "app/Models/User.php", "source_location": "L9", "weight": 1.0}, {"source": "$graphify-root$_app_models_user_php", "target": "collection", "relation": "imports", "context": "import", "confidence": "EXTRACTED", "source_file": "app/Models/User.php", "source_location": "L10", "weight": 1.0}, {"source": "$graphify-root$_app_models_user_php", "target": "hasfactory", "relation": "imports", "context": "import", "confidence": "EXTRACTED", "source_file": "app/Models/User.php", "source_location": "L11", "weight": 1.0}, {"source": "$graphify-root$_app_models_user_php", "target": "hasmany", "relation": "imports", "context": "import", "confidence": "EXTRACTED", "source_file": "app/Models/User.php", "source_location": "L12", "weight": 1.0}, {"source": "$graphify-root$_app_models_user_php", "target": "authenticatable", "relation": "imports", "context": "import", "confidence": "EXTRACTED", "source_file": "app/Models/User.php", "source_location": "L13", "weight": 1.0}, {"source": "$graphify-root$_app_models_user_php", "target": "notifiable", "relation": "imports", "context": "import", "confidence": "EXTRACTED", "source_file": "app/Models/User.php", "source_location": "L14", "weight": 1.0}, {"source": "$graphify-root$_app_models_user_php", "target": "carbon", "relation": "imports", "context": "import", "confidence": "EXTRACTED", "source_file": "app/Models/User.php", "source_location": "L15", "weight": 1.0}, {"source": "$graphify-root$_app_models_user_php", "target": "storage", "relation": "imports", "context": "import", "confidence": "EXTRACTED", "source_file": "app/Models/User.php", "source_location": "L16", "weight": 1.0}, {"source": "$graphify-root$_app_models_user_php", "target": "$graphify-root$_app_models_user_user", "relation": "contains", "confidence": "EXTRACTED", "source_file": "app/Models/User.php", "source_location": "L36", "weight": 1.0}, {"source": "$graphify-root$_app_models_user_user", "target": "authenticatable", "relation": "inherits", "confidence": "EXTRACTED", "source_file": "app/Models/User.php", "source_location": "L38", "weight": 1.0}, {"source": "$graphify-root$_app_models_user_user", "target": "hasfactory", "relation": "mixes_in", "confidence": "EXTRACTED", "source_file": "app/Models/User.php", "source_location": "L41", "weight": 1.0}, {"source": "$graphify-root$_app_models_user_user", "target": "notifiable", "relation": "mixes_in", "confidence": "EXTRACTED", "source_file": "app/Models/User.php", "source_location": "L41", "weight": 1.0}, {"source": "$graphify-root$_app_models_user_user", "target": "$graphify-root$_app_models_user_user_casts", "relation": "method", "confidence": "EXTRACTED", "source_file": "app/Models/User.php", "source_location": "L61", "weight": 1.0}, {"source": "$graphify-root$_app_models_user_user", "target": "$graphify-root$_app_models_user_user_ischecker", "relation": "method", "confidence": "EXTRACTED", "source_file": "app/Models/User.php", "source_location": "L69", "weight": 1.0}, {"source": "$graphify-root$_app_models_user_user", "target": "$graphify-root$_app_models_user_user_isapprover", "relation": "method", "confidence": "EXTRACTED", "source_file": "app/Models/User.php", "source_location": "L74", "weight": 1.0}, {"source": "$graphify-root$_app_models_user_user", "target": "$graphify-root$_app_models_user_user_ismaster", "relation": "method", "confidence": "EXTRACTED", "source_file": "app/Models/User.php", "source_location": "L79", "weight": 1.0}, {"source": "$graphify-root$_app_models_user_user", "target": "$graphify-root$_app_models_user_user_createdtargets", "relation": "method", "confidence": "EXTRACTED", "source_file": "app/Models/User.php", "source_location": "L84", "weight": 1.0}, {"source": "$graphify-root$_app_models_user_user_createdtargets", "target": "hasmany", "relation": "references", "confidence": "EXTRACTED", "source_file": "app/Models/User.php", "source_location": "L84", "weight": 1.0, "context": "return_type"}, {"source": "$graphify-root$_app_models_user_user", "target": "$graphify-root$_app_models_user_user_approvedvulnerabilities", "relation": "method", "confidence": "EXTRACTED", "source_file": "app/Models/User.php", "source_location": "L89", "weight": 1.0}, {"source": "$graphify-root$_app_models_user_user_approvedvulnerabilities", "target": "hasmany", "relation": "references", "confidence": "EXTRACTED", "source_file": "app/Models/User.php", "source_location": "L89", "weight": 1.0, "context": "return_type"}, {"source": "$graphify-root$_app_models_user_user", "target": "$graphify-root$_app_models_user_user_vulnerabilityreviews", "relation": "method", "confidence": "EXTRACTED", "source_file": "app/Models/User.php", "source_location": "L94", "weight": 1.0}, {"source": "$graphify-root$_app_models_user_user_vulnerabilityreviews", "target": "hasmany", "relation": "references", "confidence": "EXTRACTED", "source_file": "app/Models/User.php", "source_location": "L94", "weight": 1.0, "context": "return_type"}, {"source": "$graphify-root$_app_models_user_user", "target": "$graphify-root$_app_models_user_user_generatedreports", "relation": "method", "confidence": "EXTRACTED", "source_file": "app/Models/User.php", "source_location": "L99", "weight": 1.0}, {"source": "$graphify-root$_app_models_user_user_generatedreports", "target": "hasmany", "relation": "references", "confidence": "EXTRACTED", "source_file": "app/Models/User.php", "source_location": "L99", "weight": 1.0, "context": "return_type"}, {"source": "$graphify-root$_app_models_user_user", "target": "$graphify-root$_app_models_user_user_systemnotifications", "relation": "method", "confidence": "EXTRACTED", "source_file": "app/Models/User.php", "source_location": "L104", "weight": 1.0}, {"source": "$graphify-root$_app_models_user_user_systemnotifications", "target": "hasmany", "relation": "references", "confidence": "EXTRACTED", "source_file": "app/Models/User.php", "source_location": "L104", "weight": 1.0, "context": "return_type"}, {"source": "$graphify-root$_app_models_user_user", "target": "$graphify-root$_app_models_user_user_scansources", "relation": "method", "confidence": "EXTRACTED", "source_file": "app/Models/User.php", "source_location": "L109", "weight": 1.0}, {"source": "$graphify-root$_app_models_user_user_scansources", "target": "hasmany", "relation": "references", "confidence": "EXTRACTED", "source_file": "app/Models/User.php", "source_location": "L109", "weight": 1.0, "context": "return_type"}, {"source": "$graphify-root$_app_models_user_user", "target": "$graphify-root$_app_models_user_user_avatar", "relation": "method", "confidence": "EXTRACTED", "source_file": "app/Models/User.php", "source_location": "L117", "weight": 1.0}, {"source": "$graphify-root$_app_models_user_user_avatar", "target": "attribute", "relation": "references", "confidence": "EXTRACTED", "source_file": "app/Models/User.php", "source_location": "L117", "weight": 1.0, "context": "return_type"}, {"source": "$graphify-root$_app_models_user_php", "target": "$graphify-root$_app_models_user_closure_1", "relation": "contains", "confidence": "EXTRACTED", "source_file": "app/Models/User.php", "source_location": "L120", "weight": 1.0}], "raw_calls": [{"caller_nid": "$graphify-root$_app_models_user_user_ischecker", "callee": "in_array", "is_member_call": false, "source_file": "app/Models/User.php", "source_location": "L71", "receiver": null, "php_scoped": false}, {"caller_nid": "$graphify-root$_app_models_user_user_isapprover", "callee": "in_array", "is_member_call": false, "source_file": "app/Models/User.php", "source_location": "L76", "receiver": null, "php_scoped": false}, {"caller_nid": "$graphify-root$_app_models_user_user_createdtargets", "callee": "hasMany", "is_member_call": true, "source_file": "app/Models/User.php", "source_location": "L86", "receiver": "this", "php_scoped": false}, {"caller_nid": "$graphify-root$_app_models_user_user_approvedvulnerabilities", "callee": "hasMany", "is_member_call": true, "source_file": "app/Models/User.php", "source_location": "L91", "receiver": "this", "php_scoped": false}, {"caller_nid": "$graphify-root$_app_models_user_user_vulnerabilityreviews", "callee": "hasMany", "is_member_call": true, "source_file": "app/Models/User.php", "source_location": "L96", "receiver": "this", "php_scoped": false}, {"caller_nid": "$graphify-root$_app_models_user_user_generatedreports", "callee": "hasMany", "is_member_call": true, "source_file": "app/Models/User.php", "source_location": "L101", "receiver": "this", "php_scoped": false}, {"caller_nid": "$graphify-root$_app_models_user_user_systemnotifications", "callee": "hasMany", "is_member_call": true, "source_file": "app/Models/User.php", "source_location": "L106", "receiver": "this", "php_scoped": false}, {"caller_nid": "$graphify-root$_app_models_user_user_scansources", "callee": "hasMany", "is_member_call": true, "source_file": "app/Models/User.php", "source_location": "L111", "receiver": "this", "php_scoped": false}, {"caller_nid": "$graphify-root$_app_models_user_user_avatar", "callee": "make", "is_member_call": true, "source_file": "app/Models/User.php", "source_location": "L119", "receiver": "Attribute", "php_scoped": true}, {"caller_nid": "$graphify-root$_app_models_user_closure_1", "callee": "url", "is_member_call": true, "source_file": "app/Models/User.php", "source_location": "L121", "receiver": null, "php_scoped": false}, {"caller_nid": "$graphify-root$_app_models_user_closure_1", "callee": "disk", "is_member_call": true, "source_file": "app/Models/User.php", "source_location": "L121", "receiver": "Storage", "php_scoped": true}]}
+{
+    "nodes": [
+        {
+            "id": "$graphify-root$_app_models_user_php",
+            "label": "User.php",
+            "file_type": "code",
+            "source_file": "app/Models/User.php",
+            "source_location": "L1"
+        },
+        {
+            "id": "$graphify-root$_app_models_user_user",
+            "label": "User",
+            "file_type": "code",
+            "source_file": "app/Models/User.php",
+            "source_location": "L36",
+            "metadata": { "type_path": "User" },
+            "_callable": true,
+            "_callable_class": true
+        },
+        {
+            "id": "authenticatable",
+            "label": "Authenticatable",
+            "file_type": "code",
+            "source_file": "",
+            "source_location": ""
+        },
+        {
+            "id": "hasfactory",
+            "label": "HasFactory",
+            "file_type": "code",
+            "source_file": "",
+            "source_location": ""
+        },
+        {
+            "id": "notifiable",
+            "label": "Notifiable",
+            "file_type": "code",
+            "source_file": "",
+            "source_location": ""
+        },
+        {
+            "id": "$graphify-root$_app_models_user_user_casts",
+            "label": ".casts()",
+            "file_type": "code",
+            "source_file": "app/Models/User.php",
+            "source_location": "L61",
+            "_callable": true
+        },
+        {
+            "id": "$graphify-root$_app_models_user_user_ischecker",
+            "label": ".isChecker()",
+            "file_type": "code",
+            "source_file": "app/Models/User.php",
+            "source_location": "L69",
+            "_callable": true
+        },
+        {
+            "id": "$graphify-root$_app_models_user_user_isapprover",
+            "label": ".isApprover()",
+            "file_type": "code",
+            "source_file": "app/Models/User.php",
+            "source_location": "L74",
+            "_callable": true
+        },
+        {
+            "id": "$graphify-root$_app_models_user_user_ismaster",
+            "label": ".isMaster()",
+            "file_type": "code",
+            "source_file": "app/Models/User.php",
+            "source_location": "L79",
+            "_callable": true
+        },
+        {
+            "id": "$graphify-root$_app_models_user_user_createdtargets",
+            "label": ".createdTargets()",
+            "file_type": "code",
+            "source_file": "app/Models/User.php",
+            "source_location": "L84",
+            "_callable": true
+        },
+        {
+            "id": "hasmany",
+            "label": "HasMany",
+            "file_type": "code",
+            "source_file": "",
+            "source_location": "",
+            "origin_file": "$graphify-root$/app/Models/User.php"
+        },
+        {
+            "id": "$graphify-root$_app_models_user_user_approvedvulnerabilities",
+            "label": ".approvedVulnerabilities()",
+            "file_type": "code",
+            "source_file": "app/Models/User.php",
+            "source_location": "L89",
+            "_callable": true
+        },
+        {
+            "id": "$graphify-root$_app_models_user_user_vulnerabilityreviews",
+            "label": ".vulnerabilityReviews()",
+            "file_type": "code",
+            "source_file": "app/Models/User.php",
+            "source_location": "L94",
+            "_callable": true
+        },
+        {
+            "id": "$graphify-root$_app_models_user_user_generatedreports",
+            "label": ".generatedReports()",
+            "file_type": "code",
+            "source_file": "app/Models/User.php",
+            "source_location": "L99",
+            "_callable": true
+        },
+        {
+            "id": "$graphify-root$_app_models_user_user_systemnotifications",
+            "label": ".systemNotifications()",
+            "file_type": "code",
+            "source_file": "app/Models/User.php",
+            "source_location": "L104",
+            "_callable": true
+        },
+        {
+            "id": "$graphify-root$_app_models_user_user_scansources",
+            "label": ".scanSources()",
+            "file_type": "code",
+            "source_file": "app/Models/User.php",
+            "source_location": "L109",
+            "_callable": true
+        },
+        {
+            "id": "$graphify-root$_app_models_user_user_avatar",
+            "label": ".avatar()",
+            "file_type": "code",
+            "source_file": "app/Models/User.php",
+            "source_location": "L117",
+            "_callable": true
+        },
+        {
+            "id": "attribute",
+            "label": "Attribute",
+            "file_type": "code",
+            "source_file": "",
+            "source_location": "",
+            "origin_file": "$graphify-root$/app/Models/User.php"
+        },
+        {
+            "id": "$graphify-root$_app_models_user_closure_1",
+            "label": "{closure#1}()",
+            "file_type": "code",
+            "source_file": "app/Models/User.php",
+            "source_location": "L120",
+            "_callable": true
+        }
+    ],
+    "edges": [
+        {
+            "source": "$graphify-root$_app_models_user_php",
+            "target": "userfactory",
+            "relation": "imports",
+            "context": "import",
+            "confidence": "EXTRACTED",
+            "source_file": "app/Models/User.php",
+            "source_location": "L6",
+            "weight": 1.0
+        },
+        {
+            "source": "$graphify-root$_app_models_user_php",
+            "target": "fillable",
+            "relation": "imports",
+            "context": "import",
+            "confidence": "EXTRACTED",
+            "source_file": "app/Models/User.php",
+            "source_location": "L7",
+            "weight": 1.0
+        },
+        {
+            "source": "$graphify-root$_app_models_user_php",
+            "target": "hidden",
+            "relation": "imports",
+            "context": "import",
+            "confidence": "EXTRACTED",
+            "source_file": "app/Models/User.php",
+            "source_location": "L8",
+            "weight": 1.0
+        },
+        {
+            "source": "$graphify-root$_app_models_user_php",
+            "target": "attribute",
+            "relation": "imports",
+            "context": "import",
+            "confidence": "EXTRACTED",
+            "source_file": "app/Models/User.php",
+            "source_location": "L9",
+            "weight": 1.0
+        },
+        {
+            "source": "$graphify-root$_app_models_user_php",
+            "target": "collection",
+            "relation": "imports",
+            "context": "import",
+            "confidence": "EXTRACTED",
+            "source_file": "app/Models/User.php",
+            "source_location": "L10",
+            "weight": 1.0
+        },
+        {
+            "source": "$graphify-root$_app_models_user_php",
+            "target": "hasfactory",
+            "relation": "imports",
+            "context": "import",
+            "confidence": "EXTRACTED",
+            "source_file": "app/Models/User.php",
+            "source_location": "L11",
+            "weight": 1.0
+        },
+        {
+            "source": "$graphify-root$_app_models_user_php",
+            "target": "hasmany",
+            "relation": "imports",
+            "context": "import",
+            "confidence": "EXTRACTED",
+            "source_file": "app/Models/User.php",
+            "source_location": "L12",
+            "weight": 1.0
+        },
+        {
+            "source": "$graphify-root$_app_models_user_php",
+            "target": "authenticatable",
+            "relation": "imports",
+            "context": "import",
+            "confidence": "EXTRACTED",
+            "source_file": "app/Models/User.php",
+            "source_location": "L13",
+            "weight": 1.0
+        },
+        {
+            "source": "$graphify-root$_app_models_user_php",
+            "target": "notifiable",
+            "relation": "imports",
+            "context": "import",
+            "confidence": "EXTRACTED",
+            "source_file": "app/Models/User.php",
+            "source_location": "L14",
+            "weight": 1.0
+        },
+        {
+            "source": "$graphify-root$_app_models_user_php",
+            "target": "carbon",
+            "relation": "imports",
+            "context": "import",
+            "confidence": "EXTRACTED",
+            "source_file": "app/Models/User.php",
+            "source_location": "L15",
+            "weight": 1.0
+        },
+        {
+            "source": "$graphify-root$_app_models_user_php",
+            "target": "storage",
+            "relation": "imports",
+            "context": "import",
+            "confidence": "EXTRACTED",
+            "source_file": "app/Models/User.php",
+            "source_location": "L16",
+            "weight": 1.0
+        },
+        {
+            "source": "$graphify-root$_app_models_user_php",
+            "target": "$graphify-root$_app_models_user_user",
+            "relation": "contains",
+            "confidence": "EXTRACTED",
+            "source_file": "app/Models/User.php",
+            "source_location": "L36",
+            "weight": 1.0
+        },
+        {
+            "source": "$graphify-root$_app_models_user_user",
+            "target": "authenticatable",
+            "relation": "inherits",
+            "confidence": "EXTRACTED",
+            "source_file": "app/Models/User.php",
+            "source_location": "L38",
+            "weight": 1.0
+        },
+        {
+            "source": "$graphify-root$_app_models_user_user",
+            "target": "hasfactory",
+            "relation": "mixes_in",
+            "confidence": "EXTRACTED",
+            "source_file": "app/Models/User.php",
+            "source_location": "L41",
+            "weight": 1.0
+        },
+        {
+            "source": "$graphify-root$_app_models_user_user",
+            "target": "notifiable",
+            "relation": "mixes_in",
+            "confidence": "EXTRACTED",
+            "source_file": "app/Models/User.php",
+            "source_location": "L41",
+            "weight": 1.0
+        },
+        {
+            "source": "$graphify-root$_app_models_user_user",
+            "target": "$graphify-root$_app_models_user_user_casts",
+            "relation": "method",
+            "confidence": "EXTRACTED",
+            "source_file": "app/Models/User.php",
+            "source_location": "L61",
+            "weight": 1.0
+        },
+        {
+            "source": "$graphify-root$_app_models_user_user",
+            "target": "$graphify-root$_app_models_user_user_ischecker",
+            "relation": "method",
+            "confidence": "EXTRACTED",
+            "source_file": "app/Models/User.php",
+            "source_location": "L69",
+            "weight": 1.0
+        },
+        {
+            "source": "$graphify-root$_app_models_user_user",
+            "target": "$graphify-root$_app_models_user_user_isapprover",
+            "relation": "method",
+            "confidence": "EXTRACTED",
+            "source_file": "app/Models/User.php",
+            "source_location": "L74",
+            "weight": 1.0
+        },
+        {
+            "source": "$graphify-root$_app_models_user_user",
+            "target": "$graphify-root$_app_models_user_user_ismaster",
+            "relation": "method",
+            "confidence": "EXTRACTED",
+            "source_file": "app/Models/User.php",
+            "source_location": "L79",
+            "weight": 1.0
+        },
+        {
+            "source": "$graphify-root$_app_models_user_user",
+            "target": "$graphify-root$_app_models_user_user_createdtargets",
+            "relation": "method",
+            "confidence": "EXTRACTED",
+            "source_file": "app/Models/User.php",
+            "source_location": "L84",
+            "weight": 1.0
+        },
+        {
+            "source": "$graphify-root$_app_models_user_user_createdtargets",
+            "target": "hasmany",
+            "relation": "references",
+            "confidence": "EXTRACTED",
+            "source_file": "app/Models/User.php",
+            "source_location": "L84",
+            "weight": 1.0,
+            "context": "return_type"
+        },
+        {
+            "source": "$graphify-root$_app_models_user_user",
+            "target": "$graphify-root$_app_models_user_user_approvedvulnerabilities",
+            "relation": "method",
+            "confidence": "EXTRACTED",
+            "source_file": "app/Models/User.php",
+            "source_location": "L89",
+            "weight": 1.0
+        },
+        {
+            "source": "$graphify-root$_app_models_user_user_approvedvulnerabilities",
+            "target": "hasmany",
+            "relation": "references",
+            "confidence": "EXTRACTED",
+            "source_file": "app/Models/User.php",
+            "source_location": "L89",
+            "weight": 1.0,
+            "context": "return_type"
+        },
+        {
+            "source": "$graphify-root$_app_models_user_user",
+            "target": "$graphify-root$_app_models_user_user_vulnerabilityreviews",
+            "relation": "method",
+            "confidence": "EXTRACTED",
+            "source_file": "app/Models/User.php",
+            "source_location": "L94",
+            "weight": 1.0
+        },
+        {
+            "source": "$graphify-root$_app_models_user_user_vulnerabilityreviews",
+            "target": "hasmany",
+            "relation": "references",
+            "confidence": "EXTRACTED",
+            "source_file": "app/Models/User.php",
+            "source_location": "L94",
+            "weight": 1.0,
+            "context": "return_type"
+        },
+        {
+            "source": "$graphify-root$_app_models_user_user",
+            "target": "$graphify-root$_app_models_user_user_generatedreports",
+            "relation": "method",
+            "confidence": "EXTRACTED",
+            "source_file": "app/Models/User.php",
+            "source_location": "L99",
+            "weight": 1.0
+        },
+        {
+            "source": "$graphify-root$_app_models_user_user_generatedreports",
+            "target": "hasmany",
+            "relation": "references",
+            "confidence": "EXTRACTED",
+            "source_file": "app/Models/User.php",
+            "source_location": "L99",
+            "weight": 1.0,
+            "context": "return_type"
+        },
+        {
+            "source": "$graphify-root$_app_models_user_user",
+            "target": "$graphify-root$_app_models_user_user_systemnotifications",
+            "relation": "method",
+            "confidence": "EXTRACTED",
+            "source_file": "app/Models/User.php",
+            "source_location": "L104",
+            "weight": 1.0
+        },
+        {
+            "source": "$graphify-root$_app_models_user_user_systemnotifications",
+            "target": "hasmany",
+            "relation": "references",
+            "confidence": "EXTRACTED",
+            "source_file": "app/Models/User.php",
+            "source_location": "L104",
+            "weight": 1.0,
+            "context": "return_type"
+        },
+        {
+            "source": "$graphify-root$_app_models_user_user",
+            "target": "$graphify-root$_app_models_user_user_scansources",
+            "relation": "method",
+            "confidence": "EXTRACTED",
+            "source_file": "app/Models/User.php",
+            "source_location": "L109",
+            "weight": 1.0
+        },
+        {
+            "source": "$graphify-root$_app_models_user_user_scansources",
+            "target": "hasmany",
+            "relation": "references",
+            "confidence": "EXTRACTED",
+            "source_file": "app/Models/User.php",
+            "source_location": "L109",
+            "weight": 1.0,
+            "context": "return_type"
+        },
+        {
+            "source": "$graphify-root$_app_models_user_user",
+            "target": "$graphify-root$_app_models_user_user_avatar",
+            "relation": "method",
+            "confidence": "EXTRACTED",
+            "source_file": "app/Models/User.php",
+            "source_location": "L117",
+            "weight": 1.0
+        },
+        {
+            "source": "$graphify-root$_app_models_user_user_avatar",
+            "target": "attribute",
+            "relation": "references",
+            "confidence": "EXTRACTED",
+            "source_file": "app/Models/User.php",
+            "source_location": "L117",
+            "weight": 1.0,
+            "context": "return_type"
+        },
+        {
+            "source": "$graphify-root$_app_models_user_php",
+            "target": "$graphify-root$_app_models_user_closure_1",
+            "relation": "contains",
+            "confidence": "EXTRACTED",
+            "source_file": "app/Models/User.php",
+            "source_location": "L120",
+            "weight": 1.0
+        }
+    ],
+    "raw_calls": [
+        {
+            "caller_nid": "$graphify-root$_app_models_user_user_ischecker",
+            "callee": "in_array",
+            "is_member_call": false,
+            "source_file": "app/Models/User.php",
+            "source_location": "L71",
+            "receiver": null,
+            "php_scoped": false
+        },
+        {
+            "caller_nid": "$graphify-root$_app_models_user_user_isapprover",
+            "callee": "in_array",
+            "is_member_call": false,
+            "source_file": "app/Models/User.php",
+            "source_location": "L76",
+            "receiver": null,
+            "php_scoped": false
+        },
+        {
+            "caller_nid": "$graphify-root$_app_models_user_user_createdtargets",
+            "callee": "hasMany",
+            "is_member_call": true,
+            "source_file": "app/Models/User.php",
+            "source_location": "L86",
+            "receiver": "this",
+            "php_scoped": false
+        },
+        {
+            "caller_nid": "$graphify-root$_app_models_user_user_approvedvulnerabilities",
+            "callee": "hasMany",
+            "is_member_call": true,
+            "source_file": "app/Models/User.php",
+            "source_location": "L91",
+            "receiver": "this",
+            "php_scoped": false
+        },
+        {
+            "caller_nid": "$graphify-root$_app_models_user_user_vulnerabilityreviews",
+            "callee": "hasMany",
+            "is_member_call": true,
+            "source_file": "app/Models/User.php",
+            "source_location": "L96",
+            "receiver": "this",
+            "php_scoped": false
+        },
+        {
+            "caller_nid": "$graphify-root$_app_models_user_user_generatedreports",
+            "callee": "hasMany",
+            "is_member_call": true,
+            "source_file": "app/Models/User.php",
+            "source_location": "L101",
+            "receiver": "this",
+            "php_scoped": false
+        },
+        {
+            "caller_nid": "$graphify-root$_app_models_user_user_systemnotifications",
+            "callee": "hasMany",
+            "is_member_call": true,
+            "source_file": "app/Models/User.php",
+            "source_location": "L106",
+            "receiver": "this",
+            "php_scoped": false
+        },
+        {
+            "caller_nid": "$graphify-root$_app_models_user_user_scansources",
+            "callee": "hasMany",
+            "is_member_call": true,
+            "source_file": "app/Models/User.php",
+            "source_location": "L111",
+            "receiver": "this",
+            "php_scoped": false
+        },
+        {
+            "caller_nid": "$graphify-root$_app_models_user_user_avatar",
+            "callee": "make",
+            "is_member_call": true,
+            "source_file": "app/Models/User.php",
+            "source_location": "L119",
+            "receiver": "Attribute",
+            "php_scoped": true
+        },
+        {
+            "caller_nid": "$graphify-root$_app_models_user_closure_1",
+            "callee": "url",
+            "is_member_call": true,
+            "source_file": "app/Models/User.php",
+            "source_location": "L121",
+            "receiver": null,
+            "php_scoped": false
+        },
+        {
+            "caller_nid": "$graphify-root$_app_models_user_closure_1",
+            "callee": "disk",
+            "is_member_call": true,
+            "source_file": "app/Models/User.php",
+            "source_location": "L121",
+            "receiver": "Storage",
+            "php_scoped": true
+        }
+    ]
+}

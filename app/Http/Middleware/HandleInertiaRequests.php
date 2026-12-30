@@ -55,6 +55,11 @@ class HandleInertiaRequests extends Middleware
         $totalTargets = Target::query()->count();
         $verifiedTargets = Target::query()->where('is_verified', true)->count();
 
+        $uploadLimits = array_filter([
+            (int) ini_parse_quantity((string) ini_get('upload_max_filesize')),
+            (int) ini_parse_quantity((string) ini_get('post_max_size')),
+        ], static fn (int $bytes): bool => $bytes > 0);
+
         return [
             ...parent::share($request),
             'name' => config('app.name'),
@@ -70,6 +75,7 @@ class HandleInertiaRequests extends Middleware
                 'timezone' => config('app.timezone'),
                 'zapConfigured' => filled(config('services.zap.url')),
                 'zapEndpoint' => config('services.zap.url'),
+                'uploadMaxBytes' => $uploadLimits === [] ? null : min($uploadLimits),
                 'scope' => [
                     'total' => $totalTargets,
                     'verified' => $verifiedTargets,
@@ -81,6 +87,7 @@ class HandleInertiaRequests extends Middleware
             'flash' => [
                 'success' => fn (): ?string => $request->session()->get('success'),
                 'error' => fn (): ?string => $request->session()->get('error'),
+                'malwareScan' => fn (): ?array => $request->session()->get('malwareScan'),
             ],
         ];
     }

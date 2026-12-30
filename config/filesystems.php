@@ -62,6 +62,13 @@ return [
             'report' => false,
         ],
 
+        'scans' => [
+            'driver' => 'local',
+            'root' => '/var/lib/malware-detection/scans',
+            'throw' => true,
+            'report' => true,
+        ],
+
     ],
 
     /*

@@ -1,0 +1,301 @@
+{
+    "nodes": [
+        {
+            "id": "$graphify-root$_app_http_controllers_malwarescancontroller_php",
+            "label": "MalwareScanController.php",
+            "file_type": "code",
+            "source_file": "app/Http/Controllers/MalwareScanController.php",
+            "source_location": "L1"
+        },
+        {
+            "id": "$graphify-root$_app_http_controllers_malwarescancontroller_malwarescancontroller",
+            "label": "MalwareScanController",
+            "file_type": "code",
+            "source_file": "app/Http/Controllers/MalwareScanController.php",
+            "source_location": "L11",
+            "metadata": { "type_path": "MalwareScanController" },
+            "_callable": true,
+            "_callable_class": true
+        },
+        {
+            "id": "controller",
+            "label": "Controller",
+            "file_type": "code",
+            "source_file": "",
+            "source_location": ""
+        },
+        {
+            "id": "$graphify-root$_app_http_controllers_malwarescancontroller_malwarescancontroller_store",
+            "label": ".store()",
+            "file_type": "code",
+            "source_file": "app/Http/Controllers/MalwareScanController.php",
+            "source_location": "L13",
+            "_callable": true
+        },
+        {
+            "id": "request",
+            "label": "Request",
+            "file_type": "code",
+            "source_file": "",
+            "source_location": "",
+            "origin_file": "$graphify-root$/app/Http/Controllers/MalwareScanController.php"
+        },
+        {
+            "id": "redirectresponse",
+            "label": "RedirectResponse",
+            "file_type": "code",
+            "source_file": "",
+            "source_location": "",
+            "origin_file": "$graphify-root$/app/Http/Controllers/MalwareScanController.php"
+        }
+    ],
+    "edges": [
+        {
+            "source": "$graphify-root$_app_http_controllers_malwarescancontroller_php",
+            "target": "scansource",
+            "relation": "imports",
+            "context": "import",
+            "confidence": "EXTRACTED",
+            "source_file": "app/Http/Controllers/MalwareScanController.php",
+            "source_location": "L5",
+            "weight": 1.0
+        },
+        {
+            "source": "$graphify-root$_app_http_controllers_malwarescancontroller_php",
+            "target": "redirectresponse",
+            "relation": "imports",
+            "context": "import",
+            "confidence": "EXTRACTED",
+            "source_file": "app/Http/Controllers/MalwareScanController.php",
+            "source_location": "L6",
+            "weight": 1.0
+        },
+        {
+            "source": "$graphify-root$_app_http_controllers_malwarescancontroller_php",
+            "target": "request",
+            "relation": "imports",
+            "context": "import",
+            "confidence": "EXTRACTED",
+            "source_file": "app/Http/Controllers/MalwareScanController.php",
+            "source_location": "L7",
+            "weight": 1.0
+        },
+        {
+            "source": "$graphify-root$_app_http_controllers_malwarescancontroller_php",
+            "target": "storage",
+            "relation": "imports",
+            "context": "import",
+            "confidence": "EXTRACTED",
+            "source_file": "app/Http/Controllers/MalwareScanController.php",
+            "source_location": "L8",
+            "weight": 1.0
+        },
+        {
+            "source": "$graphify-root$_app_http_controllers_malwarescancontroller_php",
+            "target": "str",
+            "relation": "imports",
+            "context": "import",
+            "confidence": "EXTRACTED",
+            "source_file": "app/Http/Controllers/MalwareScanController.php",
+            "source_location": "L9",
+            "weight": 1.0
+        },
+        {
+            "source": "$graphify-root$_app_http_controllers_malwarescancontroller_php",
+            "target": "$graphify-root$_app_http_controllers_malwarescancontroller_malwarescancontroller",
+            "relation": "contains",
+            "confidence": "EXTRACTED",
+            "source_file": "app/Http/Controllers/MalwareScanController.php",
+            "source_location": "L11",
+            "weight": 1.0
+        },
+        {
+            "source": "$graphify-root$_app_http_controllers_malwarescancontroller_malwarescancontroller",
+            "target": "controller",
+            "relation": "inherits",
+            "confidence": "EXTRACTED",
+            "source_file": "app/Http/Controllers/MalwareScanController.php",
+            "source_location": "L11",
+            "weight": 1.0
+        },
+        {
+            "source": "$graphify-root$_app_http_controllers_malwarescancontroller_malwarescancontroller",
+            "target": "$graphify-root$_app_http_controllers_malwarescancontroller_malwarescancontroller_store",
+            "relation": "method",
+            "confidence": "EXTRACTED",
+            "source_file": "app/Http/Controllers/MalwareScanController.php",
+            "source_location": "L13",
+            "weight": 1.0
+        },
+        {
+            "source": "$graphify-root$_app_http_controllers_malwarescancontroller_malwarescancontroller_store",
+            "target": "request",
+            "relation": "references",
+            "confidence": "EXTRACTED",
+            "source_file": "app/Http/Controllers/MalwareScanController.php",
+            "source_location": "L13",
+            "weight": 1.0,
+            "context": "parameter_type"
+        },
+        {
+            "source": "$graphify-root$_app_http_controllers_malwarescancontroller_malwarescancontroller_store",
+            "target": "redirectresponse",
+            "relation": "references",
+            "confidence": "EXTRACTED",
+            "source_file": "app/Http/Controllers/MalwareScanController.php",
+            "source_location": "L13",
+            "weight": 1.0,
+            "context": "return_type"
+        }
+    ],
+    "raw_calls": [
+        {
+            "caller_nid": "$graphify-root$_app_http_controllers_malwarescancontroller_malwarescancontroller_store",
+            "callee": "validate",
+            "is_member_call": true,
+            "source_file": "app/Http/Controllers/MalwareScanController.php",
+            "source_location": "L15",
+            "receiver": "request",
+            "php_scoped": false
+        },
+        {
+            "caller_nid": "$graphify-root$_app_http_controllers_malwarescancontroller_malwarescancontroller_store",
+            "callee": "uuid",
+            "is_member_call": true,
+            "source_file": "app/Http/Controllers/MalwareScanController.php",
+            "source_location": "L24",
+            "receiver": "Str",
+            "php_scoped": true
+        },
+        {
+            "caller_nid": "$graphify-root$_app_http_controllers_malwarescancontroller_malwarescancontroller_store",
+            "callee": "disk",
+            "is_member_call": true,
+            "source_file": "app/Http/Controllers/MalwareScanController.php",
+            "source_location": "L25",
+            "receiver": "Storage",
+            "php_scoped": true
+        },
+        {
+            "caller_nid": "$graphify-root$_app_http_controllers_malwarescancontroller_malwarescancontroller_store",
+            "callee": "makeDirectory",
+            "is_member_call": true,
+            "source_file": "app/Http/Controllers/MalwareScanController.php",
+            "source_location": "L27",
+            "receiver": "disk",
+            "php_scoped": false
+        },
+        {
+            "caller_nid": "$graphify-root$_app_http_controllers_malwarescancontroller_malwarescancontroller_store",
+            "callee": "makeDirectory",
+            "is_member_call": true,
+            "source_file": "app/Http/Controllers/MalwareScanController.php",
+            "source_location": "L28",
+            "receiver": "disk",
+            "php_scoped": false
+        },
+        {
+            "caller_nid": "$graphify-root$_app_http_controllers_malwarescancontroller_malwarescancontroller_store",
+            "callee": "getClientOriginalName",
+            "is_member_call": true,
+            "source_file": "app/Http/Controllers/MalwareScanController.php",
+            "source_location": "L31",
+            "receiver": "file",
+            "php_scoped": false
+        },
+        {
+            "caller_nid": "$graphify-root$_app_http_controllers_malwarescancontroller_malwarescancontroller_store",
+            "callee": "storeAs",
+            "is_member_call": true,
+            "source_file": "app/Http/Controllers/MalwareScanController.php",
+            "source_location": "L32",
+            "receiver": "file",
+            "php_scoped": false
+        },
+        {
+            "caller_nid": "$graphify-root$_app_http_controllers_malwarescancontroller_malwarescancontroller_store",
+            "callee": "ScanSource",
+            "is_member_call": false,
+            "source_file": "app/Http/Controllers/MalwareScanController.php",
+            "source_location": "L34",
+            "receiver": null,
+            "php_scoped": false
+        },
+        {
+            "caller_nid": "$graphify-root$_app_http_controllers_malwarescancontroller_malwarescancontroller_store",
+            "callee": "pathinfo",
+            "is_member_call": false,
+            "source_file": "app/Http/Controllers/MalwareScanController.php",
+            "source_location": "L35",
+            "receiver": null,
+            "php_scoped": false
+        },
+        {
+            "caller_nid": "$graphify-root$_app_http_controllers_malwarescancontroller_malwarescancontroller_store",
+            "callee": "associate",
+            "is_member_call": true,
+            "source_file": "app/Http/Controllers/MalwareScanController.php",
+            "source_location": "L40",
+            "receiver": null,
+            "php_scoped": false
+        },
+        {
+            "caller_nid": "$graphify-root$_app_http_controllers_malwarescancontroller_malwarescancontroller_store",
+            "callee": "creator",
+            "is_member_call": true,
+            "source_file": "app/Http/Controllers/MalwareScanController.php",
+            "source_location": "L40",
+            "receiver": "source",
+            "php_scoped": false
+        },
+        {
+            "caller_nid": "$graphify-root$_app_http_controllers_malwarescancontroller_malwarescancontroller_store",
+            "callee": "user",
+            "is_member_call": true,
+            "source_file": "app/Http/Controllers/MalwareScanController.php",
+            "source_location": "L40",
+            "receiver": "request",
+            "php_scoped": false
+        },
+        {
+            "caller_nid": "$graphify-root$_app_http_controllers_malwarescancontroller_malwarescancontroller_store",
+            "callee": "save",
+            "is_member_call": true,
+            "source_file": "app/Http/Controllers/MalwareScanController.php",
+            "source_location": "L41",
+            "receiver": "source",
+            "php_scoped": false
+        },
+        {
+            "caller_nid": "$graphify-root$_app_http_controllers_malwarescancontroller_malwarescancontroller_store",
+            "callee": "with",
+            "is_member_call": true,
+            "source_file": "app/Http/Controllers/MalwareScanController.php",
+            "source_location": "L43",
+            "receiver": null,
+            "php_scoped": false
+        },
+        {
+            "caller_nid": "$graphify-root$_app_http_controllers_malwarescancontroller_malwarescancontroller_store",
+            "callee": "with",
+            "is_member_call": true,
+            "source_file": "app/Http/Controllers/MalwareScanController.php",
+            "source_location": "L43",
+            "receiver": null,
+            "php_scoped": false
+        },
+        {
+            "caller_nid": "$graphify-root$_app_http_controllers_malwarescancontroller_malwarescancontroller_store",
+            "callee": "back",
+            "is_member_call": false,
+            "source_file": "app/Http/Controllers/MalwareScanController.php",
+            "source_location": "L43",
+            "receiver": null,
+            "php_scoped": false
+        }
+    ],
+    "php_type_table": {
+        "path": "$graphify-root$/app/Http/Controllers/MalwareScanController.php",
+        "table": { "request": "Request", "source": "ScanSource" }
+    }
+}
