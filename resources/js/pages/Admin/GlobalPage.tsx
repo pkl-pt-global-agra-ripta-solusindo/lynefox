@@ -2,16 +2,16 @@ import { Head, router } from '@inertiajs/react';
 import { type ReactNode, useEffect, useMemo, useState } from 'react';
 import LayoutApp from '@/layouts/LayoutApp';
 import useZap from '@/hooks/useZap';
-import HeaderGlobalSection from '@/features/global/components/HeaderGlobalSection';
-import MetricsGlobalSection from '@/features/global/components/MetricsSection';
-import ProjectSecurityStatusGlobalSection from '@/features/global/components/ProjectSecurityStatusGlobalSection';
-import VulnerabilityTrendGlobalSection from '@/features/global/components/VulnerabilityTrendGlobalSection';
-import VulnerabilityTrendOverTimeGlobalSection from '@/features/global/components/VulnerabilityTrendOverTimeGlobalSection';
+import HeaderGlobalSection from '@/features/vulnerability/global/components/HeaderGlobalSection';
+import MetricsGlobalSection from '@/features/vulnerability/global/components/MetricsSection';
+import ProjectSecurityStatusGlobalSection from '@/features/vulnerability/global/components/ProjectSecurityStatusGlobalSection';
+import VulnerabilityTrendGlobalSection from '@/features/vulnerability/global/components/VulnerabilityTrendGlobalSection';
+import VulnerabilityTrendOverTimeGlobalSection from '@/features/vulnerability/global/components/VulnerabilityTrendOverTimeGlobalSection';
 import {
     GlobalPageProps,
     LiveSeverityCounts,
     MetricCard,
-} from '@/features/global/type/global';
+} from '@/features/vulnerability/global/type/global';
 
 const RANGES = [
     { value: '7d', label: 'Last 7 Days' },

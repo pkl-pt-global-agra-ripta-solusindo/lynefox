@@ -1,0 +1,1335 @@
+{
+  ".github/dependabot.yml": {
+    "mtime": 1796263990.158178,
+    "seen": 1796956457.3242574,
+    "ast_hash": "2d1dafbc9ecfd469752dbd29e997d413",
+    "semantic_hash": "2d1dafbc9ecfd469752dbd29e997d413"
+  },
+  ".github/workflows/tests.yml": {
+    "mtime": 1796263990.1593018,
+    "seen": 1796956457.324402,
+    "ast_hash": "db4c7aa2a5976ba1b5d76946abba9e45",
+    "semantic_hash": "db4c7aa2a5976ba1b5d76946abba9e45"
+  },
+  ".postman/resources.yaml": {
+    "mtime": 1798430815.274772,
+    "seen": 1798430841.1098855,
+    "ast_hash": "ae3e2b1462c921b48423ca5bc09e68d9",
+    "semantic_hash": ""
+  },
+  "ZAProxy.postman_collection.json": {
+    "mtime": 1798430815.274772,
+    "seen": 1798430841.1098876,
+    "ast_hash": "762bd64079efb0601ca03289dd829cce",
+    "semantic_hash": ""
+  },
+  "app/Http/Controllers/Auth/LoginController.php": {
+    "mtime": 1796788220.6070693,
+    "seen": 1796956457.3245795,
+    "ast_hash": "a65b5b31fe95440ce77e1906f1a08c70",
+    "semantic_hash": "a65b5b31fe95440ce77e1906f1a08c70"
+  },
+  "app/Http/Controllers/Controller.php": {
+    "mtime": 1796263990.1594992,
+    "seen": 1796956457.3246725,
+    "ast_hash": "25a307335c0719bc9a91b3f7babd186d",
+    "semantic_hash": "25a307335c0719bc9a91b3f7babd186d"
+  },
+  "app/Http/Controllers/GlobalController.php": {
+    "mtime": 1797307544.5087519,
+    "seen": 1797311000.7439117,
+    "ast_hash": "8ce5f1bd5159fc2b9ec76a79e1ff11ea",
+    "semantic_hash": ""
+  },
+  "app/Http/Controllers/ReportController.php": {
+    "mtime": 1797394445.6807141,
+    "seen": 1797395550.488968,
+    "ast_hash": "3fcffd7dbdd57522aef0791ad5e27fd6",
+    "semantic_hash": ""
+  },
+  "app/Http/Controllers/ScanJobController.php": {
+    "mtime": 1798691786.1833038,
+    "seen": 1798692057.0104465,
+    "ast_hash": "8acc303c75d9d43b54c50f2dfe339d6b",
+    "semantic_hash": ""
+  },
+  "app/Http/Controllers/ScanProfileController.php": {
+    "mtime": 1797395432.8365026,
+    "seen": 1797395550.4889755,
+    "ast_hash": "84fedf7aeae52e457e91751cdb16aaa5",
+    "semantic_hash": ""
+  },
+  "app/Http/Controllers/TargetController.php": {
+    "mtime": 1798691786.180466,
+    "seen": 1798692057.0104513,
+    "ast_hash": "f0318c3b34bb42a117338d791544ea13",
+    "semantic_hash": ""
+  },
+  "app/Http/Controllers/VulnerabilityController.php": {
+    "mtime": 1797406656.377532,
+    "seen": 1797406722.8514361,
+    "ast_hash": "dd656577e41fdf7656d43f318339f34f",
+    "semantic_hash": ""
+  },
+  "app/Http/Controllers/VulnerabilityReviewController.php": {
+    "mtime": 1798691786.1862328,
+    "seen": 1798692057.0104558,
+    "ast_hash": "b97067f9605e1b9cdb2bbf3bba6756c9",
+    "semantic_hash": ""
+  },
+  "app/Http/Controllers/ZapController.php": {
+    "mtime": 1798691786.1774168,
+    "seen": 1798692057.0104578,
+    "ast_hash": "006fe0014a5fa6392a3058e0a9f03c62",
+    "semantic_hash": ""
+  },
+  "app/Http/Middleware/HandleInertiaRequests.php": {
+    "mtime": 1798618791.1429656,
+    "seen": 1798618807.2170432,
+    "ast_hash": "af58230cde333cdf95d0dc06f7ff64c4",
+    "semantic_hash": ""
+  },
+  "app/Models/Report.php": {
+    "mtime": 1796270325.7102404,
+    "seen": 1796956457.3254738,
+    "ast_hash": "6b9ead4b37b74aefa6abc55536052a4b",
+    "semantic_hash": "6b9ead4b37b74aefa6abc55536052a4b"
+  },
+  "app/Models/ScanJob.php": {
+    "mtime": 1798615725.3806887,
+    "seen": 1798615736.8677783,
+    "ast_hash": "b265c219c05ae921f7ee3346b4724c86",
+    "semantic_hash": ""
+  },
+  "app/Models/ScanProfile.php": {
+    "mtime": 1797395436.903508,
+    "seen": 1797395550.4889982,
+    "ast_hash": "83b6567b7b07ebb9270d2c8903f17db9",
+    "semantic_hash": ""
+  },
+  "app/Models/Target.php": {
+    "mtime": 1796270306.5292127,
+    "seen": 1796956457.325692,
+    "ast_hash": "9de4a32370420353f6b9b89fdece102c",
+    "semantic_hash": "9de4a32370420353f6b9b89fdece102c"
+  },
+  "app/Models/User.php": {
+    "mtime": 1798615725.3806887,
+    "seen": 1798615736.8677857,
+    "ast_hash": "9050148bbfcd52bdc7024c3ca4613105",
+    "semantic_hash": ""
+  },
+  "app/Models/Vulnerability.php": {
+    "mtime": 1796263990.1603425,
+    "seen": 1796956457.3258343,
+    "ast_hash": "dbfa65e301ca016e707f1dd126a6acf0",
+    "semantic_hash": "dbfa65e301ca016e707f1dd126a6acf0"
+  },
+  "app/Models/VulnerabilityReview.php": {
+    "mtime": 1797143746.2626793,
+    "seen": 1797210865.9578815,
+    "ast_hash": "6815b10fc4065f3b99fb524e7e1fc252",
+    "semantic_hash": ""
+  },
+  "app/Providers/AppServiceProvider.php": {
+    "mtime": 1797307544.5095382,
+    "seen": 1797311000.7439344,
+    "ast_hash": "39ed39554a3804a4c8f82ad8d07f60e6",
+    "semantic_hash": ""
+  },
+  "artisan": {
+    "mtime": 1796263990.1603425,
+    "seen": 1796956457.326052,
+    "ast_hash": "e66bb13691f6184c762c196427d8e685",
+    "semantic_hash": "e66bb13691f6184c762c196427d8e685"
+  },
+  "bootstrap/app.php": {
+    "mtime": 1796287801.0435383,
+    "seen": 1796956457.3261166,
+    "ast_hash": "ca23e899da7108c393ad22c6cb801b09",
+    "semantic_hash": "ca23e899da7108c393ad22c6cb801b09"
+  },
+  "bootstrap/providers.php": {
+    "mtime": 1796263990.1609156,
+    "seen": 1796956457.326185,
+    "ast_hash": "888c810b5a4720916f07aa05dd2c2dd3",
+    "semantic_hash": "888c810b5a4720916f07aa05dd2c2dd3"
+  },
+  "composer.json": {
+    "mtime": 1797406664.273504,
+    "seen": 1797406722.851456,
+    "ast_hash": "fb15350203a6acfaa4822d2f2aa11621",
+    "semantic_hash": ""
+  },
+  "config/app.php": {
+    "mtime": 1797307544.5097957,
+    "seen": 1797311000.7439408,
+    "ast_hash": "184bde1f0bc6228148b808385a2eedfc",
+    "semantic_hash": ""
+  },
+  "config/auth.php": {
+    "mtime": 1796263990.1627607,
+    "seen": 1796956457.3263977,
+    "ast_hash": "26354511ab860b301f2a3554bc388b91",
+    "semantic_hash": "26354511ab860b301f2a3554bc388b91"
+  },
+  "config/cache.php": {
+    "mtime": 1796263990.1627607,
+    "seen": 1796956457.3264637,
+    "ast_hash": "9775fa662b3c35e5f130b66f785155d2",
+    "semantic_hash": "9775fa662b3c35e5f130b66f785155d2"
+  },
+  "config/database.php": {
+    "mtime": 1796263990.1627607,
+    "seen": 1796956457.3265305,
+    "ast_hash": "594a01554ab7583541a8fb05a69f935f",
+    "semantic_hash": "594a01554ab7583541a8fb05a69f935f"
+  },
+  "config/filesystems.php": {
+    "mtime": 1798617401.1658778,
+    "seen": 1798618013.3485916,
+    "ast_hash": "a26836cf56082cb0a6fed19e2322fc90",
+    "semantic_hash": ""
+  },
+  "config/inertia.php": {
+    "mtime": 1797307544.5099106,
+    "seen": 1797311000.7439466,
+    "ast_hash": "51a3a786ee72dfc26928ee8ebaaa339e",
+    "semantic_hash": ""
+  },
+  "config/logging.php": {
+    "mtime": 1796263990.1627607,
+    "seen": 1796956457.3267276,
+    "ast_hash": "57cabdaa04bc44810fedbea9ce77b052",
+    "semantic_hash": "57cabdaa04bc44810fedbea9ce77b052"
+  },
+  "config/mail.php": {
+    "mtime": 1796263990.1627607,
+    "seen": 1796956457.3267899,
+    "ast_hash": "18601a927b48d38337ba2077426a7d60",
+    "semantic_hash": "18601a927b48d38337ba2077426a7d60"
+  },
+  "config/queue.php": {
+    "mtime": 1796263990.1627607,
+    "seen": 1796956457.326853,
+    "ast_hash": "f98ce92e7bf51db1fabaf8a30e12fc5a",
+    "semantic_hash": "f98ce92e7bf51db1fabaf8a30e12fc5a"
+  },
+  "config/services.php": {
+    "mtime": 1797143746.2626793,
+    "seen": 1797210865.9579294,
+    "ast_hash": "635bb9255f529a4ad829e4bf38330c0c",
+    "semantic_hash": ""
+  },
+  "config/session.php": {
+    "mtime": 1796263990.1627607,
+    "seen": 1796956457.326978,
+    "ast_hash": "61dc261238a9dfcefab26b733d903ba2",
+    "semantic_hash": "61dc261238a9dfcefab26b733d903ba2"
+  },
+  "database/factories/UserFactory.php": {
+    "mtime": 1797143746.2626793,
+    "seen": 1797210865.9579394,
+    "ast_hash": "b3cee904edb3ab138877cf6a37d97823",
+    "semantic_hash": ""
+  },
+  "database/migrations/0001_01_01_000000_create_users_table.php": {
+    "mtime": 1796789050.9138432,
+    "seen": 1796956457.3271096,
+    "ast_hash": "b7e0e2076a5a5f9cdf3487e300aee9c1",
+    "semantic_hash": "b7e0e2076a5a5f9cdf3487e300aee9c1"
+  },
+  "database/migrations/0001_01_01_000001_create_cache_table.php": {
+    "mtime": 1796263990.1635451,
+    "seen": 1796956457.3271801,
+    "ast_hash": "6952fb360e8d8b84e6f47573e4459d48",
+    "semantic_hash": "6952fb360e8d8b84e6f47573e4459d48"
+  },
+  "database/migrations/2026_12_02_031607_create_scan_profiles_table.php": {
+    "mtime": 1797392214.3551261,
+    "seen": 1797392759.4903002,
+    "ast_hash": "f6d5a66252a8e59e092874c0f511f292",
+    "semantic_hash": ""
+  },
+  "database/migrations/2026_12_02_031608_create_targets_table.php": {
+    "mtime": 1796270665.7732465,
+    "seen": 1796956457.327393,
+    "ast_hash": "09ca5d915b19000a514df1c068dc7020",
+    "semantic_hash": "09ca5d915b19000a514df1c068dc7020"
+  },
+  "database/migrations/2026_12_02_031609_create_scan_jobs_table.php": {
+    "mtime": 1796270264.154151,
+    "seen": 1796956457.3274605,
+    "ast_hash": "53d6255d151aa169f7afe02a61ac2074",
+    "semantic_hash": "53d6255d151aa169f7afe02a61ac2074"
+  },
+  "database/migrations/2026_12_02_031610_create_vulnerabilities_table.php": {
+    "mtime": 1796270286.801184,
+    "seen": 1796956457.327506,
+    "ast_hash": "00cf2bd39f3f3c7de365dbd4d73fa917",
+    "semantic_hash": "00cf2bd39f3f3c7de365dbd4d73fa917"
+  },
+  "database/migrations/2026_12_02_031611_create_vulnerability_reviews_table.php": {
+    "mtime": 1796270264.154151,
+    "seen": 1796956457.3275476,
+    "ast_hash": "7e9d75d0629f0cb4245af96f0a39c64a",
+    "semantic_hash": "7e9d75d0629f0cb4245af96f0a39c64a"
+  },
+  "database/migrations/2026_12_02_031612_create_reports_table.php": {
+    "mtime": 1796270286.801184,
+    "seen": 1796956457.3275857,
+    "ast_hash": "b8126447768541ec673577a449e2098c",
+    "semantic_hash": "b8126447768541ec673577a449e2098c"
+  },
+  "database/migrations/2026_12_03_085002_create_personal_access_tokens_table.php": {
+    "mtime": 1796287801.0359378,
+    "seen": 1796956457.3276227,
+    "ast_hash": "eb77af89d184f92ec893eff344c34999",
+    "semantic_hash": "eb77af89d184f92ec893eff344c34999"
+  },
+  "database/seeders/DatabaseSeeder.php": {
+    "mtime": 1796703850.8537178,
+    "seen": 1796956457.3276606,
+    "ast_hash": "854af7f46980c5a72dc68c4e683216ce",
+    "semantic_hash": "854af7f46980c5a72dc68c4e683216ce"
+  },
+  "database/seeders/PentestDataSeeder.php": {
+    "mtime": 1797392944.7242112,
+    "seen": 1797395550.4891534,
+    "ast_hash": "fbbf01bb9d18197057d87c22ed6144d4",
+    "semantic_hash": ""
+  },
+  "package.json": {
+    "mtime": 1798430815.274772,
+    "seen": 1798430841.1099615,
+    "ast_hash": "80bac0198abba5880b7a14f0a8fa1e2a",
+    "semantic_hash": ""
+  },
+  "pint.json": {
+    "mtime": 1796263990.1638458,
+    "seen": 1796956457.3277705,
+    "ast_hash": "9c531f6d95560c5446b38c900f7061a8",
+    "semantic_hash": "9c531f6d95560c5446b38c900f7061a8",
+    "ast_empty": true
+  },
+  "pnpm-workspace.yaml": {
+    "mtime": 1796263990.1638458,
+    "seen": 1796956457.3277745,
+    "ast_hash": "5a2f8aadd5a50b3cee0d6a99075249c5",
+    "semantic_hash": "5a2f8aadd5a50b3cee0d6a99075249c5"
+  },
+  "postman/collections/ZAProxy/.resources/definition.yaml": {
+    "mtime": 1798430815.272772,
+    "seen": 1798430841.1099658,
+    "ast_hash": "f7a875be156318d73823d9031de9d2bf",
+    "semantic_hash": ""
+  },
+  "postman/collections/ZAProxy/Add Task Progress.request.yaml": {
+    "mtime": 1798430815.272772,
+    "seen": 1798430841.1099665,
+    "ast_hash": "f14f1559b8f85e19419b5dc0bc63387f",
+    "semantic_hash": ""
+  },
+  "postman/collections/ZAProxy/Progress Check.request.yaml": {
+    "mtime": 1798430815.272772,
+    "seen": 1798430841.109968,
+    "ast_hash": "d9e083775d6914860deb2e17bb6ff074",
+    "semantic_hash": ""
+  },
+  "postman/collections/ZAProxy/Scan OWASP Top 10 (Network Throttle).request.yaml": {
+    "mtime": 1798430815.272772,
+    "seen": 1798430841.109969,
+    "ast_hash": "aef054c81dc43c16edb41586de811908",
+    "semantic_hash": ""
+  },
+  "postman/collections/ZAProxy/Scan OWASP Top 10 (Rate limit).request.yaml": {
+    "mtime": 1798430815.272772,
+    "seen": 1798430841.1099699,
+    "ast_hash": "4d712ef2a8e473ea6f5e63a8765c740b",
+    "semantic_hash": ""
+  },
+  "postman/collections/ZAProxy/Scan OWASP Top 10 (by risk).request.yaml": {
+    "mtime": 1798430815.272772,
+    "seen": 1798430841.109971,
+    "ast_hash": "a18f1de9c7e91907d269d4829a1f1e84",
+    "semantic_hash": ""
+  },
+  "postman/collections/ZAProxy/Scan OWASP Top 10 (short).request.yaml": {
+    "mtime": 1798430815.272772,
+    "seen": 1798430841.109972,
+    "ast_hash": "14fbff6ee70afefec2a82825b2ba0c0c",
+    "semantic_hash": ""
+  },
+  "postman/collections/ZAProxy/Scan OWASP Top 10.request.yaml": {
+    "mtime": 1798430815.272772,
+    "seen": 1798430841.1099732,
+    "ast_hash": "e52f22c112ec1b82c98ab708155a668c",
+    "semantic_hash": ""
+  },
+  "postman/collections/ZAProxy/Version Check.request.yaml": {
+    "mtime": 1798430815.272772,
+    "seen": 1798430841.1099744,
+    "ast_hash": "f43620a97c326d7c6c91fe8cd7f1f7b0",
+    "semantic_hash": ""
+  },
+  "postman/globals/workspace.globals.yaml": {
+    "mtime": 1796287084.9462779,
+    "seen": 1796956457.328179,
+    "ast_hash": "1f31f0e4d6a7b594d17c1e596c93528c",
+    "semantic_hash": "1f31f0e4d6a7b594d17c1e596c93528c"
+  },
+  "public/index.php": {
+    "mtime": 1796263990.1648278,
+    "seen": 1796956457.3282166,
+    "ast_hash": "d8eda274115af5fd2aaa8230af329ef7",
+    "semantic_hash": "d8eda274115af5fd2aaa8230af329ef7"
+  },
+  "resources/css/app.css": {
+    "mtime": 1797574518.485849,
+    "seen": 1797819980.2631962,
+    "ast_hash": "6eea2f28910b616d53a92afafd677221",
+    "semantic_hash": ""
+  },
+  "resources/js/app.tsx": {
+    "mtime": 1798430815.286772,
+    "seen": 1798430841.1099784,
+    "ast_hash": "c20660553d439753478f7dc180bdfbe9",
+    "semantic_hash": ""
+  },
+  "resources/js/axios/axios.ts": {
+    "mtime": 1797307544.510139,
+    "seen": 1797311000.743991,
+    "ast_hash": "9d70e144316a3a75bfed2cda0fae72f2",
+    "semantic_hash": ""
+  },
+  "resources/js/hooks/useZap.tsx": {
+    "mtime": 1797392694.631639,
+    "seen": 1797392759.4904196,
+    "ast_hash": "e435d389b8bc4356591b4f1eb345bb1b",
+    "semantic_hash": ""
+  },
+  "resources/js/layouts/LayoutApp.tsx": {
+    "mtime": 1798692070.538234,
+    "seen": 1798693985.3364365,
+    "ast_hash": "ae4b733da48eeda90b907240fdfd6172",
+    "semantic_hash": ""
+  },
+  "resources/js/lib/utils.ts": {
+    "mtime": 1796263990.1651578,
+    "seen": 1796956457.3296888,
+    "ast_hash": "9064e0b4cce97720601c050c79768a7a",
+    "semantic_hash": "9064e0b4cce97720601c050c79768a7a"
+  },
+  "resources/js/pages/Admin/GlobalPage.tsx": {
+    "mtime": 1798691749.07156,
+    "seen": 1798692057.0107064,
+    "ast_hash": "c4cc4386696c5f97296b807d65a332f4",
+    "semantic_hash": ""
+  },
+  "resources/js/pages/Admin/ManagementPage.tsx": {
+    "mtime": 1798691764.0275362,
+    "seen": 1798692057.0107188,
+    "ast_hash": "f3e04abf81c575cbd1a8f37bf43ea0a6",
+    "semantic_hash": ""
+  },
+  "resources/js/pages/Admin/ReportPage.tsx": {
+    "mtime": 1798691749.0730455,
+    "seen": 1798692057.0107243,
+    "ast_hash": "b8d4b23040bca732f78af52ad531059b",
+    "semantic_hash": ""
+  },
+  "resources/js/pages/Admin/ScanPage.tsx": {
+    "mtime": 1798691764.0288246,
+    "seen": 1798692057.0107265,
+    "ast_hash": "21a6df1c7ef8affa313e4edf6c1d0be4",
+    "semantic_hash": ""
+  },
+  "resources/js/pages/Admin/VulnerabilityPage.tsx": {
+    "mtime": 1798691764.0318828,
+    "seen": 1798692057.0107303,
+    "ast_hash": "240695121cba6fbd19849b30116ea94b",
+    "semantic_hash": ""
+  },
+  "resources/js/pages/Auth/LoginPage.tsx": {
+    "mtime": 1797577627.9679985,
+    "seen": 1797819980.2633739,
+    "ast_hash": "59d4bea223a59482103b7449fc178132",
+    "semantic_hash": ""
+  },
+  "resources/js/pages/welcome.tsx": {
+    "mtime": 1796263990.1682394,
+    "seen": 1796956457.329988,
+    "ast_hash": "523ac465659ab9f30b9ba64e2cad371e",
+    "semantic_hash": "523ac465659ab9f30b9ba64e2cad371e"
+  },
+  "resources/js/service/zapService.ts": {
+    "mtime": 1797399578.342828,
+    "seen": 1797399622.752,
+    "ast_hash": "30327478ecf2057c96ea5474b458857f",
+    "semantic_hash": ""
+  },
+  "resources/js/types/auth.ts": {
+    "mtime": 1797143746.2754169,
+    "seen": 1797210865.958156,
+    "ast_hash": "faf8bf25217d9ad5ead99e4a6249d024",
+    "semantic_hash": ""
+  },
+  "resources/js/types/global.d.ts": {
+    "mtime": 1796263990.1688623,
+    "seen": 1796956457.3301075,
+    "ast_hash": "70523cc00ee6a295caf13c8105e05ecc",
+    "semantic_hash": "70523cc00ee6a295caf13c8105e05ecc"
+  },
+  "resources/js/types/index.ts": {
+    "mtime": 1796263990.1688623,
+    "seen": 1796956457.3301473,
+    "ast_hash": "8a1cf8721d5928e4c10560089b537fce",
+    "semantic_hash": "8a1cf8721d5928e4c10560089b537fce"
+  },
+  "resources/js/types/report.ts": {
+    "mtime": 1798430815.288772,
+    "seen": 1798430841.110058,
+    "ast_hash": "18e1f4220ce7d912c82101b02a0944d4",
+    "semantic_hash": ""
+  },
+  "resources/js/types/vite-env.d.ts": {
+    "mtime": 1796263990.1688623,
+    "seen": 1796956457.330225,
+    "ast_hash": "0352474ba2918efe13895edbc3780d94",
+    "semantic_hash": "0352474ba2918efe13895edbc3780d94"
+  },
+  "resources/js/types/zap.ts": {
+    "mtime": 1796286092.0941763,
+    "seen": 1796956457.3302634,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "resources/views/app.blade.php": {
+    "mtime": 1797321967.217011,
+    "seen": 1797322032.4912376,
+    "ast_hash": "c9174b92a098a0348956af20e0947d5c",
+    "semantic_hash": ""
+  },
+  "routes/api.php": {
+    "mtime": 1797399578.342828,
+    "seen": 1797399622.752027,
+    "ast_hash": "931ebec98bd865b39a64866dc1f78f56",
+    "semantic_hash": ""
+  },
+  "routes/console.php": {
+    "mtime": 1796263990.1688623,
+    "seen": 1796956457.330379,
+    "ast_hash": "3c6ce2e6d16444282b24a9aa63885563",
+    "semantic_hash": "3c6ce2e6d16444282b24a9aa63885563"
+  },
+  "routes/web.php": {
+    "mtime": 1798692042.4968011,
+    "seen": 1798692057.010752,
+    "ast_hash": "852534e46c51e08da8e4331a0ea1b7cb",
+    "semantic_hash": ""
+  },
+  "tests/Feature/AdminPagesTest.php": {
+    "mtime": 1798692018.8205476,
+    "seen": 1798692057.0107589,
+    "ast_hash": "6008731b0091daa6c112ceeecce98b25",
+    "semantic_hash": ""
+  },
+  "tests/Feature/ExampleTest.php": {
+    "mtime": 1797143746.2763097,
+    "seen": 1797210865.9581983,
+    "ast_hash": "d194525f6bd4d43a621e4265ba1d5056",
+    "semantic_hash": ""
+  },
+  "tests/Feature/ScanJobTest.php": {
+    "mtime": 1797395506.7395995,
+    "seen": 1797395550.4894195,
+    "ast_hash": "8e65d0444e8926fba172d0541f073d13",
+    "semantic_hash": ""
+  },
+  "tests/Feature/TargetApprovalTest.php": {
+    "mtime": 1797395468.2026055,
+    "seen": 1797395550.489434,
+    "ast_hash": "8c4b9e05f3f9ec0234e53c5968923484",
+    "semantic_hash": ""
+  },
+  "tests/Feature/VulnerabilityReviewTest.php": {
+    "mtime": 1797395468.201508,
+    "seen": 1797395550.4894388,
+    "ast_hash": "a9df01bc09215da03981f9b2ac7092a8",
+    "semantic_hash": ""
+  },
+  "tests/Pest.php": {
+    "mtime": 1796263990.1694562,
+    "seen": 1796956457.3306296,
+    "ast_hash": "87407a81a6669f1ac555691dd2ea38ca",
+    "semantic_hash": "87407a81a6669f1ac555691dd2ea38ca"
+  },
+  "tests/TestCase.php": {
+    "mtime": 1796263990.1694562,
+    "seen": 1796956457.3306632,
+    "ast_hash": "7e567dc27e68d5b57bae16af07f68907",
+    "semantic_hash": "7e567dc27e68d5b57bae16af07f68907"
+  },
+  "tests/Unit/ExampleTest.php": {
+    "mtime": 1796263990.1694562,
+    "seen": 1796956457.330697,
+    "ast_hash": "2bc41f1156dead26b2a3082f9634b041",
+    "semantic_hash": "2bc41f1156dead26b2a3082f9634b041"
+  },
+  "tsconfig.json": {
+    "mtime": 1796263990.1694562,
+    "seen": 1796956457.3307335,
+    "ast_hash": "c4fdc046184435603b6035dce2ebf80b",
+    "semantic_hash": "c4fdc046184435603b6035dce2ebf80b"
+  },
+  "vite.config.ts": {
+    "mtime": 1797574498.231063,
+    "seen": 1797819980.263454,
+    "ast_hash": "83fa81f3c4aaf296762e2cdcfe71fc9d",
+    "semantic_hash": "83fa81f3c4aaf296762e2cdcfe71fc9d"
+  },
+  "app/Http/Controllers/NotificationController.php": {
+    "mtime": 1797143746.2616794,
+    "seen": 1797210865.9578161,
+    "ast_hash": "9561c17e12fbf051b9a576934e9523ca",
+    "semantic_hash": ""
+  },
+  "app/Http/Controllers/RegisterController.php": {
+    "mtime": 1797820507.0064561,
+    "seen": 1797820565.6116667,
+    "ast_hash": "c6c8e39a9ff56b10fa30e52cd8b57fb8",
+    "semantic_hash": ""
+  },
+  "app/Models/SystemNotification.php": {
+    "mtime": 1797143746.2626793,
+    "seen": 1797210865.9578667,
+    "ast_hash": "b7347655899dd3326b2f0db16c11255e",
+    "semantic_hash": ""
+  },
+  "app/Services/NotificationService.php": {
+    "mtime": 1797143746.2626793,
+    "seen": 1797210865.9578886,
+    "ast_hash": "8e431c4cc16c95e6704ec4ba7def0469",
+    "semantic_hash": ""
+  },
+  "config/zap.php": {
+    "mtime": 1797412331.5157511,
+    "seen": 1797494078.9560862,
+    "ast_hash": "7f3fb4ebbe77ad0102613b4442a630bf",
+    "semantic_hash": ""
+  },
+  "database/migrations/2026_12_11_000001_create_system_notifications_table.php": {
+    "mtime": 1797143746.2636795,
+    "seen": 1797210865.9579687,
+    "ast_hash": "8410e22815d0b9e0c933337447a17674",
+    "semantic_hash": ""
+  },
+  "database/migrations/2026_12_11_000002_add_evidence_to_vulnerability_reviews_table.php": {
+    "mtime": 1797143746.2636795,
+    "seen": 1797210865.9579723,
+    "ast_hash": "4acd10ab1050e71e22e6f18fab3531ae",
+    "semantic_hash": ""
+  },
+  "resources/js/components/Logo.tsx": {
+    "mtime": 1797574498.2167115,
+    "seen": 1797819980.2632077,
+    "ast_hash": "88961b35aeeb783403af917d9ddd9e43",
+    "semantic_hash": ""
+  },
+  "resources/js/pages/Admin/RegisterPage.tsx": {
+    "mtime": 1797820603.4474146,
+    "seen": 1797820613.099458,
+    "ast_hash": "c671d55dbd1de9dae82452eaa7f4324b",
+    "semantic_hash": ""
+  },
+  "scripts/deploy.ps1": {
+    "mtime": 1797307544.5139182,
+    "seen": 1797311000.7440443,
+    "ast_hash": "9afdbc9feaf9636f3bb654962efeed1a",
+    "semantic_hash": ""
+  },
+  "scripts/deploy.sh": {
+    "mtime": 1797307544.5139563,
+    "seen": 1797311000.7440453,
+    "ast_hash": "a3e01cc074020d63edbff8caca1b938e",
+    "semantic_hash": ""
+  },
+  "tests/Feature/EvidenceNotificationTest.php": {
+    "mtime": 1797406698.6686609,
+    "seen": 1797406722.8515825,
+    "ast_hash": "acb6eb51e1d2bd1d769a658ca899cf27",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1798430815.2762144,
+    "seen": 1798430841.110086,
+    "ast_hash": "13d3a15e94359dc0e58080abc131c3a4",
+    "semantic_hash": ""
+  },
+  "docs/01-system-architecture.md": {
+    "mtime": 1798430815.2910168,
+    "seen": 1798430841.1100872,
+    "ast_hash": "14b8ff37c9b3b2cc9f9ecd22b0756b33",
+    "semantic_hash": ""
+  },
+  "docs/02-business-process-flow.md": {
+    "mtime": 1798430815.288772,
+    "seen": 1798430841.110088,
+    "ast_hash": "6f958c44be9407f44d80e5cca25b9396",
+    "semantic_hash": ""
+  },
+  "docs/03-user-access-workflow.md": {
+    "mtime": 1798430815.288772,
+    "seen": 1798430841.110089,
+    "ast_hash": "e48e1a757cd81438fc38f3fea2fe9cfe",
+    "semantic_hash": ""
+  },
+  "docs/04-security-assessment-workflow.md": {
+    "mtime": 1798430815.2910168,
+    "seen": 1798430841.11009,
+    "ast_hash": "b880fd65981c6433f6fd975dac7e725c",
+    "semantic_hash": ""
+  },
+  "docs/05-data-flow-diagram.md": {
+    "mtime": 1798430815.2910168,
+    "seen": 1798430841.110091,
+    "ast_hash": "284a6e9f8e274980418d234d4dc7e1e8",
+    "semantic_hash": ""
+  },
+  "docs/06-integration-workflow.md": {
+    "mtime": 1798430815.2910168,
+    "seen": 1798430841.110092,
+    "ast_hash": "cd3d6b98af4c4a096f2d475a0633ae23",
+    "semantic_hash": ""
+  },
+  "docs/07-notification-workflow.md": {
+    "mtime": 1798430815.2917721,
+    "seen": 1798430841.110093,
+    "ast_hash": "04baedc277240b0dd4fba10cc37fe90c",
+    "semantic_hash": ""
+  },
+  "docs/08-error-handling-workflow.md": {
+    "mtime": 1798430815.2910168,
+    "seen": 1798430841.110094,
+    "ast_hash": "a22482db172c414900f2739b6cc13e2b",
+    "semantic_hash": ""
+  },
+  "docs/09-deployment-workflow.md": {
+    "mtime": 1798430815.2917721,
+    "seen": 1798430841.110095,
+    "ast_hash": "dc747f996100786996f87f7de9755330",
+    "semantic_hash": ""
+  },
+  "docs/README.md": {
+    "mtime": 1798430815.287772,
+    "seen": 1798430841.1100962,
+    "ast_hash": "03dd8fe19dae687a21b3b1c986784e16",
+    "semantic_hash": ""
+  },
+  "public/robots.txt": {
+    "mtime": 1796263990.1648278,
+    "seen": 1797210865.9582584,
+    "ast_hash": "b6216d61c03e6ce0c9aea6ca7808f7ca",
+    "semantic_hash": ""
+  },
+  "public/apple-touch-icon.png": {
+    "mtime": 1797320439.604856,
+    "seen": 1797322032.4912717,
+    "ast_hash": "9ead7c07fad08d99ceab5b4449b1324f",
+    "semantic_hash": ""
+  },
+  "public/favicon.svg": {
+    "mtime": 1797320439.6053057,
+    "seen": 1797322032.4912727,
+    "ast_hash": "67212ca8ff7fb36c98a96a707af1a1c6",
+    "semantic_hash": ""
+  },
+  "public/images/empty-vulnerabilities.jpg": {
+    "mtime": 1796287084.949143,
+    "seen": 1797210865.9582667,
+    "ast_hash": "5e65887ee87ad03a1bb96c877a395f04",
+    "semantic_hash": ""
+  },
+  "database/migrations/2026_12_14_103619_alert_translation.php": {
+    "mtime": 1797219418.3342495,
+    "seen": 1797311000.7439685,
+    "ast_hash": "ead99401d2d7ff2bbf696127e8bf3b99",
+    "semantic_hash": ""
+  },
+  "resources/js/pages/Admin/ScanProfilePage.tsx": {
+    "mtime": 1798691764.030494,
+    "seen": 1798692057.0107284,
+    "ast_hash": "2d2c12ca06dcfde7d8a6ae2f11282941",
+    "semantic_hash": ""
+  },
+  "tests/Feature/ScanProfileTest.php": {
+    "mtime": 1797395468.2012508,
+    "seen": 1797395550.4894233,
+    "ast_hash": "a6968e615ba41d41821612672f953d3d",
+    "semantic_hash": ""
+  },
+  "database/migrations/2026_12_16_000000_add_scan_stage_columns_to_scan_jobs_table.php": {
+    "mtime": 1797392589.1379452,
+    "seen": 1797392759.4903197,
+    "ast_hash": "ae351ae0b78ef20830ef65cfd8fce39b",
+    "semantic_hash": ""
+  },
+  "database/migrations/2026_12_16_000001_add_ajax_spider_enabled_to_scan_profiles_table.php": {
+    "mtime": 1797392779.1194532,
+    "seen": 1797392788.8642561,
+    "ast_hash": "91e0847f9018398022c0f833d2a19f59",
+    "semantic_hash": ""
+  },
+  "database/migrations/2026_12_16_000002_drop_zap_scan_policy_from_scan_profiles_table.php": {
+    "mtime": 1797395441.369514,
+    "seen": 1797395550.489146,
+    "ast_hash": "0bcc0b7891f5947f9cdc5b4023fde795",
+    "semantic_hash": ""
+  },
+  "tests/Feature/ZapConnectionTest.php": {
+    "mtime": 1797399596.756857,
+    "seen": 1797399622.752071,
+    "ast_hash": "199ba0c9b11b044240dc5ce3911e0c96",
+    "semantic_hash": ""
+  },
+  "app/Http/Controllers/ProfileController.php": {
+    "mtime": 1797820501.193388,
+    "seen": 1797820565.6116636,
+    "ast_hash": "07ef4bdc78e2b80c852af0682cc7f93d",
+    "semantic_hash": ""
+  },
+  "database/migrations/2026_12_17_000000_add_avatar_path_to_users_table.php": {
+    "mtime": 1797493890.5246801,
+    "seen": 1797494078.9561322,
+    "ast_hash": "b2efd9074d1b25fd92a1d6f512ab6f68",
+    "semantic_hash": ""
+  },
+  "resources/js/pages/Admin/ProfilePage.tsx": {
+    "mtime": 1797820555.85603,
+    "seen": 1797820565.6118553,
+    "ast_hash": "fdf34dd9ee4017973f4522f6f3cbf50b",
+    "semantic_hash": ""
+  },
+  "tests/Feature/ProfileTest.php": {
+    "mtime": 1797820545.3479087,
+    "seen": 1797820565.611897,
+    "ast_hash": "a399cbb194d684d916f11e79bacd1cf5",
+    "semantic_hash": ""
+  },
+  ".opencode/skills/antislop/SKILL.md": {
+    "mtime": 1798430815.277772,
+    "seen": 1798430841.1100848,
+    "ast_hash": "2547b86fe936fbf77073165d8aa650d1",
+    "semantic_hash": ""
+  },
+  "resources/js/components/ConfirmDialog.tsx": {
+    "mtime": 1797821113.8899288,
+    "seen": 1798430841.1099815,
+    "ast_hash": "ca2d7c6bebef8bb810bb9cf3d40fd910",
+    "semantic_hash": ""
+  },
+  "tests/Feature/AccountDeletionTest.php": {
+    "mtime": 1797820545.3469086,
+    "seen": 1797820565.61189,
+    "ast_hash": "f295f1f8c35ca73fb8fa0d699e989ebf",
+    "semantic_hash": ""
+  },
+  "app/Models/ScanEngineRun.php": {
+    "mtime": 1798615721.386684,
+    "seen": 1798615736.867774,
+    "ast_hash": "d9a376660ba9c53ecb9039d6891ef182",
+    "semantic_hash": ""
+  },
+  "app/Models/ScanFinding.php": {
+    "mtime": 1798615721.386684,
+    "seen": 1798615736.8677769,
+    "ast_hash": "0915c175bfd07745718be9f8c173ab40",
+    "semantic_hash": ""
+  },
+  "app/Models/ScanSource.php": {
+    "mtime": 1798615721.38211,
+    "seen": 1798615736.8677812,
+    "ast_hash": "1a6aaa9edb5dd747aa87c4c085010f4d",
+    "semantic_hash": ""
+  },
+  "database/migrations/2026_12_30_000000_create_malware_scan_tables.php": {
+    "mtime": 1798615721.38211,
+    "seen": 1798615736.8678339,
+    "ast_hash": "75317a376d3414c9f20a1166ca21be23",
+    "semantic_hash": ""
+  },
+  "app/Http/Controllers/MalwareScanController.php": {
+    "mtime": 1798691786.1702566,
+    "seen": 1798692057.0104342,
+    "ast_hash": "788ea39a3647a5faecbb59a8120fbe2a",
+    "semantic_hash": ""
+  },
+  "tests/Feature/MalwareScanTest.php": {
+    "mtime": 1798692018.8206632,
+    "seen": 1798692057.0107644,
+    "ast_hash": "ab842fe3c6baa9a0c36621470cc61e9a",
+    "semantic_hash": ""
+  },
+  "resources/js/features/malware/findings/data/mockMalwareFindings.ts": {
+    "mtime": 1798693979.3573089,
+    "seen": 1798693985.336304,
+    "ast_hash": "0c6dd5ff25b9c6e2833fe0af6d83de5c",
+    "semantic_hash": ""
+  },
+  "resources/js/features/malware/findings/type/malwareFinding.ts": {
+    "mtime": 1798693894.3974338,
+    "seen": 1798693985.3363063,
+    "ast_hash": "4d9d44c491d1f74c011793d494ff7e86",
+    "semantic_hash": ""
+  },
+  "resources/js/features/malware/global/components/MalwareDashboardHeaderSection.tsx": {
+    "mtime": 1798693589.1872652,
+    "seen": 1798693985.3363132,
+    "ast_hash": "fb075044188b5e593b1ee17dc841fe75",
+    "semantic_hash": ""
+  },
+  "resources/js/features/malware/global/components/MalwareFindingsGraphSection.tsx": {
+    "mtime": 1798693838.7372162,
+    "seen": 1798693985.3363159,
+    "ast_hash": "acf21cde8beadf2f81fb0633374d1d0e",
+    "semantic_hash": ""
+  },
+  "resources/js/features/malware/global/components/MalwareMetricsSection.tsx": {
+    "mtime": 1798693589.1872652,
+    "seen": 1798693985.3363183,
+    "ast_hash": "f5e544371bdb81787cd5b22a80a2bab5",
+    "semantic_hash": ""
+  },
+  "resources/js/features/malware/global/components/MalwareSourcesStatusSection.tsx": {
+    "mtime": 1798693956.8008347,
+    "seen": 1798693985.3363202,
+    "ast_hash": "e43925ac5c5cf07a85d4e2821335fbb5",
+    "semantic_hash": ""
+  },
+  "resources/js/features/malware/global/data/mockMalwareDashboard.ts": {
+    "mtime": 1798693838.736723,
+    "seen": 1798693985.3363223,
+    "ast_hash": "28329a28dd37931f7c076b99ccd4c4b5",
+    "semantic_hash": ""
+  },
+  "resources/js/features/malware/global/type/malwareDashboard.ts": {
+    "mtime": 1798693589.1852653,
+    "seen": 1798693985.3363242,
+    "ast_hash": "e84ecf998d4b6b621513461819ddd169",
+    "semantic_hash": ""
+  },
+  "resources/js/features/malware/management/components/MalwareAddTargetSection.tsx": {
+    "mtime": 1798693835.3175836,
+    "seen": 1798693985.3363285,
+    "ast_hash": "6d625b62b6bc455cc3d7c567d745f0c6",
+    "semantic_hash": ""
+  },
+  "resources/js/features/malware/management/components/MalwareManagementHeaderSection.tsx": {
+    "mtime": 1798693973.9903138,
+    "seen": 1798693985.336331,
+    "ast_hash": "0a579017d0126b6e0c9c2e65c388339d",
+    "semantic_hash": ""
+  },
+  "resources/js/features/malware/management/components/MalwareTargetsListSection.tsx": {
+    "mtime": 1798693956.8011732,
+    "seen": 1798693985.3363333,
+    "ast_hash": "b54a12f69129b59a98f88f1480f145ee",
+    "semantic_hash": ""
+  },
+  "resources/js/features/malware/management/data/mockMalwareTargets.ts": {
+    "mtime": 1798691906.2555718,
+    "seen": 1798692057.01061,
+    "ast_hash": "979509d923af451dd340df5586c8a9e5",
+    "semantic_hash": ""
+  },
+  "resources/js/features/malware/management/type/malwareManagement.ts": {
+    "mtime": 1798691906.2555718,
+    "seen": 1798692057.0106118,
+    "ast_hash": "eaed513a74bd7b17475703d06b4ac399",
+    "semantic_hash": ""
+  },
+  "resources/js/features/malware/profile/components/MalwareProfileFormSection.tsx": {
+    "mtime": 1798693838.7360046,
+    "seen": 1798693985.336339,
+    "ast_hash": "2af41a1665535428aeaa77489c5c60ba",
+    "semantic_hash": ""
+  },
+  "resources/js/features/malware/profile/components/MalwareProfileHeaderSection.tsx": {
+    "mtime": 1798692010.218289,
+    "seen": 1798692057.0106153,
+    "ast_hash": "02e1651f80c5612c47b4336cc54a9550",
+    "semantic_hash": ""
+  },
+  "resources/js/features/malware/profile/components/MalwareProfileListSection.tsx": {
+    "mtime": 1798693838.7358382,
+    "seen": 1798693985.3363433,
+    "ast_hash": "1b0bb13170ac90e6cce1eba85b838292",
+    "semantic_hash": ""
+  },
+  "resources/js/features/malware/profile/data/mockMalwareProfiles.ts": {
+    "mtime": 1798692010.214289,
+    "seen": 1798692057.010619,
+    "ast_hash": "b889f095585228c030c74a50cca72065",
+    "semantic_hash": ""
+  },
+  "resources/js/features/malware/profile/type/malwareProfile.ts": {
+    "mtime": 1798692010.2034621,
+    "seen": 1798692057.0106204,
+    "ast_hash": "669d687f706bb1f3a93836e14a275237",
+    "semantic_hash": ""
+  },
+  "resources/js/features/malware/report/data/mockMalwareReports.ts": {
+    "mtime": 1798693950.0303407,
+    "seen": 1798693985.3363492,
+    "ast_hash": "bb17355e8c202af1fe872776875ca21a",
+    "semantic_hash": ""
+  },
+  "resources/js/features/malware/scan/components/MalwareScanConfigurationSection.tsx": {
+    "mtime": 1798693849.5315423,
+    "seen": 1798693985.336354,
+    "ast_hash": "67923dd3aa110458e22d48048e512c67",
+    "semantic_hash": ""
+  },
+  "resources/js/features/malware/scan/components/MalwareScanProgressSection.tsx": {
+    "mtime": 1798693855.7235522,
+    "seen": 1798693985.3363564,
+    "ast_hash": "1dfa2298973636f082e9bb2e3b32390e",
+    "semantic_hash": ""
+  },
+  "resources/js/features/malware/scan/type/malware.ts": {
+    "mtime": 1798693849.5315423,
+    "seen": 1798693985.336361,
+    "ast_hash": "1662ac959f8906b6f94478e112bbb74a",
+    "semantic_hash": ""
+  },
+  "resources/js/features/vulnerability/findings/components/RemediationWorkflowSection.tsx": {
+    "mtime": 1798691749.076989,
+    "seen": 1798692057.0106356,
+    "ast_hash": "bc19cd0b1b0cf4deb97d51bc14889d62",
+    "semantic_hash": ""
+  },
+  "resources/js/features/vulnerability/findings/components/VulnerabilityActionsSection.tsx": {
+    "mtime": 1798691749.0769029,
+    "seen": 1798692057.0106373,
+    "ast_hash": "86e5353e9a2af0a8d8ba9e9a215dac7d",
+    "semantic_hash": ""
+  },
+  "resources/js/features/vulnerability/findings/components/VulnerabilityDetailsSection.tsx": {
+    "mtime": 1798691749.078168,
+    "seen": 1798692057.010639,
+    "ast_hash": "c304680d8014f7d2d3e6b90108719e14",
+    "semantic_hash": ""
+  },
+  "resources/js/features/vulnerability/findings/components/VulnerabilityEmptyState.tsx": {
+    "mtime": 1798691764.024732,
+    "seen": 1798692057.0106406,
+    "ast_hash": "1ecd06b2dba69ae1257db0cfa1493f12",
+    "semantic_hash": ""
+  },
+  "resources/js/features/vulnerability/findings/components/VulnerabilityHeaderSection.tsx": {
+    "mtime": 1798691749.0767453,
+    "seen": 1798692057.0106423,
+    "ast_hash": "b61b5a482b7b46def5318c4ddc0d40e3",
+    "semantic_hash": ""
+  },
+  "resources/js/features/vulnerability/findings/components/VulnerabilityRemediationDrawer.tsx": {
+    "mtime": 1798691749.0776258,
+    "seen": 1798692057.010644,
+    "ast_hash": "f6848c1b6ccbf140009fd16f8b1c3e3c",
+    "semantic_hash": ""
+  },
+  "resources/js/features/vulnerability/findings/components/VulnerabilitySelectorSection.tsx": {
+    "mtime": 1798691764.026102,
+    "seen": 1798692057.0106454,
+    "ast_hash": "d374d78365bb7582dab9507dc204bea6",
+    "semantic_hash": ""
+  },
+  "resources/js/features/vulnerability/findings/components/VulnerabilityTargetPicker.tsx": {
+    "mtime": 1798691749.0791166,
+    "seen": 1798692057.0106473,
+    "ast_hash": "2f19e90a3fad224b8040f7ea6ec1e6ae",
+    "semantic_hash": ""
+  },
+  "resources/js/features/vulnerability/findings/type/vulnerability.ts": {
+    "mtime": 1797395461.5985408,
+    "seen": 1798692057.0106487,
+    "ast_hash": "81edb408ec04c1ab8e56cfe5e1d5c4c4",
+    "semantic_hash": ""
+  },
+  "resources/js/features/vulnerability/findings/utils/drawerStore.ts": {
+    "mtime": 1797315755.330609,
+    "seen": 1798692057.0106506,
+    "ast_hash": "24edd4f5f6d9a5caa7112dd076293100",
+    "semantic_hash": ""
+  },
+  "resources/js/features/vulnerability/findings/utils/reportExport.ts": {
+    "mtime": 1798691749.0792212,
+    "seen": 1798692057.010652,
+    "ast_hash": "0ee492165a7633c9994a7ece7d62cf8a",
+    "semantic_hash": ""
+  },
+  "resources/js/features/vulnerability/findings/utils/vulnerability.ts": {
+    "mtime": 1798691749.0793848,
+    "seen": 1798692057.0106537,
+    "ast_hash": "0a4391cf25e3800dd39cdb6b260a40da",
+    "semantic_hash": ""
+  },
+  "resources/js/features/vulnerability/global/components/HeaderGlobalSection.tsx": {
+    "mtime": 1798430815.7377727,
+    "seen": 1798692057.0106552,
+    "ast_hash": "7c7370164cde2dce22f1f3e837afb150",
+    "semantic_hash": ""
+  },
+  "resources/js/features/vulnerability/global/components/MetricsSection.tsx": {
+    "mtime": 1797577627.959987,
+    "seen": 1798692057.0106568,
+    "ast_hash": "a9a75e3db1918bf14fcf1e2aafbb0e15",
+    "semantic_hash": ""
+  },
+  "resources/js/features/vulnerability/global/components/ProjectSecurityStatusGlobalSection.tsx": {
+    "mtime": 1798691764.0087955,
+    "seen": 1798692057.0106583,
+    "ast_hash": "fc397c69827c58c1a10c550c0a4e404c",
+    "semantic_hash": ""
+  },
+  "resources/js/features/vulnerability/global/components/VulnerabilityTrendGlobalSection.tsx": {
+    "mtime": 1798691764.012432,
+    "seen": 1798692057.01066,
+    "ast_hash": "e5527b255598556ca8f69609e8774a1e",
+    "semantic_hash": ""
+  },
+  "resources/js/features/vulnerability/global/components/VulnerabilityTrendOverTimeGlobalSection.tsx": {
+    "mtime": 1797577627.960562,
+    "seen": 1798692057.0106616,
+    "ast_hash": "abbf193a13efc960e98b9d5b4a3df2d2",
+    "semantic_hash": ""
+  },
+  "resources/js/features/vulnerability/global/type/global.ts": {
+    "mtime": 1797577627.960562,
+    "seen": 1798692057.0106635,
+    "ast_hash": "3ab74726bd11f95c9d2c04f6e578a221",
+    "semantic_hash": ""
+  },
+  "resources/js/features/vulnerability/management/components/AddTargetSection.tsx": {
+    "mtime": 1798430815.7477727,
+    "seen": 1798692057.0106652,
+    "ast_hash": "85b6b2ad50f48f9fd09a926e5d29c8cb",
+    "semantic_hash": ""
+  },
+  "resources/js/features/vulnerability/management/components/ManagementHeaderSection.tsx": {
+    "mtime": 1798430815.7177727,
+    "seen": 1798692057.0106666,
+    "ast_hash": "840f03fb7c86ef0f580288f707ce2c7f",
+    "semantic_hash": ""
+  },
+  "resources/js/features/vulnerability/management/components/TargetsListSection.tsx": {
+    "mtime": 1798691764.014709,
+    "seen": 1798692057.0106685,
+    "ast_hash": "de884ccf7a57b3b749a81654b73c49a0",
+    "semantic_hash": ""
+  },
+  "resources/js/features/vulnerability/management/type/management.ts": {
+    "mtime": 1798430815.3237722,
+    "seen": 1798692057.0106702,
+    "ast_hash": "8a9cafeb3df01a4e938c191a66ced114",
+    "semantic_hash": ""
+  },
+  "resources/js/features/vulnerability/profile/components/ProfileFormSection.tsx": {
+    "mtime": 1798691749.0740318,
+    "seen": 1798692057.0106716,
+    "ast_hash": "9d7f06acf7d9eede82a7fb6fa404c007",
+    "semantic_hash": ""
+  },
+  "resources/js/features/vulnerability/profile/components/ProfileHeaderSection.tsx": {
+    "mtime": 1797577627.9610848,
+    "seen": 1798692057.0106735,
+    "ast_hash": "73982f57d0c7e2f04c0e6f0e550af492",
+    "semantic_hash": ""
+  },
+  "resources/js/features/vulnerability/profile/components/ProfileListSection.tsx": {
+    "mtime": 1798691749.0746505,
+    "seen": 1798692057.010675,
+    "ast_hash": "01485c405afdf00fef002d9513af97e2",
+    "semantic_hash": ""
+  },
+  "resources/js/features/vulnerability/profile/type/profile.ts": {
+    "mtime": 1797395446.7635212,
+    "seen": 1798692057.0106764,
+    "ast_hash": "39a866ad404f16c6b80229eb6a6e2799",
+    "semantic_hash": ""
+  },
+  "resources/js/features/vulnerability/report/components/GeneratedReportsSection.tsx": {
+    "mtime": 1798691749.0755136,
+    "seen": 1798692057.0106783,
+    "ast_hash": "55eab6f4afdf5cd3eea862013f8f3293",
+    "semantic_hash": ""
+  },
+  "resources/js/features/vulnerability/report/components/HeaderReportSection.tsx": {
+    "mtime": 1798693941.3330603,
+    "seen": 1798693985.3364117,
+    "ast_hash": "c2c2dd0da5814d9be306484a7d9477ac",
+    "semantic_hash": ""
+  },
+  "resources/js/features/vulnerability/report/components/ProjectSummarySection.tsx": {
+    "mtime": 1798693941.3333771,
+    "seen": 1798693985.3364139,
+    "ast_hash": "3a7d98ac3b031b22bff225cf2d120009",
+    "semantic_hash": ""
+  },
+  "resources/js/features/vulnerability/report/components/RemediationSection.tsx": {
+    "mtime": 1798693941.333256,
+    "seen": 1798693985.336416,
+    "ast_hash": "02a000ec39f8d1db9872812a8f24a52a",
+    "semantic_hash": ""
+  },
+  "resources/js/features/vulnerability/report/type/report.ts": {
+    "mtime": 1798430815.7960138,
+    "seen": 1798692057.010685,
+    "ast_hash": "8d6c3bbdcefefe215de089af39042df3",
+    "semantic_hash": ""
+  },
+  "resources/js/features/vulnerability/report/utils/reportExport.ts": {
+    "mtime": 1798691749.0765693,
+    "seen": 1798692057.0106864,
+    "ast_hash": "f60a1d4466a32da4d20ccd6e5c54d44b",
+    "semantic_hash": ""
+  },
+  "resources/js/features/vulnerability/scan/components/ActiveScanSection.tsx": {
+    "mtime": 1798691764.0205524,
+    "seen": 1798692057.0106883,
+    "ast_hash": "87df4650f5bfadb1d43943a66403cb18",
+    "semantic_hash": ""
+  },
+  "resources/js/features/vulnerability/scan/components/OwaspAlertsSection.tsx": {
+    "mtime": 1797577627.9622047,
+    "seen": 1798692057.01069,
+    "ast_hash": "968d9d8761c2f3a78b7790db7da05573",
+    "semantic_hash": ""
+  },
+  "resources/js/features/vulnerability/scan/components/RecentScansSection.tsx": {
+    "mtime": 1798691764.02251,
+    "seen": 1798692057.0106916,
+    "ast_hash": "d5b8025ae399356a6c11caace9e77ef8",
+    "semantic_hash": ""
+  },
+  "resources/js/features/vulnerability/scan/components/ScanConfigurationSection.tsx": {
+    "mtime": 1798611685.2187836,
+    "seen": 1798692057.0106933,
+    "ast_hash": "d715af96c452f6f6c8a347b434aa9b8f",
+    "semantic_hash": ""
+  },
+  "resources/js/features/vulnerability/scan/components/ScanStageFlow.tsx": {
+    "mtime": 1797577627.963101,
+    "seen": 1798692057.0106955,
+    "ast_hash": "c8ecc7277e26918268878ff310212382",
+    "semantic_hash": ""
+  },
+  "resources/js/features/vulnerability/scan/type/scan.ts": {
+    "mtime": 1798611685.2037835,
+    "seen": 1798692057.0106971,
+    "ast_hash": "462da7dd77ab9d96e8a2b6d758e5892c",
+    "semantic_hash": ""
+  },
+  "resources/js/pages/Admin/MalwareDashboardPage.tsx": {
+    "mtime": 1798693589.2072651,
+    "seen": 1798693985.336443,
+    "ast_hash": "bb2b51230ed617dc790e0e0ad960cad8",
+    "semantic_hash": ""
+  },
+  "resources/js/pages/Admin/MalwareFindingsPage.tsx": {
+    "mtime": 1798693979.3443089,
+    "seen": 1798693985.3364449,
+    "ast_hash": "b6b5c6e2435a030dfe6f278250dd4a07",
+    "semantic_hash": ""
+  },
+  "resources/js/pages/Admin/MalwareManagementPage.tsx": {
+    "mtime": 1798693974.034711,
+    "seen": 1798693985.3364468,
+    "ast_hash": "99805a6825d782c5f84829241e8ef214",
+    "semantic_hash": ""
+  },
+  "resources/js/pages/Admin/MalwareReportPage.tsx": {
+    "mtime": 1798693950.0383408,
+    "seen": 1798693985.3364484,
+    "ast_hash": "f451768ee07ddf2cb753386457625b23",
+    "semantic_hash": ""
+  },
+  "resources/js/pages/Admin/MalwareScanPage.tsx": {
+    "mtime": 1798693979.343309,
+    "seen": 1798693985.3364508,
+    "ast_hash": "259c2f63836533f6bf9c1fbc456eec48",
+    "semantic_hash": ""
+  },
+  "resources/js/pages/Admin/MalwareScanProfilePage.tsx": {
+    "mtime": 1798693877.0416625,
+    "seen": 1798693985.3364527,
+    "ast_hash": "0b263dcb500c51c000d08fb661a0b080",
+    "semantic_hash": ""
+  },
+  "resources/js/features/malware/findings/components/MalwareFindingDetailsSection.tsx": {
+    "mtime": 1798693920.337385,
+    "seen": 1798693985.336288,
+    "ast_hash": "6331808b84cd20903a80c30f5bfe2930",
+    "semantic_hash": ""
+  },
+  "resources/js/features/malware/findings/components/MalwareFindingEvidenceSection.tsx": {
+    "mtime": 1798693920.337385,
+    "seen": 1798693985.3362932,
+    "ast_hash": "6cffd2597388e68f2214945b3e325cc3",
+    "semantic_hash": ""
+  },
+  "resources/js/features/malware/findings/components/MalwareFindingHeaderSection.tsx": {
+    "mtime": 1798693920.337385,
+    "seen": 1798693985.3362958,
+    "ast_hash": "7732950bf468f857b3cfaf34d15c5422",
+    "semantic_hash": ""
+  },
+  "resources/js/features/malware/findings/components/MalwareSelectorSection.tsx": {
+    "mtime": 1798693979.3773088,
+    "seen": 1798693985.3362985,
+    "ast_hash": "dc643d07df6a816ec51f598a9b5d58b1",
+    "semantic_hash": ""
+  },
+  "resources/js/features/malware/findings/components/MalwareTargetPicker.tsx": {
+    "mtime": 1798693920.337385,
+    "seen": 1798693985.3363008,
+    "ast_hash": "95e746fdda8c9f3b16b8c96ff8c7b7d7",
+    "semantic_hash": ""
+  },
+  "resources/js/features/malware/findings/utils/malwareFinding.ts": {
+    "mtime": 1798693979.3573089,
+    "seen": 1798693985.3363087,
+    "ast_hash": "11a53506f50116f2fbab67a592d11ac7",
+    "semantic_hash": ""
+  },
+  "resources/js/features/malware/global/components/MalwareDashboardActionsSection.tsx": {
+    "mtime": 1798693589.1822653,
+    "seen": 1798693985.336311,
+    "ast_hash": "c6854880a04135b3f5c7fc5f1ed392f5",
+    "semantic_hash": ""
+  },
+  "resources/js/features/malware/global/utils/malwareStore.ts": {
+    "mtime": 1798693821.8401082,
+    "seen": 1798693985.3363261,
+    "ast_hash": "3e8138483fd3b515781747d2a2ab1a20",
+    "semantic_hash": ""
+  },
+  "resources/js/features/malware/scan/components/MalwareRecentScansSection.tsx": {
+    "mtime": 1798693872.393483,
+    "seen": 1798693985.3363514,
+    "ast_hash": "db5495e9d83cfc83475af405609453f3",
+    "semantic_hash": ""
+  },
+  "resources/js/features/malware/scan/data/mockMalwareRecentScans.ts": {
+    "mtime": 1798693872.394483,
+    "seen": 1798693985.3363583,
+    "ast_hash": "2bfb3760c7b71ed5848d337afcff4a04",
+    "semantic_hash": ""
+  },
+  "package-lock.json": {
+    "mtime": 1797143809.4141872,
+    "seen": 1797210865.9582696,
+    "ast_hash": "172a3f586d01f0ece586cafa2dfdff15",
+    "semantic_hash": ""
+  }
+}

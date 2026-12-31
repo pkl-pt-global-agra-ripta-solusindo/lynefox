@@ -320,7 +320,7 @@ class ScanJobController extends Controller
                         'Scan completed',
                         'Scan of '.$scanJob->target->name.' finished with '.$findings.' finding(s): '
                             .$counts['critical'].' critical, '.$counts['high'].' high, '.$counts['medium'].' medium, '.$counts['low'].' low.',
-                        '/scan',
+                        '/vulnerability/scan',
                         [
                             'scan_job_id' => $scanJob->id,
                             'target_id' => $scanJob->target_id,
@@ -502,7 +502,7 @@ class ScanJobController extends Controller
             'scan.started',
             'Scan started',
             'A '.$profile->name.' scan was started for '.$target->name.'.',
-            '/scan',
+            '/vulnerability/scan',
             ['scan_job_id' => $scanJob->id, 'target_id' => $target->id],
             $request->user()?->id,
         );

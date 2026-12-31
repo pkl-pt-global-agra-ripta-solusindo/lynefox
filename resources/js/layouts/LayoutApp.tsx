@@ -60,24 +60,72 @@ interface NavItem {
     roles?: UserRole[];
 }
 
-const NAV_ITEMS: NavItem[] = [
-    { label: 'Dashboard', href: '/', icon: 'dashboard' },
-    { label: 'Targets', href: '/management', icon: 'hub' },
-    {
-        label: 'Scan Center',
-        href: '/scan',
-        icon: 'radar',
-        roles: ['admin_master', 'admin_checker'],
-    },
-    { label: 'Vulnerabilities', href: '/vulnerability', icon: 'bug_report' },
-    { label: 'Malwares', href: '/malware', icon: 'coronavirus' },
-    { label: 'Reports', href: '/report', icon: 'description' },
-    {
-        label: 'Scan Profiles',
-        href: '/scan-profiles',
-        icon: 'tune',
-        roles: ['admin_master'],
-    },
+type WorkspaceMode = 'vulnerability' | 'malware';
+
+const MODE_NAV_ITEMS: Record<WorkspaceMode, NavItem[]> = {
+    vulnerability: [
+        {
+            label: 'Dashboard',
+            href: '/vulnerability/dashboard',
+            icon: 'dashboard',
+        },
+        { label: 'Targets', href: '/vulnerability/targets', icon: 'hub' },
+        {
+            label: 'Scan Center',
+            href: '/vulnerability/scan',
+            icon: 'radar',
+            roles: ['admin_master', 'admin_checker'],
+        },
+        {
+            label: 'Vulnerabilities',
+            href: '/vulnerability/findings',
+            icon: 'bug_report',
+        },
+        {
+            label: 'Reports',
+            href: '/vulnerability/reports',
+            icon: 'description',
+        },
+        {
+            label: 'Scan Profiles',
+            href: '/vulnerability/scan-profiles',
+            icon: 'tune',
+            roles: ['admin_master'],
+        },
+    ],
+    malware: [
+        {
+            label: 'Dashboard',
+            href: '/malware/dashboard',
+            icon: 'dashboard',
+        },
+        { label: 'Targets', href: '/malware/targets', icon: 'hub' },
+        {
+            label: 'Scan Center',
+            href: '/malware/scan',
+            icon: 'radar',
+            roles: ['admin_master', 'admin_checker'],
+        },
+        {
+            label: 'Malwares',
+            href: '/malware/findings',
+            icon: 'coronavirus',
+        },
+        {
+            label: 'Reports',
+            href: '/malware/reports',
+            icon: 'description',
+        },
+        {
+            label: 'Scan Profiles',
+            href: '/malware/scan-profiles',
+            icon: 'tune',
+            roles: ['admin_master'],
+        },
+    ],
+};
+
+const SHARED_NAV_ITEMS: NavItem[] = [
     {
         label: 'Accounts',
         href: '/register',
@@ -87,57 +135,65 @@ const NAV_ITEMS: NavItem[] = [
     { label: 'Profile', href: '/profile', icon: 'account_circle' },
 ];
 
-const PAGE_META: Record<string, { title: string; subtitle: string }> = {
-    '/': {
+const MODE_OPTIONS: { value: WorkspaceMode; label: string; icon: string }[] = [
+    { value: 'vulnerability', label: 'Vulnerability', icon: 'bug_report' },
+    { value: 'malware', label: 'Malware', icon: 'coronavirus' },
+];
+
+const MODE_PAGE_META: Record<string, { title: string; subtitle: string }> = {
+    '/vulnerability/dashboard': {
         title: 'Security Overview',
         subtitle: 'Live posture of every authorized target and finding.',
     },
-    '/management': {
+    '/vulnerability/targets': {
         title: 'Target Management',
         subtitle: 'Register, validate, and scope internal assets.',
     },
-    '/targets': {
-        title: 'Target Management',
-        subtitle: 'Register, validate, and scope internal assets.',
-    },
-    '/scan': {
+    '/vulnerability/scan': {
         title: 'Scan Center',
         subtitle: 'Run OWASP ZAP assessments and monitor progress.',
     },
-    '/scan-profiles': {
+    '/vulnerability/findings': {
+        title: 'Vulnerability & Remediation',
+        subtitle: 'Review findings and verify evidence-based fixes.',
+    },
+    '/vulnerability/reports': {
+        title: 'Executive Reporting',
+        subtitle: 'Remediation performance and audit-ready summaries.',
+    },
+    '/vulnerability/scan-profiles': {
         title: 'Scan Profiles',
         subtitle: 'Create and tune reusable ZAP scan configurations.',
     },
-    '/scan-jobs': {
-        title: 'Scan Center',
-        subtitle: 'Run OWASP ZAP assessments and monitor progress.',
+    '/malware/dashboard': {
+        title: 'Malware Overview',
+        subtitle: 'Detection posture and malware findings trend.',
     },
-    '/vulnerability': {
-        title: 'Vulnerability & Remediation',
-        subtitle: 'Review findings and verify evidence-based fixes.',
+    '/malware/targets': {
+        title: 'Malware Targets',
+        subtitle: 'Register GitHub repositories or ZIP archives for scanning.',
     },
-    '/vulnerabilities': {
-        title: 'Vulnerability & Remediation',
-        subtitle: 'Review findings and verify evidence-based fixes.',
-    },
-    '/malware': {
+    '/malware/scan': {
         title: 'Malware Detection',
         subtitle:
             'Scan a GitHub repository or ZIP archive with ClamAV or YARA.',
     },
-    '/malwares': {
-        title: 'Malware Detection',
-        subtitle:
-            'Scan a GitHub repository or ZIP archive with ClamAV or YARA.',
+    '/malware/findings': {
+        title: 'Malware Findings',
+        subtitle: 'Review matched files, rules, and detection evidence.',
     },
-    '/report': {
-        title: 'Executive Reporting',
-        subtitle: 'Remediation performance and audit-ready summaries.',
+    '/malware/reports': {
+        title: 'Malware Reporting',
+        subtitle: 'Detection summaries and audit-ready reports.',
     },
-    '/reports': {
-        title: 'Executive Reporting',
-        subtitle: 'Remediation performance and audit-ready summaries.',
+    '/malware/scan-profiles': {
+        title: 'Malware Scan Profiles',
+        subtitle: 'Create and tune reusable ClamAV and YARA configurations.',
     },
+};
+
+const PAGE_META: Record<string, { title: string; subtitle: string }> = {
+    ...MODE_PAGE_META,
     '/register': {
         title: 'Account Provisioning',
         subtitle: 'Administrator-driven account and role management.',
@@ -146,6 +202,18 @@ const PAGE_META: Record<string, { title: string; subtitle: string }> = {
         title: 'My Profile',
         subtitle: 'Manage your account details and profile photo.',
     },
+};
+
+const modeFromPath = (path: string): WorkspaceMode | null => {
+    if (path === '/malware' || path.startsWith('/malware/')) {
+        return 'malware';
+    }
+
+    if (path === '/vulnerability' || path.startsWith('/vulnerability/')) {
+        return 'vulnerability';
+    }
+
+    return null;
 };
 
 const ROLE_LABEL: Record<UserRole, string> = {
@@ -208,9 +276,46 @@ export default function LayoutApp({ children, title }: LayoutAppProps) {
             : 'dark',
     );
     const [zapReachable, setZapReachable] = useState<boolean | null>(null);
+    const [mode, setMode] = useState<WorkspaceMode>(() => {
+        const fromPath = modeFromPath(pathname);
+
+        if (fromPath) {
+            return fromPath;
+        }
+
+        if (typeof window !== 'undefined') {
+            try {
+                const stored = window.localStorage.getItem('lynefox-mode');
+
+                if (stored === 'malware' || stored === 'vulnerability') {
+                    return stored;
+                }
+            } catch {
+                // Fall through to the default mode when storage is blocked.
+            }
+        }
+
+        return 'vulnerability';
+    });
 
     useEffect(() => {
-        if (!system.zapConfigured) {
+        const fromPath = modeFromPath(pathname);
+
+        if (fromPath) {
+            setMode(fromPath);
+        }
+    }, [pathname]);
+
+    useEffect(() => {
+        try {
+            localStorage.setItem('lynefox-mode', mode);
+        } catch {
+            // Mode still applies for this session when storage is blocked.
+        }
+    }, [mode]);
+
+    useEffect(() => {
+        if (!system.zapConfigured || mode === 'malware') {
             setZapReachable(false);
 
             return;
@@ -243,7 +348,7 @@ export default function LayoutApp({ children, title }: LayoutAppProps) {
             cancelled = true;
             clearTimeout(timer);
         };
-    }, [system.zapConfigured]);
+    }, [system.zapConfigured, mode]);
 
     useEffect(() => {
         const root = document.documentElement;
@@ -274,13 +379,41 @@ export default function LayoutApp({ children, title }: LayoutAppProps) {
     const showFlash =
         !dismissedFlash && (props.flash?.success || props.flash?.error);
 
-    const isNavActive = (item: NavItem): boolean => {
-        if (item.href === '/' || item.href === '/scan') {
-            return pathname === item.href;
+    const navItems = useMemo(
+        () => [...MODE_NAV_ITEMS[mode], ...SHARED_NAV_ITEMS],
+        [mode],
+    );
+
+    const isNavActive = (item: NavItem): boolean =>
+        pathname === item.href || pathname.startsWith(`${item.href}/`);
+
+    const handleModeChange = (nextMode: WorkspaceMode) => {
+        if (nextMode === mode) {
+            return;
         }
 
-        return pathname.startsWith(item.href);
+        setMode(nextMode);
+        setMobileSidebarOpen(false);
+
+        const currentMode = modeFromPath(pathname);
+
+        if (!currentMode) {
+            router.visit(`/${nextMode}/dashboard`);
+
+            return;
+        }
+
+        const suffix = pathname.replace(/^\/(vulnerability|malware)/, '');
+        const search =
+            typeof window !== 'undefined' ? window.location.search : '';
+
+        router.visit(`/${nextMode}${suffix}${search}`);
     };
+
+    const scope =
+        mode === 'malware'
+            ? { total: 4, verified: 3, coverage: 75 }
+            : system.scope;
 
     const handleNotificationClick = (notification: InboxNotification) => {
         const finish = () => {
@@ -334,7 +467,7 @@ export default function LayoutApp({ children, title }: LayoutAppProps) {
                 <div className="flex flex-col">
                     <div className="flex h-16 items-center justify-between border-b border-white/5 px-5">
                         <Link
-                            href="/"
+                            href={`/${mode}/dashboard`}
                             onClick={() => setMobileSidebarOpen(false)}
                         >
                             <Logo />
@@ -352,49 +485,83 @@ export default function LayoutApp({ children, title }: LayoutAppProps) {
                         </button>
                     </div>
 
-                    <nav className="mt-5 flex flex-col gap-1 px-3">
+                    <div className="mt-5 px-3">
+                        <p className="mb-2 px-3 text-[10px] font-semibold tracking-[0.18em] text-[#52525b] uppercase">
+                            Mode
+                        </p>
+                        <div className="flex items-center gap-1 rounded-lg border border-white/5 bg-[#09090b] p-1">
+                            {MODE_OPTIONS.map((option) => (
+                                <button
+                                    key={option.value}
+                                    type="button"
+                                    onClick={() =>
+                                        handleModeChange(option.value)
+                                    }
+                                    aria-pressed={mode === option.value}
+                                    className={`flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-md px-2 py-1.5 text-[11px] font-medium transition-colors ${
+                                        mode === option.value
+                                            ? 'bg-[#38bdf8] text-[#00113f]'
+                                            : 'text-[#a1a1aa] hover:text-[#fafafa]'
+                                    }`}
+                                >
+                                    <span className="material-symbols-outlined text-[15px]">
+                                        {option.icon}
+                                    </span>
+                                    <span>{option.label}</span>
+                                </button>
+                            ))}
+                        </div>
+                    </div>
+
+                    <nav className="mt-4 flex flex-col gap-1 px-3">
                         <p className="mb-2 px-3 text-[10px] font-semibold tracking-[0.18em] text-[#52525b] uppercase">
                             Workspace
                         </p>
 
-                        {NAV_ITEMS.filter(
-                            (item) =>
-                                !item.roles ||
-                                (userRole !== undefined &&
-                                    item.roles.includes(userRole)),
-                        ).map((item) => {
-                            const active = isNavActive(item);
+                        {navItems
+                            .filter(
+                                (item) =>
+                                    !item.roles ||
+                                    (userRole !== undefined &&
+                                        item.roles.includes(userRole)),
+                            )
+                            .map((item) => {
+                                const active = isNavActive(item);
 
-                            return (
-                                <Link
-                                    key={item.href}
-                                    href={item.href}
-                                    onClick={() => setMobileSidebarOpen(false)}
-                                    aria-current={active ? 'page' : undefined}
-                                    className={`group relative flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition-colors ${
-                                        active
-                                            ? 'bg-[#38bdf8]/10 font-semibold text-[#7dd3fc]'
-                                            : 'text-[#a1a1aa] hover:bg-[#141419] hover:text-[#fafafa]'
-                                    }`}
-                                >
-                                    {active && (
-                                        <span className="absolute top-1/2 left-0 h-5 w-0.5 -translate-y-1/2 rounded-full bg-[#38bdf8]" />
-                                    )}
-
-                                    <span
-                                        className={`material-symbols-outlined text-[20px] ${
+                                return (
+                                    <Link
+                                        key={item.href}
+                                        href={item.href}
+                                        onClick={() =>
+                                            setMobileSidebarOpen(false)
+                                        }
+                                        aria-current={
+                                            active ? 'page' : undefined
+                                        }
+                                        className={`group relative flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition-colors ${
                                             active
-                                                ? 'text-[#38bdf8]'
-                                                : 'text-[#71717a] group-hover:text-[#a1a1aa]'
+                                                ? 'bg-[#38bdf8]/10 font-semibold text-[#7dd3fc]'
+                                                : 'text-[#a1a1aa] hover:bg-[#141419] hover:text-[#fafafa]'
                                         }`}
                                     >
-                                        {item.icon}
-                                    </span>
+                                        {active && (
+                                            <span className="absolute top-1/2 left-0 h-5 w-0.5 -translate-y-1/2 rounded-full bg-[#38bdf8]" />
+                                        )}
 
-                                    <span>{item.label}</span>
-                                </Link>
-                            );
-                        })}
+                                        <span
+                                            className={`material-symbols-outlined text-[20px] ${
+                                                active
+                                                    ? 'text-[#38bdf8]'
+                                                    : 'text-[#71717a] group-hover:text-[#a1a1aa]'
+                                            }`}
+                                        >
+                                            {item.icon}
+                                        </span>
+
+                                        <span>{item.label}</span>
+                                    </Link>
+                                );
+                            })}
 
                         <button
                             type="button"
@@ -416,29 +583,31 @@ export default function LayoutApp({ children, title }: LayoutAppProps) {
                 <div className="m-3 rounded-xl border border-white/5 bg-[#121216] p-4">
                     <div className="mb-2 flex items-center justify-between">
                         <span className="text-[10px] font-semibold tracking-[0.16em] text-[#a1a1aa] uppercase">
-                            Target Scope
+                            {mode === 'malware'
+                                ? 'Source Scope'
+                                : 'Target Scope'}
                         </span>
                         <span
                             className={`text-[11px] font-semibold ${
-                                system.scope.coverage >= 80
+                                scope.coverage >= 80
                                     ? 'text-[#34d399]'
                                     : 'text-amber-300'
                             }`}
                         >
-                            {system.scope.coverage}%
+                            {scope.coverage}%
                         </span>
                     </div>
 
                     <div className="mb-2 h-1.5 w-full overflow-hidden rounded-full bg-[#1e1e24]">
                         <div
                             className="h-full rounded-full bg-gradient-to-r from-[#0066ff] to-[#38bdf8] transition-all"
-                            style={{ width: `${system.scope.coverage}%` }}
+                            style={{ width: `${scope.coverage}%` }}
                         />
                     </div>
 
                     <p className="text-[11px] text-[#71717a]">
-                        {system.scope.verified} of {system.scope.total} assets
-                        validated
+                        {scope.verified} of {scope.total}{' '}
+                        {mode === 'malware' ? 'sources' : 'assets'} validated
                     </p>
 
                     <div className="mt-3 flex items-center gap-1.5 border-t border-white/5 pt-3 text-[10px] text-[#52525b]">
@@ -481,31 +650,44 @@ export default function LayoutApp({ children, title }: LayoutAppProps) {
                     <div className="flex items-center gap-2 sm:gap-4">
                         {/* Live environment state */}
                         <div className="hidden items-center gap-2 rounded-lg border border-white/5 bg-[#121216] px-3 py-1.5 md:flex">
-                            <span
-                                className={`material-symbols-outlined text-[15px] ${
-                                    zapReachable
-                                        ? 'text-[#34d399]'
-                                        : system.zapConfigured
-                                          ? 'text-[#ef4444]'
-                                          : 'text-amber-400'
-                                }`}
-                            >
-                                {zapReachable
-                                    ? 'check_circle'
-                                    : system.zapConfigured
-                                      ? 'cancel'
-                                      : 'error'}
-                            </span>
-                            <span className="text-[10px] font-medium tracking-wide text-[#a1a1aa] uppercase">
-                                ZAP{' '}
-                                {!system.zapConfigured
-                                    ? 'not configured'
-                                    : zapReachable === null
-                                      ? 'checking'
-                                      : zapReachable
-                                        ? 'connected'
-                                        : 'not connected'}
-                            </span>
+                            {mode === 'malware' ? (
+                                <>
+                                    <span className="material-symbols-outlined text-[15px] text-[#c084fc]">
+                                        coronavirus
+                                    </span>
+                                    <span className="text-[10px] font-medium tracking-wide text-[#a1a1aa] uppercase">
+                                        Malware Engine · Preview
+                                    </span>
+                                </>
+                            ) : (
+                                <>
+                                    <span
+                                        className={`material-symbols-outlined text-[15px] ${
+                                            zapReachable
+                                                ? 'text-[#34d399]'
+                                                : system.zapConfigured
+                                                  ? 'text-[#ef4444]'
+                                                  : 'text-amber-400'
+                                        }`}
+                                    >
+                                        {zapReachable
+                                            ? 'check_circle'
+                                            : system.zapConfigured
+                                              ? 'cancel'
+                                              : 'error'}
+                                    </span>
+                                    <span className="text-[10px] font-medium tracking-wide text-[#a1a1aa] uppercase">
+                                        ZAP{' '}
+                                        {!system.zapConfigured
+                                            ? 'not configured'
+                                            : zapReachable === null
+                                              ? 'checking'
+                                              : zapReachable
+                                                ? 'connected'
+                                                : 'not connected'}
+                                    </span>
+                                </>
+                            )}
                         </div>
 
                         {/* Notifications */}

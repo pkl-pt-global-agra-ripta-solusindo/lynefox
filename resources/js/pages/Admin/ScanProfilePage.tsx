@@ -2,14 +2,14 @@ import { Head, router, useForm } from '@inertiajs/react';
 import { type ReactNode, useState } from 'react';
 import ConfirmDialog from '@/components/ConfirmDialog';
 import LayoutApp from '@/layouts/LayoutApp';
-import ProfileFormSection from '@/features/profile/components/ProfileFormSection';
-import ProfileHeaderSection from '@/features/profile/components/ProfileHeaderSection';
-import ProfileListSection from '@/features/profile/components/ProfileListSection';
+import ProfileFormSection from '@/features/vulnerability/profile/components/ProfileFormSection';
+import ProfileHeaderSection from '@/features/vulnerability/profile/components/ProfileHeaderSection';
+import ProfileListSection from '@/features/vulnerability/profile/components/ProfileListSection';
 import type {
     ScanProfileFormData,
     ScanProfileItem,
     ScanProfilePageProps,
-} from '@/features/profile/type/profile';
+} from '@/features/vulnerability/profile/type/profile';
 
 const EMPTY_FORM: ScanProfileFormData = {
     name: '',
@@ -41,9 +41,9 @@ export default function ScanProfilePage({ profiles }: ScanProfilePageProps) {
         };
 
         if (editing) {
-            patch(`/scan-profiles/${editing.id}`, options);
+            patch(`/vulnerability/scan-profiles/${editing.id}`, options);
         } else {
-            post('/scan-profiles', options);
+            post('/vulnerability/scan-profiles', options);
         }
     };
 
@@ -71,7 +71,7 @@ export default function ScanProfilePage({ profiles }: ScanProfilePageProps) {
         const profile = pendingDelete;
         setPendingDelete(null);
 
-        router.delete(`/scan-profiles/${profile.id}`, {
+        router.delete(`/vulnerability/scan-profiles/${profile.id}`, {
             preserveScroll: true,
             onSuccess: () => {
                 if (editing?.id === profile.id) {

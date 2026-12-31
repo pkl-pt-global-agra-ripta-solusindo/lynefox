@@ -2,14 +2,14 @@ import { Head, router } from '@inertiajs/react';
 import { type ReactNode, useState } from 'react';
 import LayoutApp from '@/layouts/LayoutApp';
 
-import ManagementHeaderSection from '@/features/management/components/ManagementHeaderSection';
-import AddTargetSection from '@/features/management/components/AddTargetSection';
-import TargetsListSection from '@/features/management/components/TargetsListSection';
+import ManagementHeaderSection from '@/features/vulnerability/management/components/ManagementHeaderSection';
+import AddTargetSection from '@/features/vulnerability/management/components/AddTargetSection';
+import TargetsListSection from '@/features/vulnerability/management/components/TargetsListSection';
 
 import type {
     FilterTab,
     ManagementPageProps,
-} from '@/features/management/type/management';
+} from '@/features/vulnerability/management/type/management';
 
 export default function ManagementPage({
     targets,
@@ -48,7 +48,7 @@ export default function ManagementPage({
         setSubmitting(true);
 
         router.post(
-            '/targets',
+            '/vulnerability/targets',
             {
                 address: val,
                 scan_profile_id: selectedProfileId
@@ -68,7 +68,7 @@ export default function ManagementPage({
         setBusyId(id);
 
         router.patch(
-            `/targets/${id}/verify`,
+            `/vulnerability/targets/${id}/verify`,
             {},
             {
                 preserveScroll: true,
@@ -81,7 +81,7 @@ export default function ManagementPage({
     const handleRemove = (id: number) => {
         setBusyId(id);
 
-        router.delete(`/targets/${id}`, {
+        router.delete(`/vulnerability/targets/${id}`, {
             preserveScroll: true,
             onFinish: () => setBusyId(null),
         });

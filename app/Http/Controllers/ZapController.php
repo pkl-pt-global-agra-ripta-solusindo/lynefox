@@ -147,7 +147,7 @@ class ZapController extends Controller
                 'scan.failed',
                 'Scan failed to start',
                 'OWASP ZAP could not be reached for ' . $targetUrl . ': ' . $e->getMessage(),
-                '/scan',
+                '/vulnerability/scan',
                 ['target_url' => $targetUrl],
             );
 
@@ -364,7 +364,7 @@ class ZapController extends Controller
             'scan.failed',
             'Scan failed to start',
             'OWASP ZAP rejected the scan request for ' . $targetUrl . ' (HTTP ' . $response->status() . ').',
-            '/scan',
+            '/vulnerability/scan',
             ['target_url' => $targetUrl],
         );
 

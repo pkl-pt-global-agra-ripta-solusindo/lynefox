@@ -1,4 +1,3 @@
-
 <?php
 
 use App\Http\Controllers\Auth\LoginController;
@@ -13,6 +12,7 @@ use App\Http\Controllers\ScanProfileController;
 use App\Http\Controllers\TargetController;
 use App\Http\Controllers\VulnerabilityController;
 use App\Http\Controllers\VulnerabilityReviewController;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
@@ -27,13 +27,53 @@ Route::middleware('auth')->group(function () {
 
     Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 
-    Route::get('/', [GlobalController::class, 'index'])->name('home');
-    Route::get('/management', [TargetController::class, 'index'])->name('management');
-    Route::get('/scan', [ScanJobController::class, 'index'])->name('scan');
-    Route::get('/vulnerability', [VulnerabilityController::class, 'index'])->name('vulnerability');
-    Route::get('/malware', fn () => Inertia::render('Admin/MalwarePage'))->name('malware');
-    Route::get('/malwares', fn () => Inertia::render('Admin/MalwarePage'))->name('malwares.index');
-    Route::get('/report', [ReportController::class, 'index'])->name('report');
+    // Vulnerability mode (default)
+    Route::prefix('vulnerability')->group(function () {
+        Route::get('/dashboard', [GlobalController::class, 'index'])->name('home');
+
+        Route::get('/targets', [TargetController::class, 'index'])->name('management');
+        Route::post('/targets', [TargetController::class, 'store'])->name('targets.store');
+        Route::patch('/targets/{target}/verify', [TargetController::class, 'verify'])->name('targets.verify');
+        Route::delete('/targets/{target}', [TargetController::class, 'destroy'])->name('targets.destroy');
+
+        Route::get('/scan', [ScanJobController::class, 'index'])->name('scan');
+        Route::get('/scan-jobs', [ScanJobController::class, 'index'])->name('scan-jobs.index');
+        Route::post('/scan-jobs', [ScanJobController::class, 'store'])->name('scan-jobs.store');
+        Route::patch('/scan-jobs/{scanJob}/status', [ScanJobController::class, 'updateStatus'])->name('scan-jobs.update-status');
+
+        Route::get('/findings', [VulnerabilityController::class, 'index'])->name('vulnerability');
+        Route::get('/reviews', [VulnerabilityReviewController::class, 'index'])->name('vulnerability-reviews.index');
+        Route::post('/reviews', [VulnerabilityReviewController::class, 'store'])->name('vulnerability-reviews.store');
+        Route::get('/evidence/{review}', [VulnerabilityReviewController::class, 'downloadEvidence'])->name('evidence.download');
+
+        Route::get('/reports', [ReportController::class, 'index'])->name('report');
+
+        Route::get('/scan-profiles', [ScanProfileController::class, 'index'])->name('scan-profiles.index');
+        Route::post('/scan-profiles', [ScanProfileController::class, 'store'])->name('scan-profiles.store');
+        Route::patch('/scan-profiles/{scanProfile}', [ScanProfileController::class, 'update'])->name('scan-profiles.update');
+        Route::delete('/scan-profiles/{scanProfile}', [ScanProfileController::class, 'destroy'])->name('scan-profiles.destroy');
+    });
+
+    // Malware mode (frontend preview data for now)
+    Route::prefix('malware')->name('malware.')->group(function () {
+        Route::get('/dashboard', fn () => Inertia::render('Admin/MalwareDashboardPage'))->name('dashboard');
+        Route::get('/targets', fn () => Inertia::render('Admin/MalwareManagementPage'))->name('targets');
+        Route::get('/scan', function (Request $request) {
+            abort_unless($request->user()?->isChecker() ?? false, 403);
+
+            return Inertia::render('Admin/MalwareScanPage');
+        })->name('scan');
+        Route::get('/findings', fn () => Inertia::render('Admin/MalwareFindingsPage'))->name('findings');
+        Route::get('/reports', fn () => Inertia::render('Admin/MalwareReportPage'))->name('reports');
+        Route::get('/scan-profiles', function (Request $request) {
+            abort_unless($request->user()?->isMaster() ?? false, 403);
+
+            return Inertia::render('Admin/MalwareScanProfilePage');
+        })->name('scan-profiles');
+    });
+
+    Route::post('/malware/scans', [MalwareScanController::class, 'store'])
+        ->name('malware-scans.store');
 
     Route::get('/register', [RegisterController::class, 'index'])->name('register');
     Route::post('/register', [RegisterController::class, 'store'])->name('register.store');
@@ -49,28 +89,17 @@ Route::middleware('auth')->group(function () {
     Route::post('/notifications/read-all', [NotificationController::class, 'markAllRead'])->name('notifications.read-all');
     Route::delete('/notifications', [NotificationController::class, 'destroyAll'])->name('notifications.clear');
 
-    Route::get('/targets', [TargetController::class, 'index'])->name('targets.index');
-    Route::post('/targets', [TargetController::class, 'store'])->name('targets.store');
-    Route::patch('/targets/{target}/verify', [TargetController::class, 'verify'])->name('targets.verify');
-    Route::delete('/targets/{target}', [TargetController::class, 'destroy'])->name('targets.destroy');
-
-    Route::get('/scan-profiles', [ScanProfileController::class, 'index'])->name('scan-profiles.index');
-    Route::post('/scan-profiles', [ScanProfileController::class, 'store'])->name('scan-profiles.store');
-    Route::patch('/scan-profiles/{scanProfile}', [ScanProfileController::class, 'update'])->name('scan-profiles.update');
-    Route::delete('/scan-profiles/{scanProfile}', [ScanProfileController::class, 'destroy'])->name('scan-profiles.destroy');
-
-    Route::get('/scan-jobs', [ScanJobController::class, 'index'])->name('scan-jobs.index');
-    Route::post('/scan-jobs', [ScanJobController::class, 'store'])->name('scan-jobs.store');
-    Route::patch('/scan-jobs/{scanJob}/status', [ScanJobController::class, 'updateStatus'])->name('scan-jobs.update-status');
-
-    Route::get('/vulnerabilities', [VulnerabilityController::class, 'index'])->name('vulnerabilities.index');
-
-    Route::get('/vulnerability-reviews', [VulnerabilityReviewController::class, 'index'])->name('vulnerability-reviews.index');
-    Route::post('/vulnerability-reviews', [VulnerabilityReviewController::class, 'store'])->name('vulnerability-reviews.store');
-    Route::get('/evidence/{review}', [VulnerabilityReviewController::class, 'downloadEvidence'])->name('evidence.download');
-
-    Route::get('/reports', [ReportController::class, 'index'])->name('reports.index');
-    
-    Route::post('/malware-scans', [MalwareScanController::class, 'store'])
-    ->name('malware-scans.store');
+    // Old URLs kept as redirects for bookmarks and stored notification links.
+    Route::redirect('/', '/vulnerability/dashboard');
+    Route::redirect('/management', '/vulnerability/targets');
+    Route::redirect('/targets', '/vulnerability/targets');
+    Route::redirect('/scan', '/vulnerability/scan');
+    Route::redirect('/scan-jobs', '/vulnerability/scan');
+    Route::redirect('/vulnerability', '/vulnerability/findings');
+    Route::redirect('/vulnerabilities', '/vulnerability/findings');
+    Route::redirect('/report', '/vulnerability/reports');
+    Route::redirect('/reports', '/vulnerability/reports');
+    Route::redirect('/scan-profiles', '/vulnerability/scan-profiles');
+    Route::redirect('/malware', '/malware/scan');
+    Route::redirect('/malwares', '/malware/findings');
 });

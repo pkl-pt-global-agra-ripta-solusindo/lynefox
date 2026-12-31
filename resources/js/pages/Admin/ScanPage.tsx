@@ -2,11 +2,11 @@ import { Head, router, usePage } from '@inertiajs/react';
 import { type ReactNode, useEffect, useMemo, useRef, useState } from 'react';
 import LayoutApp from '@/layouts/LayoutApp';
 import useZap from '@/hooks/useZap';
-import ActiveScanSection from '@/features/scan/components/ActiveScanSection';
-import OwaspAlertsSection from '@/features/scan/components/OwaspAlertsSection';
-import RecentScansSection from '@/features/scan/components/RecentScansSection';
-import ScanConfigurationSection from '@/features/scan/components/ScanConfigurationSection';
-import { ScanPageProps } from '@/features/scan/type/scan';
+import ActiveScanSection from '@/features/vulnerability/scan/components/ActiveScanSection';
+import OwaspAlertsSection from '@/features/vulnerability/scan/components/OwaspAlertsSection';
+import RecentScansSection from '@/features/vulnerability/scan/components/RecentScansSection';
+import ScanConfigurationSection from '@/features/vulnerability/scan/components/ScanConfigurationSection';
+import { ScanPageProps } from '@/features/vulnerability/scan/type/scan';
 
 export default function ScanPage({
     targets,
@@ -140,7 +140,7 @@ export default function ScanPage({
         awaitingFastCompleteRef.current = true;
 
         router.post(
-            '/scan-jobs',
+            '/vulnerability/scan-jobs',
             {
                 target_id: target.id,
                 scan_profile_id: Number(selectedProfileId),
@@ -176,7 +176,7 @@ export default function ScanPage({
 
         setUpdatingStatus(true);
         router.patch(
-            `/scan-jobs/${activeScan.id}/status`,
+            `/vulnerability/scan-jobs/${activeScan.id}/status`,
             { status: nextStatus },
             {
                 preserveScroll: true,

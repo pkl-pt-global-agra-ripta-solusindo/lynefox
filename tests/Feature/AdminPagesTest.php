@@ -29,13 +29,6 @@ test('admin pages load real seeded data from controllers', function () {
             ->has('scanProfiles', 3)
         );
 
-    $this->get(route('targets.index'))
-        ->assertOk()
-        ->assertInertia(fn (Assert $page) => $page
-            ->component('Admin/ManagementPage')
-            ->has('targets', 2)
-        );
-
     $this->get(route('scan'))
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
@@ -61,13 +54,6 @@ test('admin pages load real seeded data from controllers', function () {
             ->has('targets', 2)
         );
 
-    $this->get(route('vulnerabilities.index'))
-        ->assertOk()
-        ->assertInertia(fn (Assert $page) => $page
-            ->component('Admin/VulnerabilityPage')
-            ->has('vulnerabilities', 5)
-        );
-
     $this->get(route('report'))
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
@@ -77,21 +63,41 @@ test('admin pages load real seeded data from controllers', function () {
             ->where('overview.totalMitigated', 1)
         );
 
-    $this->get(route('reports.index'))
-        ->assertOk()
-        ->assertInertia(fn (Assert $page) => $page
-            ->component('Admin/ReportPage')
-            ->has('reports', 1)
-        );
 });
 
-test('malware page renders for authenticated users', function () {
-    $this->actingAs(User::factory()->create())
-        ->get('/malware')
-        ->assertOk()
-        ->assertInertia(fn (Assert $page) => $page
-            ->component('Admin/MalwarePage')
-        );
+test('malware pages render for authenticated users', function () {
+    $master = User::factory()->create(['role' => User::ROLE_MASTER]);
 
-    $this->get('/malwares')->assertOk();
+    $this->actingAs($master);
+
+    foreach ([
+        '/malware/dashboard' => 'Admin/MalwareDashboardPage',
+        '/malware/targets' => 'Admin/MalwareManagementPage',
+        '/malware/scan' => 'Admin/MalwareScanPage',
+        '/malware/findings' => 'Admin/MalwareFindingsPage',
+        '/malware/reports' => 'Admin/MalwareReportPage',
+        '/malware/scan-profiles' => 'Admin/MalwareScanProfilePage',
+    ] as $url => $component) {
+        $this->get($url)
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page->component($component));
+    }
+});
+
+test('legacy urls redirect to their mode pages', function () {
+    $this->actingAs(User::factory()->create());
+
+    $this->get('/')->assertRedirect('/vulnerability/dashboard');
+    $this->get('/management')->assertRedirect('/vulnerability/targets');
+    $this->get('/scan')->assertRedirect('/vulnerability/scan');
+    $this->get('/vulnerability')->assertRedirect('/vulnerability/findings');
+    $this->get('/reports')->assertRedirect('/vulnerability/reports');
+    $this->get('/malware')->assertRedirect('/malware/scan');
+});
+
+test('malware scan and scan profile pages keep role restrictions', function () {
+    $checker = User::factory()->create(['role' => User::ROLE_CHECKER]);
+
+    $this->actingAs($checker)->get('/malware/scan')->assertOk();
+    $this->actingAs($checker)->get('/malware/scan-profiles')->assertForbidden();
 });

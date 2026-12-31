@@ -126,7 +126,7 @@ class TargetController extends Controller
             'target.submitted',
             'Target awaiting validation',
             $creator->name.' registered '.$target->name.' ('.$target->target_url.') for scope validation.',
-            '/management',
+            '/vulnerability/targets',
             ['target_id' => $target->id],
             $creator->id,
         );
@@ -147,7 +147,7 @@ class TargetController extends Controller
             'target.verified',
             'Target validated',
             $target->name.' ('.$target->target_url.') was validated by '.$approver->name.'.',
-            '/scan',
+            '/vulnerability/scan',
             ['target_id' => $target->id],
             $approver->id,
         );
@@ -158,7 +158,7 @@ class TargetController extends Controller
                 'target.verified',
                 'Target validated',
                 'Your target '.$target->name.' was validated. You can start a scan now.',
-                '/scan',
+                '/vulnerability/scan',
                 ['target_id' => $target->id],
             );
         }
